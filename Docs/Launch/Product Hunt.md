@@ -18,7 +18,7 @@ Decay quietly archives the browser tabs and windows you've stopped using, by act
 
 **Pricing:** Free (Decay Pro: $24 one-time, 14-day trial).
 
-**Links:** https://decay.aryangarg.com · https://decay.aryangarg.com/download · https://chromewebstore.google.com/detail/jidljehgkacgjoefbancbihmdkkpcaaa · https://github.com/code08-ind/decay
+**Links:** https://decay.aryangarg.com · https://decay.aryangarg.com/download · https://chromewebstore.google.com/detail/jidljehgkacgjoefbancbihmdkkpcaaa · https://addons.mozilla.org/firefox/addon/decay-tabs/ · https://microsoftedge.microsoft.com/addons/detail/eeaegefjfdjnianmndialmkjdeffgoac · https://github.com/code08-ind/decay
 
 ## Maker comment (post right at launch)
 
@@ -40,7 +40,7 @@ I'd love to hear how you manage your tabs today, and what would make you trust a
 
 ## Gallery (in order)
 
-Thumbnail: `assets/ph-thumbnail-240.png` (240×240, the leaf). Gallery images are 1270×760 (`assets/`, cropped from the store screenshots, `Docs/Store/assets/`):
+Thumbnail: `assets/ph-thumbnail-240.png` (240×240, the leaf). Gallery images are 1270×760 (`assets/`, cropped from the store screenshots in `Docs/Store/assets/` at x=10, y=0; regenerated 4 Dec 2026 with the logo's leaf: `sips -c 760 1270 --cropOffset 0 10 <screenshot> --out <ph-gallery>`):
 
 1. The launch video (`Demo video.md`), as a YouTube link: first, so it's what people see.
 2. `assets/ph-gallery-1-search.png`: search, "Need a tab back? Type a few letters".
