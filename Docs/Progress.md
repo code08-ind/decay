@@ -48,8 +48,8 @@
 
 ### 3f. Launch video (due 29 Nov 2026, user asked to be reminded)
 - [x] Recorded automatically 28 Nov 2026: `Docs/Launch/assets/decay-launch.mp4` (48 s) + `decay-launch-30s.mp4` (20 s); copies in `~/Downloads/Decay-launch-video/`.
-- [ ] **29 Nov 2026:** watch both and ask for changes (pace, captions, order) if needed.
-- [ ] Upload `decay-launch.mp4` to YouTube as **Unlisted**; the link is Product Hunt's first gallery item (`Docs/Launch/Product Hunt.md`). Optional cover: `thumbnail-insights.png`.
+- [x] **29 Nov 2026:** watch both and ask for changes (pace, captions, order) if needed.
+- [x] Uploaded 4 Dec 2026: https://youtu.be/pffKvNuhMIk (Unlisted). Was: upload `decay-launch.mp4` to YouTube as **Unlisted**; the link is Product Hunt's first gallery item (`Docs/Launch/Product Hunt.md`). Optional cover: `thumbnail-insights.png`.
 
 ### 3g. Product Hunt (after the video is on YouTube)
 - [ ] Create the Product Hunt listing from `Docs/Launch/Product Hunt.md`: name, tagline, description, topics, pricing, the maker's first comment, gallery (YouTube link first, then `Docs/Launch/assets/ph-gallery-1…5.png`, thumbnail `ph-thumbnail-240.png`). Gallery images regenerated with the logo's leaf (4 Dec 2026); upload kit in `~/Downloads/Decay-ProductHunt/`.
