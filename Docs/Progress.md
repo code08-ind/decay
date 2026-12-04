@@ -52,8 +52,9 @@
 - [x] Uploaded 4 Dec 2026: https://youtu.be/pffKvNuhMIk (Unlisted). Was: upload `decay-launch.mp4` to YouTube as **Unlisted**; the link is Product Hunt's first gallery item (`Docs/Launch/Product Hunt.md`). Optional cover: `thumbnail-insights.png`.
 
 ### 3g. Product Hunt (after the video is on YouTube)
-- [ ] Create the Product Hunt listing from `Docs/Launch/Product Hunt.md`: name, tagline, description, topics, pricing, the maker's first comment, gallery (YouTube link first, then `Docs/Launch/assets/ph-gallery-1…5.png`, thumbnail `ph-thumbnail-240.png`). Gallery images regenerated with the logo's leaf (4 Dec 2026); upload kit in `~/Downloads/Decay-ProductHunt/`.
-- [ ] Pick a launch day (Tuesday–Thursday, 00:01 PT = 13:31 IST), schedule it, and line up the other launch posts for the same day (`Docs/Launch/Checklist.md`).
+- [x] Create the Product Hunt listing from `Docs/Launch/Product Hunt.md`: name, tagline, description, topics, pricing, the maker's first comment, gallery (YouTube link first, then `Docs/Launch/assets/ph-gallery-1…5.png`, thumbnail `ph-thumbnail-240.png`). Gallery images regenerated with the logo's leaf (4 Dec 2026); upload kit in `~/Downloads/Decay-ProductHunt/`.
+- [x] Product Hunt listing created and **SCHEDULED for Wednesday 16 Dec 2026, 00:01 PT = 13:31 IST** (4 Dec 2026): video first, 3 images, tags Productivity / Chrome Extensions / Mac, Free Options, first comment in.
+- [ ] Before 16 Dec: Windows PC test (by ~13 Dec, so a fix release can ship on 14–15 Dec), v0.1.6 published, launch posts refreshed (r/macapps, build in public) for the same day (`Docs/Launch/Checklist.md`).
 
 ### 4. Checks on real machines
 - [ ] A Mac that never had Decay: download from the site, Open Anyway, onboarding, connect the store extension, a sweep, Undo, restore, activate a license, update to a newer build.
