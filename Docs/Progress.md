@@ -40,7 +40,7 @@
 ### 3d. Store listings after extension 0.1.2 (28 Nov 2026)
 - [x] Chrome 0.1.2 (reconnect fix + logo leaf) submitted 28 Nov 2026, in review.
 - [x] **Done 28 Nov 2026** (Chrome 0.1.2 approved, listing updated by the user): Store listing → description without Arc (`Docs/Store/Store Listing.md`) + replace the 5 screenshots and both promo tiles with the new ones (`Docs/Store/assets/`, regenerated 28 Nov 2026 with the logo leaf).
-- [ ] Edge and Firefox: upload 0.1.2 (`decayextension-0.1.2-chrome.zip`; `-firefox.zip` + `decay-firefox-source-0.1.2.zip`) with the same text and images **after their current reviews finish**.
+- [x] Edge and Firefox: upload 0.1.2 with the same text and images. Firefox 0.1.2 live 28 Nov 2026; **Edge 0.1.2 live 5 Dec 2026** (user confirmed).
 - [x] aryangarg.com: Decay's own leaf on /extensions (PR #49) and in its screenshots (PR #50), merged 28 Nov 2026.
 
 ### 3e. Keychain note after updates (28 Nov 2026)
@@ -65,7 +65,7 @@
 - [ ] **Signing:** Apple Developer account ($99/yr; removes Open Anyway and the keychain prompt after updates) and Windows signing (removes SmartScreen). Deferred by the user.
 - [x] **Email polish:** licenses.decay@ now also forwards to Gmail (Cloudflare Email Routing, 26 Nov 2026); sender logo via a Google account for licenses.decay@ with the leaf as profile photo (26 Nov 2026; Gmail doesn't use Gravatar; BIMI later needs p=quarantine + a paid certificate) (DMARC done 26 Nov 2026: Cloudflare DMARC Management, `p=none` with reports to Cloudflare; after a few clean weeks consider `p=quarantine`).
 - [x] **Insights:** "Beta goals" badge and "Share with beta team" removed from the extension and the app (26 Nov 2026; ships in the next app release and extension upload). Privacy policy updated (aryangarg PR #46 merged and live 27 Nov 2026). **Extension 0.1.1 submitted 27 Nov 2026** to Chrome (**approved 27 Nov 2026**) and Firefox; Edge not yet submitted (zips rebuilt from 30c32ec, same code as 26 Nov). Next uploads: bump the version again and batch changes into one upload per store.
-- [x] **Edge Add-ons** listing: **PUBLISHED (user confirmed 4 Dec 2026)**, version 0.1.1, https://microsoftedge.microsoft.com/addons/detail/eeaegefjfdjnianmndialmkjdeffgoac (CRX ID in `BUILTIN_EXTENSION_IDS` since v0.1.3). Edge onboarding `store_url` = `EDGE_STORE_URL` (ships in v0.1.6); site links it (`EDGE_STORE`). **0.1.2 SUBMITTED 4 Dec 2026** (no-Arc description, new images; kit in `~/Downloads/Decay-Edge-0.1.2/`), in review (up to 7 business days). This was the last extension upload.
+- [x] **Edge Add-ons** listing: **PUBLISHED (user confirmed 4 Dec 2026)**, version 0.1.1, https://microsoftedge.microsoft.com/addons/detail/eeaegefjfdjnianmndialmkjdeffgoac (CRX ID in `BUILTIN_EXTENSION_IDS` since v0.1.3). Edge onboarding `store_url` = `EDGE_STORE_URL` (ships in v0.1.6); site links it (`EDGE_STORE`). **0.1.2 SUBMITTED 4 Dec 2026** (no-Arc description, new images; kit in `~/Downloads/Decay-Edge-0.1.2/`), **APPROVED and live 5 Dec 2026** (user confirmed). This was the last extension upload: all three stores now on 0.1.2.
 - [ ] **aryangarg site repo:** GitHub Actions don't start (billing / spending limit); Vercel still deploys.
 - [ ] **Launch posts** (Docs/Launch): links, Firefox, Pro list and signing answers refreshed 26 Nov 2026; post after the items above, per `Docs/Launch/Checklist.md`.
 
