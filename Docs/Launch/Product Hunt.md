@@ -35,7 +35,7 @@ A few things I cared about:
 
 I'd love to hear how you manage your tabs today, and what would make you trust an app to tidy them.
 
-(Not notarized by Apple yet: on a Mac, the first launch needs System Settings → Privacy & Security → Open Anyway.)
+(Not code-signed yet: on a Mac, the first launch needs System Settings → Privacy & Security → Open Anyway; on Windows, SmartScreen needs More info → Run anyway.)
 ```
 
 ## Gallery (in order)
