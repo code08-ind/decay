@@ -14,7 +14,7 @@
 Decay quietly archives the browser tabs and windows you've stopped using, by active time, with Undo after every sweep. One shortcut searches everything it archived and puts it back. Shadow mode first. Local-only, no account. macOS and Windows.
 ```
 
-**Topics:** Productivity, Mac, Windows, Chrome Extensions, Firefox Extensions, Privacy, Open Source.
+**Launch tags** (max 3): Productivity, Chrome Extensions, Mac.
 
 **Pricing:** Free (Decay Pro: $24 one-time, 14-day trial).
 
