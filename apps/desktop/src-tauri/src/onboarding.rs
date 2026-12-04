@@ -19,13 +19,16 @@ use crate::commands::{Res, blocking, broadcast_settings};
 use crate::core::{AppError, Core, home_dir, install_host};
 use crate::shell::Shell;
 
-/// The extension's store page. Every supported browser installs from the Chrome Web
-/// Store (Edge allows it too). The item's id is also in decay-host's
-/// `BUILTIN_EXTENSION_IDS`.
+/// The extension's store page. Chrome, Brave and Chromium install from the Chrome Web
+/// Store. The item's id is also in decay-host's `BUILTIN_EXTENSION_IDS`.
 pub const STORE_URL: &str =
     "https://chromewebstore.google.com/detail/jidljehgkacgjoefbancbihmdkkpcaaa";
 /// Firefox installs from addons.mozilla.org (F14; listed 28 Nov 2026, id `decay@decay-app`).
 pub const FIREFOX_STORE_URL: &str = "https://addons.mozilla.org/firefox/addon/decay-tabs/";
+/// Edge installs from Edge Add-ons (published Dec 2026; its CRX id is also in
+/// `BUILTIN_EXTENSION_IDS`).
+pub const EDGE_STORE_URL: &str =
+    "https://microsoftedge.microsoft.com/addons/detail/eeaegefjfdjnianmndialmkjdeffgoac";
 
 /// A browser onboarding lists: its host targets (decay-host's names), its kind as the
 /// extension reports it, and how to open a page in it.
@@ -67,7 +70,7 @@ pub const KNOWN: [Known; 5] = [
         name: "Microsoft Edge",
         mac_bundle: "com.microsoft.edgemac",
         win_exe: Some("msedge.exe"),
-        store_url: STORE_URL,
+        store_url: EDGE_STORE_URL,
     },
     Known {
         targets: &["Chromium"],
@@ -342,7 +345,10 @@ mod tests {
                 ("chromium", true, true, true, 1),
             ]
         );
-        assert!(rows.iter().all(|r| r.store_url == STORE_URL));
+        assert!(
+            rows.iter()
+                .all(|r| r.store_url == if r.id == "edge" { EDGE_STORE_URL } else { STORE_URL })
+        );
         // Firefox installs its extension from Mozilla's site.
         let ff = super::rows(&[found("Firefox", true, false)], &[]);
         assert_eq!((ff[0].id.as_str(), ff[0].store_url), ("firefox", FIREFOX_STORE_URL));

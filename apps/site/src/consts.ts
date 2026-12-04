@@ -8,11 +8,14 @@ export const DOWNLOAD = {
   mac: `${RELEASES}/download/Decay-mac.dmg`,
   windows: `${RELEASES}/download/Decay-windows-setup.exe`,
 } as const;
-/** The extension's Chrome Web Store listing (Chrome, Edge, Brave, Chromium). */
+/** The extension's Chrome Web Store listing (Chrome, Brave, Chromium; Edge can use it too). */
 export const CHROME_STORE =
   'https://chromewebstore.google.com/detail/jidljehgkacgjoefbancbihmdkkpcaaa';
 /** The add-on's Firefox Add-ons listing (approved 28 Nov 2026; id decay@decay-app). */
 export const FIREFOX_STORE = 'https://addons.mozilla.org/firefox/addon/decay-tabs/';
+/** The extension's Edge Add-ons listing (published Dec 2026). */
+export const EDGE_STORE =
+  'https://microsoftedge.microsoft.com/addons/detail/eeaegefjfdjnianmndialmkjdeffgoac';
 /** The source code (open core: LICENSE.md). */
 export const REPO = 'https://github.com/code08-ind/decay';
 /** The privacy policy (published on aryangarg.com; Docs/Store/Privacy Policy.md). */
