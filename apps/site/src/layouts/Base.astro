@@ -15,8 +15,9 @@ const ogImage = new URL('/og.png', Astro.site);
 const nav = [
   { href: '/#how', label: 'How it works' },
   { href: '/#pricing', label: 'Pricing' },
-  { href: '/docs', label: 'Docs' },
-  { href: '/privacy', label: 'Privacy' },
+  { href: '/docs', label: 'Help' },
+  { href: '/about', label: 'About' },
+  { href: '/contact', label: 'Contact' },
 ];
 ---
 
@@ -55,21 +56,24 @@ const nav = [
           t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         }
         document.documentElement.dataset.theme = t;
+        // Lets the page animate in (site.css "Motion"); without JavaScript nothing is hidden.
+        document.documentElement.classList.add('js');
       })();
     </script>
   </head>
   <body class="flex min-h-screen flex-col bg-canvas text-ink antialiased">
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:m-2 focus:rounded-lg focus:bg-surface focus:px-3 focus:py-2">Skip to content</a>
-    <header class="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-5 max-[359px]:px-4">
+    <div id="site-header" class="site-header sticky top-0 z-30">
+    <header class="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-4 max-[359px]:px-4">
       <a href="/" class="flex shrink-0 items-center gap-2 font-serif text-xl">
         <img src="/icon.png" alt="" width="28" height="28" class="rounded-lg" />
         <span class="max-[359px]:sr-only">Decay</span>
       </a>
       <nav aria-label="Site" class="flex items-center gap-x-2 text-sm text-muted max-[359px]:gap-x-1 sm:gap-x-5">
         {nav.map((n) => {
-          const current = n.href === '/docs' ? here.startsWith('/docs') : here === n.href;
+          const current = n.href.startsWith('/#') ? false : n.href === '/docs' ? here.startsWith('/docs') : here === n.href;
           return (
-            <a href={n.href} aria-current={current ? 'page' : undefined} class:list={['hidden hover:text-ink md:inline', current && 'font-medium text-ink']}>
+            <a href={n.href} aria-current={current ? 'page' : undefined} class:list={['hidden hover:text-ink lg:inline', current && 'font-medium text-ink']}>
               {n.label}
             </a>
           );
@@ -91,7 +95,7 @@ const nav = [
           </svg>
         </button>
         <!-- Phones and small tablets: the page links in a menu. -->
-        <details id="site-menu" class="relative md:hidden">
+        <details id="site-menu" class="relative lg:hidden">
           <summary aria-label="Menu" class="grid size-9 cursor-pointer list-none place-items-center rounded-full hover:bg-surface-2 hover:text-ink [&::-webkit-details-marker]:hidden">
             <svg class="size-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
               <path d="M4 7h16M4 12h16M4 17h16" />
@@ -104,20 +108,22 @@ const nav = [
         <a href="/download?os=auto" class="ms-1 rounded-full bg-primary px-4 py-2 font-medium text-primary-ink sm:ms-0">Download</a>
       </nav>
     </header>
-    <main id="main" class="flex-1">
+    </div>
+    <main id="main" class="flex-1 overflow-x-clip">
       <slot />
     </main>
     <footer class="mx-auto mt-24 w-full max-w-6xl px-5 text-sm text-muted">
       <div class="flex flex-wrap items-center justify-between gap-4 border-t border-line py-8">
-      <p>© 2026 Aryan Garg · Decay · <a href={`mailto:${SUPPORT_EMAIL}`} class="hover:text-ink">{SUPPORT_EMAIL}</a></p>
-      <nav aria-label="Footer" class="flex flex-wrap gap-5">
-        <a href="/docs" class="hover:text-ink">Docs</a>
+      <p>© 2026 <a href="/about" class="hover:text-ink">Aryan Garg</a> · Decay · <a href={`mailto:${SUPPORT_EMAIL}`} class="hover:text-ink">{SUPPORT_EMAIL}</a></p>
+      <nav aria-label="Footer" class="flex flex-wrap gap-x-5 gap-y-2">
+        <a href="/about" class="hover:text-ink">About</a>
+        <a href="/contact" class="hover:text-ink">Contact</a>
+        <a href="/docs" class="hover:text-ink">Help</a>
         <a href="/privacy" class="hover:text-ink">Privacy</a>
         <a href="/terms" class="hover:text-ink">Terms</a>
         <a href="/refunds" class="hover:text-ink">Refunds</a>
-        <a href={`mailto:${SUPPORT_EMAIL}`} class="hover:text-ink">Contact</a>
-        <a href="https://github.com/code08-ind/decay" class="hover:text-ink">Source</a>
-        <a href="https://github.com/code08-ind/decay-releases/releases" class="hover:text-ink">Changelog</a>
+        <a href="https://github.com/code08-ind/decay" class="hover:text-ink">Source code</a>
+        <a href="https://github.com/code08-ind/decay-releases/releases" class="hover:text-ink">What’s new</a>
       </nav>
       </div>
     </footer>
@@ -188,6 +194,32 @@ const nav = [
           toggle();
         }
       });
+
+      // Scroll animations: [data-reveal] blocks fade up the first time they come into view
+      // (site.css "Motion"). Without IntersectionObserver, show everything at once.
+      const reveals = document.querySelectorAll<HTMLElement>('[data-reveal]');
+      if ('IntersectionObserver' in window && !reduceMotion.matches) {
+        const seen = new IntersectionObserver(
+          (entries) => {
+            for (const e of entries) {
+              if (e.isIntersecting) {
+                e.target.classList.add('is-visible');
+                seen.unobserve(e.target);
+              }
+            }
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
+        );
+        reveals.forEach((el) => seen.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // The header gets a soft edge once the page has scrolled.
+      const header = document.getElementById('site-header');
+      const onScroll = () => header?.toggleAttribute('data-scrolled', scrollY > 8);
+      onScroll();
+      addEventListener('scroll', onScroll, { passive: true });
 
       // Until the visitor picks a theme, follow the OS when it changes.
       osDark.addEventListener('change', (e) => {

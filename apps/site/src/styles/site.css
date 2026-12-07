@@ -189,3 +189,192 @@ a.border-line-strong:hover {
     overflow-x: auto;
   }
 }
+
+/* ---------- Motion ----------
+   Calm, short and only when the visitor hasn't asked for less motion. Content is never
+   hidden without JavaScript: the hidden starting state only applies once Base.astro's
+   head script has set html.js (and the reveal script shows everything it can't observe). */
+
+/* Page load: the hero's parts rise in, one after another. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.js .load-in > * {
+  animation: rise-in 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.js .load-in > :nth-child(2) {
+  animation-delay: 90ms;
+}
+.js .load-in > :nth-child(3) {
+  animation-delay: 180ms;
+}
+.js .load-in > :nth-child(4) {
+  animation-delay: 270ms;
+}
+.js .load-in > :nth-child(5) {
+  animation-delay: 360ms;
+}
+.js .load-in > :nth-child(6) {
+  animation-delay: 450ms;
+}
+.js .load-in > :nth-child(n + 7) {
+  animation-delay: 540ms;
+}
+
+/* Scrolling: [data-reveal] blocks fade up as they come into view; data-reveal="stagger"
+   reveals its children one by one. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 700ms ease,
+    transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--delay, 0ms);
+}
+.js [data-reveal="stagger"] {
+  opacity: 1;
+  transform: none;
+}
+.js [data-reveal="stagger"] > * {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 650ms ease,
+    transform 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.js [data-reveal="stagger"] > :nth-child(2) {
+  transition-delay: 110ms;
+}
+.js [data-reveal="stagger"] > :nth-child(3) {
+  transition-delay: 220ms;
+}
+.js [data-reveal="stagger"] > :nth-child(4) {
+  transition-delay: 330ms;
+}
+.js [data-reveal="stagger"] > :nth-child(5) {
+  transition-delay: 440ms;
+}
+.js [data-reveal="stagger"] > :nth-child(n + 6) {
+  transition-delay: 550ms;
+}
+.js [data-reveal].is-visible,
+.js [data-reveal="stagger"].is-visible > * {
+  opacity: 1;
+  transform: none;
+}
+
+/* Cards lift a little on hover. */
+.lift {
+  transition:
+    transform 250ms ease,
+    box-shadow 250ms ease,
+    border-color 250ms ease;
+}
+.lift:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-panel);
+}
+
+/* The hero's search demo: the selected row slides in, the caret blinks. */
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+.demo-caret {
+  animation: caret 1s steps(1) infinite;
+}
+.demo-row {
+  transition:
+    background-color 300ms ease,
+    color 300ms ease,
+    opacity 300ms ease,
+    transform 300ms ease;
+}
+.demo-row[data-dim] {
+  opacity: 0.45;
+}
+.demo-row[data-selected] {
+  background: var(--lime);
+  color: var(--lime-text);
+}
+.demo-row[data-selected] .demo-tile {
+  background: color-mix(in oklab, var(--lime-text) 12%, transparent);
+  color: var(--lime-text);
+}
+.demo-row[data-selected] .demo-sub {
+  color: inherit;
+  opacity: 0.8;
+}
+.demo-row .demo-enter {
+  display: none;
+}
+@media (min-width: 640px) {
+  .demo-row[data-selected] .demo-enter {
+    display: inline;
+  }
+}
+
+/* A slow, soft glow behind the hero. */
+@keyframes drift {
+  from {
+    transform: translate(-50%, 0) scale(1);
+  }
+  to {
+    transform: translate(-46%, 24px) scale(1.08);
+  }
+}
+.hero-glow {
+  position: absolute;
+  left: 50%;
+  top: -60px;
+  width: min(900px, 120vw);
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--lime) 55%, transparent),
+    transparent
+  );
+  opacity: 0.55;
+  filter: blur(20px);
+  pointer-events: none;
+  z-index: -1;
+  animation: drift 14s ease-in-out infinite alternate;
+}
+
+/* Header: a soft shadow once the page scrolls. */
+.site-header {
+  transition:
+    box-shadow 250ms ease,
+    background-color 250ms ease;
+}
+.site-header[data-scrolled] {
+  background: color-mix(in oklab, var(--canvas) 85%, transparent);
+  box-shadow: 0 1px 0 var(--border);
+  backdrop-filter: blur(10px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .load-in > *,
+  .hero-glow,
+  .demo-caret {
+    animation: none;
+  }
+  .js [data-reveal],
+  .js [data-reveal="stagger"] > * {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .lift:hover {
+    transform: none;
+  }
+}

@@ -53,4 +53,24 @@ export const PADDLE = {
  * A page's public path. The site builds one file per page (`build.format: 'file'`), so at
  * build time Astro.url.pathname is `/docs/pro.html`; Vercel serves it as `/docs/pro`.
  */
-export const cleanPath = (pathname: string) => pathname.replace(/\.html$/, '').replace(/\/(index)?$/, '') || '/';
+export const cleanPath = (pathname: string) =>
+  pathname.replace(/\.html$/, '').replace(/\/(index)?$/, '') || '/';
+
+/**
+ * The website's contact form posts here: the license Worker's /contact route
+ * (services/license-webhook/src/contact.ts), which emails SUPPORT_EMAIL through Resend.
+ */
+export const CONTACT_ENDPOINT =
+  'https://decay-license-webhook.decay-license-webhook.workers.dev/contact';
+
+/** The maker (the About page; from aryangarg.com, lib/content/profile.ts + experience.ts). */
+export const MAKER = {
+  name: 'Aryan Garg',
+  role: 'Software Engineer 1',
+  company: 'Deloitte Consulting USI',
+  since: 'January 2024',
+  site: 'https://www.aryangarg.com',
+  github: 'https://github.com/code08-ind',
+  linkedin: 'https://www.linkedin.com/in/aryan-garg-661552198/',
+  medium: 'https://medium.com/@gargaryan82000',
+} as const;

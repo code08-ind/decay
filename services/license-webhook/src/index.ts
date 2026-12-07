@@ -2,10 +2,12 @@
 // license key, emailed to the buyer. Stateless: a transaction's key is derived from the
 // transaction (its id and time), so a retried notification issues the same key.
 //
-// POST /webhooks/purchase   (anything else: 404)
+// POST /webhooks/purchase   (POST/OPTIONS /contact: the website's contact form, contact.ts;
+//                            anything else: 404)
 //   401 bad or stale signature · 200 ignored (not a completed Decay Pro purchase)
 //   200 sent · 500 failed (Paddle retries non-2xx answers)
 
+import { handleContact } from './contact';
 import { licenseMail, send } from './email';
 import { hexSeed, issue } from './license';
 import { fetchCustomer, parseTransaction, verifySignature } from './paddle';
@@ -18,6 +20,8 @@ export interface Env {
   LICENSE_SIGNING_KEY: string;
   RESEND_API_KEY: string;
   EMAIL_FROM: string;
+  /** Sender of the contact form's emails; else EMAIL_FROM. */
+  CONTACT_FROM?: string;
   /** Decay Pro's price ids (`pri_…`, comma-separated); empty: any. */
   PADDLE_PRICE_IDS?: string;
   /** "sandbox" while testing against Paddle's sandbox. */
@@ -37,6 +41,7 @@ export async function handle(
   nowS: number = Math.floor(Date.now() / 1000),
 ): Promise<Response> {
   const url = new URL(request.url);
+  if (url.pathname === '/contact') return handleContact(request, env, fetcher);
   if (request.method !== 'POST' || url.pathname !== '/webhooks/purchase') {
     return answer(404, 'not found');
   }

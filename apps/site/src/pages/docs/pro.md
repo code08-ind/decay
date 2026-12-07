@@ -14,7 +14,7 @@ Decay is free. **Decay Pro** is a one-time purchase ($24 plus local tax where it
 - **Unlimited custom timing rules** (three without Pro).
 - **Batch names** made on your computer (Settings → Privacy & data): Apple's on-device model on Macs with Apple Intelligence, the words the tabs share elsewhere.
 
-[**Buy Decay Pro — $24**](/buy) (checkout by Paddle, our merchant of record).
+[**Buy Decay Pro — $24**](/buy) (payment is handled by Paddle, the company that sells Decay Pro for me).
 
 ## Trial
 

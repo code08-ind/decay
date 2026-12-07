@@ -8,6 +8,12 @@ description: Install Decay, add the extension, and spend a week in shadow mode.
 
 Decay archives the browser tabs and hides the app windows you've stopped using, and brings any of them back with one shortcut. Setting it up takes about five minutes.
 
+**Words you'll see**
+- **Archive**: the searchable list of every tab Decay put away. Anything in it can be opened again.
+- **Stale**: a tab or window you haven't used for a while (only time at your computer counts).
+- **Sweep**: one small tidy-up, when Decay puts a few stale tabs in the archive. Every sweep can be undone.
+- **Shadow mode**: your first week, when Decay closes nothing and only shows what it *would* have done.
+
 ## 1. Install the app
 
 [Download Decay](/download) for macOS (14 or later) or Windows (10 or 11) and open it. A short guide walks you through the rest.

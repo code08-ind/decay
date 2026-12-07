@@ -1,191 +1,237 @@
 ---
 // The landing page (Designs/17), with only what Decay does today: no sync, no device
-// limit, no sample numbers.
+// limit, no sample numbers. Written for people who aren't technical: short sentences,
+// everyday words. Motion: the hero rises in on load (.load-in), sections fade up as they
+// scroll into view ([data-reveal], Base.astro), the search demo types by itself.
 import OsIcon from '../components/OsIcon.astro';
 import Base from '../layouts/Base.astro';
 import { REPO } from '../consts';
 
-const works = ['Google Chrome', 'Microsoft Edge', 'Brave', 'Firefox', 'macOS Finder', 'Windows Explorer'];
+const works = ['Google Chrome', 'Microsoft Edge', 'Brave', 'Firefox', 'Mac Finder', 'Windows File Explorer'];
+// The search demo: each query picks its row.
 const results = [
-  { letter: 'S', title: 'Stripe pricing — Compare plans', where: 'stripe.com / pricing', why: 'Unused 61 active h' },
-  { letter: 'L', title: 'Linear — Cycle 42 roadmap', where: 'linear.app', why: 'Unused 48 active h' },
-  { letter: 'G', title: 'Pull request #418: cache logic', where: 'github.com', why: 'Unused 24 active h' },
+  { letter: 'S', title: 'Stripe pricing — Compare plans', where: 'stripe.com / pricing', why: 'Unused for 61 hours', query: 'pricing' },
+  { letter: 'L', title: 'Linear — Cycle 42 roadmap', where: 'linear.app', why: 'Unused for 48 hours', query: 'roadmap' },
+  { letter: 'G', title: 'Pull request #418: cache logic', where: 'github.com', why: 'Unused for 24 hours', query: 'cache' },
+];
+const usage = [
+  { n: '1', title: 'Install it once', text: 'Download Decay for Mac or Windows and add its browser extension. It takes about five minutes.' },
+  { n: '2', title: 'Work as usual', text: 'Decay notices the tabs you stop using and quietly puts them away for you.' },
+  { n: '3', title: 'Get anything back', text: 'Press one shortcut, type a word, press Enter. The tab opens again.' },
 ];
 const free = [
-  'Tab archiving by active time, with Undo',
-  'Search and restore anything, one at a time',
-  'Hiding app windows you stopped using',
-  'Rules: always keep, never record',
-  '3 custom timing rules',
-  '90 days of archive',
-  'Export and import',
+  'Puts away tabs you stopped using (with Undo)',
+  'Search and bring back any saved tab',
+  'Tucks away app windows you left alone',
+  'Rules like “always keep this site”',
+  'Up to 3 custom timing rules',
+  'Keeps your saved tabs for 90 days',
+  'Export and import your saved tabs',
 ];
 const pro = [
   'Everything in Free',
-  'Closes stale Finder and Explorer folder windows (they reopen from the archive)',
-  'Restore a whole batch at once, in its original order',
-  'Keep the archive as long as you like',
-  'Unlimited custom timing rules',
-  'Names for archived batches, made on your computer',
+  'Also closes Finder and File Explorer folder windows you stopped using (you can open them again later)',
+  'Bring back a whole group of tabs at once, in the same order',
+  'Keep your saved tabs for as long as you like',
+  'As many custom timing rules as you want',
+  'Automatic names for groups of saved tabs',
 ];
 const faq = [
   {
+    q: 'Who is Decay for?',
+    a: 'Anyone who keeps lots of tabs open “just in case” and then can’t find anything. You don’t need to be good with computers: install it, and it works in the background.',
+  },
+  {
     q: 'Will Decay close a page I’m typing in?',
-    a: 'No. With your permission it checks a page for unsaved typing, an upload or a “leave site?” prompt right before archiving it, and skips it. Pinned tabs, tabs playing audio and sites you mark “always keep” are never touched.',
+    a: 'No. Right before it closes a tab, Decay checks for unsaved typing, an upload or a “leave this page?” message, and skips that tab. It also never touches pinned tabs, tabs playing sound, or sites you tell it to keep.',
   },
   {
-    q: 'How does it decide a tab is stale?',
-    a: 'By active time: time only counts while you’re actually using your computer. A weekend away doesn’t make Monday’s tabs old. And sweeps wait while you’re in a call or a meeting.',
+    q: 'How does it know a tab is old?',
+    a: 'It only counts the time you’re actually at your computer. Nights, weekends and holidays don’t count, so Monday’s tabs aren’t “old” just because you took Sunday off. It also waits while you’re on a call.',
   },
   {
-    q: 'Does anything leave my computer?',
-    a: 'No account, no analytics. The app checks for updates once a day; crash reports are off unless you turn them on. Everything Decay records stays on your computer, in an encrypted database.',
+    q: 'Does it send my browsing anywhere?',
+    a: 'No. There’s no account and no tracking. Everything Decay saves stays on your computer, locked with encryption. It only goes online to check for updates once a day, and to send crash reports if you turn them on.',
   },
   {
     q: 'What if I need a tab back months later?',
-    a: 'Search finds anything in the archive by title, site or address. The free version keeps 90 days; Decay Pro keeps it as long as you choose.',
+    a: 'Search finds it by its title, the website or the address. The free version keeps saved tabs for 90 days. Decay Pro keeps them for as long as you choose.',
   },
   {
     q: 'Is it a subscription?',
-    a: 'No. Decay is free; Decay Pro is a one-time $24 (plus local tax where it applies), with a 14-day free trial and no account.',
+    a: 'No. Decay is free. Decay Pro is a single $24 payment (plus local tax where it applies). You can try Pro free for 14 days first, without an account or a card.',
   },
 ];
+const check = 'M5 12.5l4.5 4.5L19 7.5';
 ---
 
 <Base title="Decay">
-  <section class="mx-auto max-w-4xl px-5 pt-12 text-center">
-    <p class="mx-auto mb-6 inline-flex rounded-full bg-chip px-3 py-1 text-xs font-medium text-chip-ink">
-      macOS &amp; Windows · Chrome, Edge, Brave &amp; Firefox
-    </p>
-    <h1 class="font-serif text-5xl leading-[1.05] md:text-7xl">Your tabs, gently put away.</h1>
-    <p class="mx-auto mt-6 max-w-2xl text-lg text-muted">
-      Decay watches what you actually use and quietly archives the rest. Search and restore
-      anything in a keystroke — nothing is ever lost.
-    </p>
-    <div class="mt-8 flex flex-wrap justify-center gap-3">
-      <a href="/download?os=mac" class="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-medium text-primary-ink"><OsIcon os="mac" />Download for Mac</a>
-      <a href="/download?os=windows" class="inline-flex items-center gap-2 rounded-full border border-line-strong bg-surface px-6 py-3 font-medium"><OsIcon os="windows" size={16} />Download for Windows</a>
+  <section class="relative isolate mx-auto max-w-4xl px-5 pt-10 text-center md:pt-14">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="load-in">
+      <p class="mx-auto mb-6 inline-flex rounded-full bg-chip px-3 py-1 text-xs font-medium text-chip-ink">
+        Free for Mac &amp; Windows · Works with Chrome, Edge, Brave &amp; Firefox
+      </p>
+      <h1 class="font-serif text-5xl leading-[1.05] md:text-7xl">Your tabs, gently put away.</h1>
+      <p class="mx-auto mt-6 max-w-2xl text-lg text-muted md:text-xl">
+        Too many tabs open? Decay notices the ones you haven’t used in a while and tidies them
+        away for you. Need one back? Press one shortcut, type a word, and it’s open again.
+        <strong class="font-medium text-ink">Nothing is ever lost.</strong>
+      </p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a href="/download?os=mac" class="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-medium text-primary-ink"><OsIcon os="mac" />Download for Mac</a>
+        <a href="/download?os=windows" class="inline-flex items-center gap-2 rounded-full border border-line-strong bg-surface px-6 py-3 font-medium"><OsIcon os="windows" size={16} />Download for Windows</a>
+      </div>
+      <p class="mt-4 text-sm text-faint">Free to use · No sign-up · Your data stays on your computer</p>
     </div>
-    <p class="mt-4 text-sm text-faint">Free · Decay Pro is a one-time $24 · no account</p>
   </section>
 
-  <section aria-label="The search panel" class="mx-auto mt-16 max-w-3xl px-5">
+  <section aria-label="How you use Decay" class="mx-auto mt-14 max-w-5xl px-5">
+    <ol class="grid gap-4 md:grid-cols-3" data-reveal="stagger">
+      {usage.map((u) => (
+        <li class="lift flex gap-4 rounded-3xl border border-line bg-surface p-5">
+          <span class="grid size-9 shrink-0 place-items-center rounded-full bg-chip font-semibold text-chip-ink">{u.n}</span>
+          <span>
+            <span class="block font-semibold">{u.title}</span>
+            <span class="mt-1 block text-sm text-muted">{u.text}</span>
+          </span>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section aria-label="See it in action: the search panel" class="mx-auto mt-16 max-w-3xl px-5" data-reveal>
     <div class="rounded-[28px] bg-feature p-6 shadow-lg md:p-10">
       <div class="rounded-2xl bg-surface p-3 shadow-xl">
         <div class="flex items-center gap-3 rounded-xl bg-surface-2 px-4 py-3">
           <span aria-hidden="true" class="text-faint">⌕</span>
-          <span class="flex-1 text-start">pricing<span class="animate-pulse">|</span></span>
+          <span class="flex-1 text-start"><span id="demo-query">pricing</span><span class="demo-caret" aria-hidden="true">|</span></span>
           <span class="rounded-md bg-surface px-2 py-0.5 font-mono text-xs text-muted">⌥⌘D</span>
         </div>
-        <ul class="mt-2 grid gap-1 text-start">
+        <ul class="mt-2 grid gap-1 text-start" id="demo-results">
           {results.map((r, i) => (
-            <li class:list={['flex min-w-0 items-center gap-3 rounded-xl px-3 py-2.5', i === 0 && 'bg-lime text-lime-ink']}>
-              {/* On the lime (selected) row the tile is a tint of the row's own ink, so the letter reads in both themes. */}
-              <span aria-hidden="true" class:list={['grid size-8 shrink-0 place-items-center rounded-lg text-sm font-semibold', i === 0 ? 'bg-lime-ink/12 text-lime-ink' : 'bg-surface-3']}>{r.letter}</span>
+            <li class="demo-row flex min-w-0 items-center gap-3 rounded-xl px-3 py-2.5" data-query={r.query} data-selected={i === 0 ? '' : undefined}>
+              <span aria-hidden="true" class="demo-tile grid size-8 shrink-0 place-items-center rounded-lg bg-surface-3 text-sm font-semibold">{r.letter}</span>
               <span class="min-w-0 flex-1">
                 <span class="block truncate text-sm font-medium">{r.title}</span>
-                <span class:list={['block truncate font-mono text-xs', i === 0 ? 'opacity-80' : 'text-muted']}>{r.where}</span>
+                <span class="demo-sub block truncate font-mono text-xs text-muted">{r.where}</span>
               </span>
-              <span class:list={['hidden font-mono text-[11px] sm:block', i === 0 ? 'opacity-80' : 'text-faint']}>{r.why}</span>
-              {i === 0 && <span class="hidden shrink-0 font-mono text-xs opacity-80 sm:inline">↵ Restore</span>}
+              <span class="demo-sub hidden font-mono text-[11px] text-faint sm:block">{r.why}</span>
+              <span class="demo-enter shrink-0 font-mono text-xs opacity-80">↵ Open</span>
             </li>
           ))}
         </ul>
       </div>
-      <p class="mt-4 text-center text-sm text-feature-sub">Type a few letters, press Return: the tab is back in its window.</p>
+      <p class="mt-4 text-center text-sm text-feature-sub">Type a few letters and press Enter. The tab opens again, right where it was.</p>
     </div>
   </section>
 
-  <section aria-label="Works with" class="mx-auto mt-16 max-w-5xl px-5 text-center">
+  <section aria-label="Works with" class="mx-auto mt-16 max-w-5xl px-5 text-center" data-reveal>
     <p class="text-xs font-semibold tracking-wider text-faint uppercase">Works quietly with</p>
     <ul class="mt-4 flex flex-wrap justify-center gap-x-8 gap-y-3 text-muted">
       {works.map((w) => <li>{w}</li>)}
     </ul>
   </section>
 
-  <section id="how" class="mx-auto mt-28 max-w-6xl scroll-mt-8 px-5">
-    <p class="text-center text-xs font-semibold tracking-wider text-accent-text uppercase">Calm automation</p>
-    <h2 class="mt-2 text-center font-serif text-4xl">How Decay stays out of your way.</h2>
-    <p class="mx-auto mt-3 max-w-2xl text-center text-muted">
-      Your tabs should reflect what’s on your mind now, not every question you looked into this month.
-    </p>
-    <div class="mt-12 grid gap-5 md:grid-cols-3">
-      <article class="rounded-3xl border border-line bg-surface p-6">
+  <section id="how" class="mx-auto mt-28 max-w-6xl scroll-mt-24 px-5">
+    <div data-reveal>
+      <p class="text-center text-xs font-semibold tracking-wider text-accent-text uppercase">How it works</p>
+      <h2 class="mt-2 text-center font-serif text-4xl">It tidies up, so you don’t have to.</h2>
+      <p class="mx-auto mt-3 max-w-2xl text-center text-muted">
+        Your open tabs should be about what you’re doing today, not everything you looked at this month.
+      </p>
+    </div>
+    <div class="mt-12 grid gap-5 md:grid-cols-3" data-reveal="stagger">
+      <article class="lift rounded-3xl border border-line bg-surface p-6">
         <p class="grid size-8 place-items-center rounded-full bg-chip text-sm font-semibold text-chip-ink">1</p>
-        <h3 class="mt-4 font-serif text-2xl">It watches quietly</h3>
-        <p class="mt-2 text-muted">Time only counts while you’re working: screen locked, asleep or away, nothing ages. While you’re in a call, sweeps wait.</p>
+        <h3 class="mt-4 font-serif text-2xl">It only counts your working time</h3>
+        <p class="mt-2 text-muted">Decay only counts the time you’re at your computer. When it’s locked, asleep or you’re away, nothing gets older. It also waits while you’re on a call.</p>
       </article>
-      <article class="rounded-3xl border border-line bg-surface p-6">
+      <article class="lift rounded-3xl border border-line bg-surface p-6">
         <p class="grid size-8 place-items-center rounded-full bg-chip text-sm font-semibold text-chip-ink">2</p>
-        <h3 class="mt-4 font-serif text-2xl">Stale things fade</h3>
-        <p class="mt-2 text-muted">Fresh while you use them, stale when you don’t, then archived in small, quiet sweeps. Idle app windows are minimised out of the way.</p>
-        <ol class="mt-4 flex flex-wrap gap-2 text-xs">
-          {['Fresh', 'Stale', 'Hidden', 'Archived'].map((s) => <li class="rounded-full bg-surface-2 px-2.5 py-1">{s}</li>)}
+        <h3 class="mt-4 font-serif text-2xl">Unused tabs are put away</h3>
+        <p class="mt-2 text-muted">A tab you keep ignoring is closed and saved in your <strong class="font-medium text-ink">archive</strong>, a searchable list of everything Decay put away. App windows you left alone are only minimised, never closed.</p>
+        <ol class="mt-4 flex flex-wrap items-center gap-1.5 text-xs" aria-label="What happens to a tab over time">
+          {['In use', 'Not used lately', 'Saved in archive'].map((s, i) => (
+            <>
+              {i > 0 && <li aria-hidden="true" class="text-faint">→</li>}
+              <li class="rounded-full bg-surface-2 px-2.5 py-1">{s}</li>
+            </>
+          ))}
         </ol>
       </article>
-      <article class="rounded-3xl border border-line bg-surface p-6">
+      <article class="lift rounded-3xl border border-line bg-surface p-6">
         <p class="grid size-8 place-items-center rounded-full bg-chip text-sm font-semibold text-chip-ink">3</p>
-        <h3 class="mt-4 font-serif text-2xl">Everything comes back</h3>
-        <p class="mt-2 text-muted">Press <kbd class="rounded bg-surface-2 px-1.5 font-mono text-sm">⌥⌘D</kbd> (Windows: <kbd class="rounded bg-surface-2 px-1.5 font-mono text-sm">Ctrl+Alt+D</kbd>), type a word or a site, press Return. The tab reopens in its original window.</p>
+        <h3 class="mt-4 font-serif text-2xl">Anything comes back</h3>
+        <p class="mt-2 text-muted">Press <kbd class="rounded bg-surface-2 px-1.5 font-mono text-sm">⌥⌘D</kbd> on a Mac (<kbd class="rounded bg-surface-2 px-1.5 font-mono text-sm">Ctrl+Alt+D</kbd> on Windows), type a word or a website, and press Enter. The tab opens in the same window it was in.</p>
       </article>
     </div>
   </section>
 
   <section class="mx-auto mt-28 max-w-6xl px-5">
-    <h2 class="text-center font-serif text-4xl">Built to be trusted with your tabs.</h2>
-    <div class="mt-12 grid gap-5 md:grid-cols-2">
-      <article class="rounded-3xl bg-feature p-8 text-feature-ink">
-        <p class="text-xs font-semibold tracking-wider text-feature-sub uppercase">Shadow mode first</p>
-        <h3 class="mt-2 font-serif text-3xl">For a week, Decay only shows what it would do.</h3>
-        <p class="mt-3 text-feature-sub">Nothing is closed while you check its judgement. Turn on automatic mode only when you’re comfortable.</p>
+    <h2 class="text-center font-serif text-4xl" data-reveal>Safe from day one.</h2>
+    <div class="mt-12 grid gap-5 md:grid-cols-2" data-reveal="stagger">
+      <article class="lift rounded-3xl bg-feature p-8 text-feature-ink">
+        <p class="text-xs font-semibold tracking-wider text-feature-sub uppercase">A practice week first</p>
+        <h3 class="mt-2 font-serif text-3xl">For your first week, Decay closes nothing.</h3>
+        <p class="mt-3 text-feature-sub">It only shows you what it <em>would</em> have put away, so you can see if you agree. You switch it on for real when you’re ready. (In the app this is called “shadow mode”.)</p>
       </article>
-      <article class="rounded-3xl border border-line bg-surface p-8">
-        <h3 class="font-serif text-2xl">Undo any sweep</h3>
-        <p class="mt-2 text-muted">Every sweep is small and comes with Undo. Recent sweeps stay in the Library, ready to put back.</p>
+      <article class="lift rounded-3xl border border-line bg-surface p-8">
+        <h3 class="font-serif text-2xl">Changed your mind? Undo.</h3>
+        <p class="mt-2 text-muted">Decay tidies up a few tabs at a time, and every tidy-up can be undone with one click. Recent ones stay in your Library, ready to put back.</p>
       </article>
-      <article class="rounded-3xl border border-line bg-surface p-8">
-        <h3 class="font-serif text-2xl">Never touches what you’re using</h3>
-        <p class="mt-2 text-muted">Pinned tabs, tabs playing audio, pages you’re typing in, and sites you mark “always keep”. Windows are only ever minimised; only folder windows are closed (Pro).</p>
+      <article class="lift rounded-3xl border border-line bg-surface p-8">
+        <h3 class="font-serif text-2xl">It leaves alone what you’re using</h3>
+        <p class="mt-2 text-muted">Pinned tabs, tabs playing music or video, pages where you’re typing, and any site you say to keep. App windows are only minimised. With Pro, folder windows can be closed too.</p>
       </article>
-      <article class="rounded-3xl border border-line bg-surface p-8">
-        <h3 class="font-serif text-2xl">Rules in plain language</h3>
-        <p class="mt-2 text-muted">“Always keep mail.google.com”, “never record my bank”, “let YouTube go sooner”. Test a rule against your open tabs before saving it.</p>
+      <article class="lift rounded-3xl border border-line bg-surface p-8">
+        <h3 class="font-serif text-2xl">Simple rules, in your words</h3>
+        <p class="mt-2 text-muted">“Always keep Gmail.” “Never save my bank.” “Close YouTube tabs sooner.” You can try a rule on your open tabs before you save it.</p>
       </article>
     </div>
   </section>
 
-  <section class="mx-auto mt-28 max-w-6xl px-5">
+  <section class="mx-auto mt-28 max-w-6xl px-5" data-reveal>
     <div class="rounded-[32px] bg-feature px-8 py-14 text-feature-ink">
       <p class="text-center text-xs font-semibold tracking-wider text-feature-sub uppercase">Private by design</p>
-      <h2 class="mt-2 text-center font-serif text-4xl">Local-only. Open core.</h2>
-      <div class="mt-10 grid gap-5 md:grid-cols-3">
+      <h2 class="mt-2 text-center font-serif text-4xl">Your tabs stay yours.</h2>
+      <div class="mt-10 grid gap-5 md:grid-cols-3" data-reveal="stagger">
         <div class="rounded-2xl bg-feature-tile p-6">
-          <h3 class="font-semibold">Stays on your computer</h3>
-          <p class="mt-2 text-sm text-feature-sub">Everything Decay records is in an encrypted database on your computer. No account, no analytics.</p>
+          <h3 class="font-semibold">Kept on your computer</h3>
+          <p class="mt-2 text-sm text-feature-sub">Everything Decay saves stays on your computer, locked with encryption. No account, no tracking.</p>
         </div>
         <div class="rounded-2xl bg-feature-tile p-6">
-          <h3 class="font-semibold">Check it yourself</h3>
-          <p class="mt-2 text-sm text-feature-sub">The engine, the storage and the browser extension are open source. <a class="underline" href={REPO}>Read the code</a>.</p>
+          <h3 class="font-semibold">Open for anyone to check</h3>
+          <p class="mt-2 text-sm text-feature-sub">The main parts of Decay are open source, so anyone can read exactly what it does. <a class="underline" href={REPO}>See the code</a>.</p>
         </div>
         <div class="rounded-2xl bg-feature-tile p-6">
-          <h3 class="font-semibold">Quiet on the network</h3>
-          <p class="mt-2 text-sm text-feature-sub">A daily update check, and crash reports only if you turn them on. That’s all.</p>
+          <h3 class="font-semibold">Barely uses the internet</h3>
+          <p class="mt-2 text-sm text-feature-sub">It checks for updates once a day. Crash reports are sent only if you turn them on. That’s all.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="pricing" class="mx-auto mt-28 max-w-5xl scroll-mt-8 px-5">
-    <h2 class="text-center font-serif text-4xl">Fair software, no subscription.</h2>
-    <p class="mt-3 text-center text-muted">Free for good. Decay Pro is a one-time $24.</p>
-    <div class="mt-12 grid gap-5 md:grid-cols-2">
-      <article class="flex flex-col rounded-3xl border-2 border-line bg-surface p-8">
+  <section id="pricing" class="mx-auto mt-28 max-w-5xl scroll-mt-24 px-5">
+    <div data-reveal>
+      <h2 class="text-center font-serif text-4xl">Simple pricing. No subscription.</h2>
+      <p class="mt-3 text-center text-muted">Use Decay free for as long as you like. Pay once for Pro if you want more.</p>
+    </div>
+    <div class="mt-12 grid gap-5 md:grid-cols-2" data-reveal="stagger">
+      <article class="lift flex flex-col rounded-3xl border-2 border-line bg-surface p-8">
         <h3 class="font-serif text-2xl">Free</h3>
-        <p class="mt-1 text-sm text-muted"><span class="font-serif text-3xl text-ink">$0</span> forever · no account</p>
-        <ul class="mt-6 grid gap-2.5 text-sm">
+        <div class="mt-3 flex items-end gap-3">
+          <span class="font-serif text-6xl leading-none">$0</span>
+          <span class="pb-1 text-sm leading-tight text-muted">free<br />forever</span>
+        </div>
+        <ul class="mt-5 flex flex-wrap gap-2 text-xs font-medium" aria-label="Good to know">
+          <li class="rounded-full bg-surface-2 px-3 py-1.5">No sign-up needed</li>
+          <li class="rounded-full bg-surface-2 px-3 py-1.5">Mac &amp; Windows</li>
+        </ul>
+        <ul class="mt-6 grid gap-2.5 border-t border-line pt-6 text-sm">
           {free.map((f) => (
             <li class="flex gap-2.5">
-              <svg class="mt-0.5 size-4 shrink-0 text-accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+              <svg class="mt-0.5 size-4 shrink-0 text-accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={check} /></svg>
               <span>{f}</span>
             </li>
           ))}
@@ -194,28 +240,41 @@ const faq = [
           <a href="/download?os=auto" class="inline-block rounded-full border border-line-strong px-5 py-2.5 font-medium">Download free</a>
         </div>
       </article>
-      <article class="flex flex-col rounded-3xl border-2 border-accent bg-surface p-8">
+      <article class="lift relative flex flex-col rounded-3xl border-2 border-accent bg-surface p-8">
+        <p class="absolute -top-3 end-6 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-ink">Pay once, keep forever</p>
         <h3 class="font-serif text-2xl">Decay Pro</h3>
-        <p class="mt-1 text-sm text-muted"><span class="font-serif text-3xl text-ink">$24</span> one-time + local tax · 14-day free trial · no account</p>
-        <ul class="mt-6 grid gap-2.5 text-sm">
+        <div class="mt-3 flex items-end gap-3">
+          <span class="font-serif text-6xl leading-none">$24</span>
+          <span class="pb-1 text-sm leading-tight text-muted">one-time<br />payment</span>
+        </div>
+        <ul class="mt-5 flex flex-wrap gap-2 text-xs font-medium" aria-label="Good to know">
+          {['14-day free trial', 'No subscription', 'No sign-up needed'].map((t) => (
+            <li class="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1.5 text-ink">
+              <svg class="size-3.5 text-accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={check} /></svg>
+              {t}
+            </li>
+          ))}
+        </ul>
+        <ul class="mt-6 grid gap-2.5 border-t border-line pt-6 text-sm">
           {pro.map((f) => (
             <li class="flex gap-2.5">
-              <svg class="mt-0.5 size-4 shrink-0 text-accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+              <svg class="mt-0.5 size-4 shrink-0 text-accent-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={check} /></svg>
               <span>{f}</span>
             </li>
           ))}
         </ul>
         <div class="mt-auto flex flex-wrap items-center gap-4 pt-8">
           <a href="/buy" class="inline-block rounded-full bg-primary px-5 py-2.5 font-medium text-primary-ink">Buy Decay Pro — $24</a>
-          <a href="/docs/pro" class="text-sm text-muted underline underline-offset-2 hover:text-ink">About Decay Pro</a>
+          <a href="/docs/pro" class="text-sm text-muted underline underline-offset-2 hover:text-ink">Try it free first</a>
         </div>
+        <p class="mt-4 text-xs text-faint">Local tax may be added at checkout, depending on where you live.</p>
       </article>
     </div>
   </section>
 
   <section class="mx-auto mt-28 max-w-3xl px-5">
-    <h2 class="text-center font-serif text-4xl">Questions</h2>
-    <div class="mt-8 grid gap-3">
+    <h2 class="text-center font-serif text-4xl" data-reveal>Questions</h2>
+    <div class="mt-8 grid gap-3" data-reveal="stagger">
       {faq.map((f) => (
         <details class="faq rounded-2xl border border-line bg-surface px-5 py-4 transition-colors hover:border-line-strong">
           <summary class="flex cursor-pointer items-center gap-4 font-medium">{f.q}</summary>
@@ -223,11 +282,51 @@ const faq = [
         </details>
       ))}
     </div>
+    <p class="mt-6 text-center text-sm text-muted" data-reveal>
+      Still have a question? <a href="/contact" class="underline underline-offset-2 hover:text-ink">Send me a message</a>.
+    </p>
   </section>
 
-  <section class="mx-auto mt-28 max-w-3xl px-5 text-center">
-    <h2 class="font-serif text-4xl">Close fewer tabs. Lose nothing.</h2>
-    <p class="mt-3 text-muted">Start with a week of shadow mode and see what Decay would tidy up.</p>
-    <a href="/download?os=auto" class="mt-8 inline-block rounded-full bg-primary px-6 py-3 font-medium text-primary-ink">Download Decay</a>
+  <section class="mx-auto mt-28 max-w-3xl px-5 text-center" data-reveal>
+    <h2 class="font-serif text-4xl">Fewer tabs. Nothing lost.</h2>
+    <p class="mt-3 text-muted">Start with a practice week and see what Decay would tidy up for you.</p>
+    <a href="/download?os=auto" class="mt-8 inline-block rounded-full bg-primary px-6 py-3 font-medium text-primary-ink">Download Decay — it’s free</a>
   </section>
+
+  <script>
+    // The search demo types a few searches by itself and picks the matching tab. Static
+    // (first search shown) when the visitor prefers less motion; paused while off screen.
+    const query = document.getElementById('demo-query');
+    const rows = [...document.querySelectorAll<HTMLElement>('#demo-results .demo-row')];
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (query && rows.length && !still) {
+      const words = rows.map((r) => r.dataset.query ?? '');
+      const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+      let onScreen = false;
+      new IntersectionObserver(([e]) => (onScreen = e.isIntersecting)).observe(query);
+      const select = (word: string | null) =>
+        rows.forEach((r) => {
+          const hit = word !== null && r.dataset.query === word;
+          r.toggleAttribute('data-selected', hit);
+          r.toggleAttribute('data-dim', word !== null && !hit);
+        });
+      (async () => {
+        await wait(1800);
+        for (let i = 1; ; i = (i + 1) % words.length) {
+          while (!onScreen || document.hidden) await wait(400);
+          for (let t = query.textContent ?? ''; t.length; t = t.slice(0, -1)) {
+            query.textContent = t.slice(0, -1);
+            await wait(45);
+          }
+          select(null);
+          for (const ch of words[i]) {
+            query.textContent += ch;
+            await wait(110);
+          }
+          select(words[i]);
+          await wait(2400);
+        }
+      })();
+    }
+  </script>
 </Base>

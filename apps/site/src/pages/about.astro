@@ -1,0 +1,94 @@
+---
+// About the maker, and why Decay exists. Role and company from aryangarg.com
+// (lib/content/profile.ts, experience.ts); photo copied from its public/aryan.jpg.
+import Base from '../layouts/Base.astro';
+import { MAKER, REPO } from '../consts';
+
+const why = [
+  {
+    title: 'The problem',
+    text: 'Like a lot of people, I kept dozens of tabs open: an article to read later, a few products I was comparing, a page I might need again. Closing them felt risky. Keeping them made my computer slow and my head busy. Every few days I’d close everything at once, and the next morning I’d need one of them back.',
+  },
+  {
+    title: 'What I wanted',
+    text: 'Something that tidies up for me but never throws anything away. Something that knows the difference between “I haven’t looked at this today” and “I took the weekend off”. And something private: no account, and nothing about my browsing sent to anyone.',
+  },
+  {
+    title: 'So I built it',
+    text: 'I couldn’t find a tool that did all of that, so I built Decay in my spare time. It quietly puts away the tabs and windows you stopped using, and brings any of them back with one shortcut. I use it every day.',
+  },
+];
+const promises = [
+  'Decay is free to use, and always will be.',
+  'Decay Pro is a single payment. No subscription, ever.',
+  'No account, no tracking. Your data stays on your computer.',
+  'I read every message myself.',
+];
+---
+
+<Base title="About" description="Decay is made by Aryan Garg, a software engineer and tech enthusiast. Why he built it, and what he promises.">
+  <section class="mx-auto max-w-4xl px-5 pt-10 md:pt-14">
+    <div class="load-in flex flex-col items-center gap-8 text-center md:flex-row md:items-center md:text-start">
+      <img src="/about/aryan.jpg" alt="Aryan Garg" width="200" height="200" class="size-40 shrink-0 rounded-[32px] object-cover shadow-lg md:size-52" />
+      <div>
+        <p class="inline-flex rounded-full bg-chip px-3 py-1 text-xs font-medium text-chip-ink">The person behind Decay</p>
+        <h1 class="mt-4 font-serif text-5xl leading-[1.05] md:text-6xl">Hi, I’m Aryan.</h1>
+        <p class="mt-4 text-lg text-muted">
+          I’m a tech enthusiast who loves making software that feels simple. By day I’m a
+          <strong class="font-medium text-ink">{MAKER.role} at {MAKER.company}</strong>, where I’ve
+          been building web applications for clients around the world since {MAKER.since}.
+          In my spare time, I make my own tools. Decay is one of them.
+        </p>
+        <div class="mt-6 flex flex-wrap justify-center gap-3 md:justify-start">
+          <a href={MAKER.site} class="rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-ink">My website</a>
+          <a href={MAKER.linkedin} class="rounded-full border border-line-strong px-5 py-2.5 text-sm font-medium">LinkedIn</a>
+          <a href={MAKER.github} class="rounded-full border border-line-strong px-5 py-2.5 text-sm font-medium">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto mt-24 max-w-4xl px-5">
+    <div data-reveal>
+      <p class="text-xs font-semibold tracking-wider text-accent-text uppercase">Why I built Decay</p>
+      <h2 class="mt-2 font-serif text-4xl">Too many tabs, and the fear of closing them.</h2>
+    </div>
+    <ol class="mt-10 grid gap-5 md:grid-cols-3" data-reveal="stagger">
+      {why.map((w, i) => (
+        <li class="lift rounded-3xl border border-line bg-surface p-6">
+          <p class="grid size-8 place-items-center rounded-full bg-chip text-sm font-semibold text-chip-ink">{i + 1}</p>
+          <h3 class="mt-4 font-serif text-2xl">{w.title}</h3>
+          <p class="mt-2 text-muted">{w.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="mx-auto mt-24 max-w-4xl px-5" data-reveal>
+    <div class="rounded-[32px] bg-feature px-8 py-12 text-feature-ink md:px-12">
+      <p class="text-xs font-semibold tracking-wider text-feature-sub uppercase">My promise to you</p>
+      <h2 class="mt-2 font-serif text-4xl">Fair, private and made with care.</h2>
+      <ul class="mt-8 grid gap-3 md:grid-cols-2" data-reveal="stagger">
+        {promises.map((p) => (
+          <li class="flex gap-3 rounded-2xl bg-feature-tile p-5">
+            <svg class="mt-0.5 size-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+            <span>{p}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-8 text-sm text-feature-sub">
+        The main parts of Decay are open source, so you don’t have to take my word for it:
+        <a class="underline" href={REPO}>read the code</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto mt-24 max-w-3xl px-5 text-center" data-reveal>
+    <h2 class="font-serif text-4xl">Say hello.</h2>
+    <p class="mt-3 text-muted">Questions, ideas, or something not working? I’d love to hear from you.</p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a href="/contact" class="rounded-full bg-primary px-6 py-3 font-medium text-primary-ink">Send me a message</a>
+      <a href="/download?os=auto" class="rounded-full border border-line-strong px-6 py-3 font-medium">Download Decay</a>
+    </div>
+  </section>
+</Base>

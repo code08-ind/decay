@@ -1,0 +1,146 @@
+---
+// The contact form. It posts JSON to the license Worker's /contact route
+// (services/license-webhook/src/contact.ts), which emails SUPPORT_EMAIL with the visitor
+// as reply-to. Without JavaScript, or if sending fails, the email address is the way.
+import Base from '../layouts/Base.astro';
+import { CONTACT_ENDPOINT, SUPPORT_EMAIL } from '../consts';
+
+const topics = [
+  { value: 'question', label: 'A question' },
+  { value: 'problem', label: 'Something isn’t working' },
+  { value: 'pro', label: 'Decay Pro or my license' },
+  { value: 'idea', label: 'An idea or feedback' },
+  { value: 'other', label: 'Something else' },
+];
+const field =
+  'mt-1.5 w-full rounded-xl border border-line bg-surface px-4 py-3 text-ink placeholder:text-faint transition-colors outline-none focus:border-line-strong focus:ring-2 focus:ring-focus';
+---
+
+<Base title="Contact" description="Send a question, a problem or an idea to the maker of Decay. Replies come by email.">
+  <section class="mx-auto grid max-w-5xl gap-12 px-5 pt-10 md:grid-cols-[1fr_1.3fr] md:pt-14">
+    <div class="load-in">
+      <p class="inline-flex rounded-full bg-chip px-3 py-1 text-xs font-medium text-chip-ink">Contact</p>
+      <h1 class="mt-4 font-serif text-5xl leading-[1.05]">Get in touch.</h1>
+      <p class="mt-4 text-lg text-muted">
+        Have a question, found a problem, or want to share an idea? Write to me here. I read
+        every message and usually reply within two working days.
+      </p>
+      <div class="mt-8 grid gap-3 text-sm">
+        <a href="/docs/troubleshooting" class="lift block rounded-2xl border border-line bg-surface p-4">
+          <span class="font-medium">Something not working?</span>
+          <span class="mt-0.5 block text-muted">The fixes for common problems might solve it right away.</span>
+        </a>
+        <a href="/docs" class="lift block rounded-2xl border border-line bg-surface p-4">
+          <span class="font-medium">New to Decay?</span>
+          <span class="mt-0.5 block text-muted">The help pages explain everything, step by step.</span>
+        </a>
+        <p class="px-1 pt-2 text-muted">
+          Prefer email? Write to <a class="underline underline-offset-2 hover:text-ink" href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
+        </p>
+      </div>
+    </div>
+
+    <div data-reveal>
+      <form id="contact-form" class="rounded-3xl border border-line bg-surface p-6 shadow-sm md:p-8" novalidate>
+        <div class="grid gap-5 sm:grid-cols-2">
+          <label class="block text-sm font-medium">
+            Your name
+            <input class={field} name="name" autocomplete="name" required maxlength="100" placeholder="Sam Lee" />
+          </label>
+          <label class="block text-sm font-medium">
+            Your email
+            <input class={field} name="email" type="email" autocomplete="email" required maxlength="200" placeholder="you@example.com" />
+          </label>
+        </div>
+        <label class="mt-5 block text-sm font-medium">
+          What is it about?
+          <select class={field} name="topic">
+            {topics.map((t) => <option value={t.value}>{t.label}</option>)}
+          </select>
+        </label>
+        <label class="mt-5 block text-sm font-medium">
+          Your message
+          <textarea class={`${field} min-h-40 resize-y`} name="message" required minlength="10" maxlength="5000" rows="6" placeholder="Tell me what’s on your mind. If something isn’t working, say what you expected and what happened."></textarea>
+        </label>
+        <!-- People never see this field; bots fill it in. -->
+        <div aria-hidden="true" class="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+          <label>Website <input name="website" tabindex="-1" autocomplete="off" /></label>
+        </div>
+        <p class="mt-4 text-xs text-faint">
+          I’ll only use your email to reply to you. Please don’t include passwords, card
+          numbers or your license key.
+        </p>
+        <p id="contact-error" role="alert" class="mt-4 hidden rounded-xl bg-danger-soft px-4 py-3 text-sm text-ink"></p>
+        <button type="submit" class="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-medium text-primary-ink disabled:opacity-60">
+          <span data-label>Send message</span>
+        </button>
+      </form>
+      <div id="contact-sent" class="hidden rounded-3xl border border-line bg-surface p-8 text-center shadow-sm" role="status" tabindex="-1">
+        <p class="mx-auto grid size-14 place-items-center rounded-full bg-accent-soft text-accent-text">
+          <svg class="size-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+        </p>
+        <h2 class="mt-4 font-serif text-3xl">Thank you! Your message is on its way.</h2>
+        <p class="mt-2 text-muted">I’ll reply to the email address you gave, usually within two working days.</p>
+        <a href="/" class="mt-6 inline-block rounded-full border border-line-strong px-5 py-2.5 font-medium">Back to the home page</a>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline define:vars={{ endpoint: CONTACT_ENDPOINT, support: SUPPORT_EMAIL }}>
+    (() => {
+      const form = document.getElementById('contact-form');
+      const error = document.getElementById('contact-error');
+      const sent = document.getElementById('contact-sent');
+      const button = form.querySelector('button[type="submit"]');
+      const label = button.querySelector('[data-label]');
+      const opened = Date.now();
+
+      const show = (text) => {
+        error.textContent = text;
+        error.classList.remove('hidden');
+      };
+      const check = (data) => {
+        if (!data.name.trim()) return ['name', 'Please tell me your name.'];
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email.trim())) return ['email', 'Please check your email address.'];
+        if (data.message.trim().length < 10) return ['message', 'Please write a little more (at least 10 characters).'];
+        return null;
+      };
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        error.classList.add('hidden');
+        const data = Object.fromEntries(new FormData(form));
+        const problem = check(data);
+        if (problem) {
+          show(problem[1]);
+          form.elements[problem[0]].focus();
+          return;
+        }
+        button.disabled = true;
+        label.textContent = 'Sending…';
+        try {
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ ...data, elapsedMs: Date.now() - opened }),
+          });
+          const body = await res.json().catch(() => ({}));
+          if (res.status === 400 && body.error) {
+            show(body.error);
+            button.disabled = false;
+            label.textContent = 'Send message';
+            return;
+          }
+          if (!res.ok || !body.ok) throw new Error('not sent');
+          form.classList.add('hidden');
+          sent.classList.remove('hidden');
+          sent.focus();
+        } catch {
+          show(`Sorry, your message couldn’t be sent. Please try again, or email ${support}.`);
+          button.disabled = false;
+          label.textContent = 'Send message';
+        }
+      });
+    })();
+  </script>
+</Base>
