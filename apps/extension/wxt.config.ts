@@ -49,10 +49,18 @@ export default defineConfig({
                 strict_min_version: '128.0',
                 // Mozilla's data-collection consent (required for new add-ons on AMO): nothing
                 // leaves the device by itself (the desktop app link is local native messaging).
-                // The one exception is feedback the user writes and sends on purpose from the
-                // feedback page (with optional technical details); check AMO's current policy
-                // on user-initiated sends before the 0.1.3 upload.
-                data_collection_permissions: { required: ['none'] },
+                // Feedback the user writes and sends from the feedback page is asked for there,
+                // on the Send click (Firefox 140+ shows its own consent prompt): the message
+                // (personalCommunications), an optional email (personallyIdentifyingInfo) and
+                // the optional technical details (technicalAndInteraction).
+                data_collection_permissions: {
+                  required: ['none'],
+                  optional: [
+                    'personalCommunications',
+                    'personallyIdentifyingInfo',
+                    'technicalAndInteraction',
+                  ],
+                },
               },
             },
           }

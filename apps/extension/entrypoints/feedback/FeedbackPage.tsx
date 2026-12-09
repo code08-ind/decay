@@ -6,7 +6,9 @@ import { PageHeader } from '@/components/PageHeader';
 import { browserKind, readLinkStatus } from '@/lib/bridge/chrome';
 import type { Mode } from '@/lib/db/types';
 import {
+  consentToSend,
   type Diagnostics,
+  dataCategories,
   type FeedbackKind,
   MAX_MESSAGE,
   problem,
@@ -77,6 +79,14 @@ export function FeedbackPage() {
   const send = async () => {
     const wrong = problem({ message, email });
     if (wrong) return setError(t(`feedback.${wrong}` as Key));
+    if (import.meta.env.FIREFOX) {
+      // Firefox's own consent prompt, straight from the click (no await before it).
+      const allowed = await consentToSend(
+        dataCategories({ email, includeDiagnostics: withDiag }),
+        (p) => browser.permissions.request(p as Parameters<typeof browser.permissions.request>[0]),
+      );
+      if (!allowed) return setError(t('feedback.notAllowed'));
+    }
     setError(null);
     setBusy(true);
     try {

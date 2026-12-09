@@ -1,5 +1,13 @@
 import { describe, expect, it, vi } from 'vitest';
-import { body, type Diagnostics, type FeedbackForm, problem, sendFeedback } from './feedback';
+import {
+  body,
+  consentToSend,
+  type Diagnostics,
+  dataCategories,
+  type FeedbackForm,
+  problem,
+  sendFeedback,
+} from './feedback';
 
 const diag: Diagnostics = {
   extVersion: '0.1.3',
@@ -51,5 +59,24 @@ describe('feedback', () => {
     await expect(sendFeedback(form, diag, offline)).rejects.toThrow('offline');
     const ok = vi.fn(async () => new Response('{"ok":true}')) as unknown as typeof fetch;
     await expect(sendFeedback(form, diag, ok)).resolves.toBeUndefined();
+  });
+
+  it('asks Firefox for only what this submission sends', async () => {
+    expect(dataCategories({ email: '', includeDiagnostics: false })).toEqual([
+      'personalCommunications',
+    ]);
+    expect(dataCategories({ email: 'a@b.co', includeDiagnostics: true })).toEqual([
+      'personalCommunications',
+      'personallyIdentifyingInfo',
+      'technicalAndInteraction',
+    ]);
+    expect(await consentToSend(['x'], async () => false)).toBe(false);
+    expect(await consentToSend(['x'], async () => true)).toBe(true);
+    // Firefox before 140 doesn't know the permission: the click was the consent.
+    expect(
+      await consentToSend(['x'], async () => {
+        throw new Error('Type error for parameter permissions');
+      }),
+    ).toBe(true);
   });
 });

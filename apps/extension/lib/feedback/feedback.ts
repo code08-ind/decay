@@ -82,3 +82,29 @@ export async function sendFeedback(
   }
   throw new Error(reason || `status ${res.status}`);
 }
+
+/** Firefox's data-collection categories a submission needs (Firefox asks the user). */
+export function dataCategories(form: Pick<FeedbackForm, 'email' | 'includeDiagnostics'>): string[] {
+  return [
+    'personalCommunications',
+    ...(form.email.trim() ? ['personallyIdentifyingInfo'] : []),
+    ...(form.includeDiagnostics ? ['technicalAndInteraction'] : []),
+  ];
+}
+
+/**
+ * Firefox: asks for the data-collection consent this submission needs. Must be called from
+ * the click itself (before any other await). `false`: the user said no. Firefox before 140
+ * (no built-in consent) and Chromium have nothing to ask: `true`.
+ */
+export async function consentToSend(
+  categories: string[],
+  request: (p: { data_collection: string[] }) => Promise<boolean>,
+): Promise<boolean> {
+  try {
+    return await request({ data_collection: categories });
+  } catch {
+    // Unknown permission type (Firefox < 140): the Send click is the consent.
+    return true;
+  }
+}

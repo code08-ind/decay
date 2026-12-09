@@ -79,6 +79,8 @@ export const en = {
   'feedback.another': 'Send more',
   'feedback.tooShort': 'Please write a little more.',
   'feedback.badEmail': 'Please check your email address, or leave it empty.',
+  'feedback.notAllowed':
+    'Firefox didn’t allow sending it. Click Send feedback again and choose Allow.',
   'feedback.offline': 'Your feedback couldn’t be sent: no internet connection. Please try again.',
   'feedback.failed': 'Your feedback couldn’t be sent: {reason}',
   'pages.nav': 'Decay pages',

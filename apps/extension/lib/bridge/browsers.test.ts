@@ -23,7 +23,15 @@ describe('browsers', () => {
       gecko: {
         id: FIREFOX_EXTENSION_ID,
         strict_min_version: '128.0',
-        data_collection_permissions: { required: ['none'] },
+        // Nothing by default; what a feedback submission sends is asked for on Send.
+        data_collection_permissions: {
+          required: ['none'],
+          optional: [
+            'personalCommunications',
+            'personallyIdentifyingInfo',
+            'technicalAndInteraction',
+          ],
+        },
       },
     });
     expect(firefox.minimum_chrome_version).toBeUndefined();

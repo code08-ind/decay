@@ -10,7 +10,7 @@ description: What Decay stores, where, what it sends, and how to remove it.
 
 **Where:** one encrypted database on your computer (its key in the macOS Keychain or Windows Credential Manager), with a daily backup (the last 7).
 
-**What's sent:** a daily check for updates (from GitHub); crash reports only if you turn them on (Settings → Privacy & data), with your computer's name, file paths and addresses removed. Nothing else: no account, no analytics.
+**What's sent:** a check for updates every few hours (from GitHub); crash reports only if you turn them on (Settings → Privacy & data), with your computer's name, file paths and addresses removed; and feedback, only when you send it (your message, your email if you add one, and, if you allow it, the Decay version, your system, the mode and how many browsers and tabs are open; never your tabs, sites or archive). Nothing else: no account, no analytics.
 
 **What Decay checks without storing:** whether a microphone or camera is in use (so sweeps wait during calls); whether a page has unsaved typing (with your permission).
 
