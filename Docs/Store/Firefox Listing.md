@@ -99,7 +99,7 @@ PRIVATE BY DESIGN
 
 **Privacy policy:** "Yes", paste the text of https://www.aryangarg.com/decay/privacy-policy (AMO wants the text itself, not a link; `Docs/Store/Privacy Policy.md` is the same text in Markdown).
 
-**Data collection** (asked by AMO and declared in the manifest as `data_collection_permissions: { required: ["none"] }`): none. Decay transmits nothing off the device; the desktop app link is local native messaging.
+**Data collection** (declared in the manifest): `required: ["none"]`, and from 0.1.3 `optional: ["personalCommunications", "personallyIdentifyingInfo", "technicalAndInteraction"]`. Nothing leaves the device by itself (the desktop app link is local native messaging); the feedback page asks Firefox for exactly what a submission sends when the user clicks Send (Firefox 140+ shows its consent prompt).
 
 **Icon:** `apps/extension/public/icon/128.png`. **Screenshots:** `Docs/Store/assets/screenshot-1-search.png` … `screenshot-5-review.png` (1280×800; captured in Chrome, which is fine for AMO).
 
