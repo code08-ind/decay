@@ -215,6 +215,31 @@ const nav = [
       label();
       button?.addEventListener('click', toggle);
 
+      // A section link from another page (About → Pricing) loads the home page; instead of
+      // jumping, start at the top and glide down once the page has appeared.
+      const GLIDE = 'decay-glide';
+      document.addEventListener('click', (e) => {
+        const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="/#"]');
+        if (a && location.pathname !== '/' && !reduceMotion.matches) {
+          try {
+            sessionStorage.setItem(GLIDE, a.hash);
+          } catch {}
+        }
+      });
+      let glide: string | null = null;
+      try {
+        glide = sessionStorage.getItem(GLIDE);
+        sessionStorage.removeItem(GLIDE);
+      } catch {}
+      const target = glide && glide === location.hash ? document.getElementById(glide.slice(1)) : null;
+      if (target) {
+        root.style.scrollBehavior = 'auto';
+        scrollTo(0, 0);
+        root.style.scrollBehavior = '';
+        const wait = root.classList.contains('intro') ? 1300 : 350;
+        setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), wait);
+      }
+
       // Phone menu: close it after picking a link (same-page #links don't navigate away)
       // and when tapping anywhere else.
       const menu = document.getElementById('site-menu') as HTMLDetailsElement | null;

@@ -4,6 +4,18 @@
 
 @source "../";
 
+/* Links to a section (the navbar's How it works / Pricing, docs headings) glide there,
+   stopping clear of the sticky header (each target's scroll-margin). Instant with less
+   motion. */
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 /* Theme toggle: show the icon of the theme it switches to. */
 .theme-toggle .icon-sun {
   display: none;
@@ -51,7 +63,7 @@
 }
 /* Searching jumps to a heading: keep it clear of the top edge. */
 .prose :is(h2, h3) {
-  scroll-margin-top: 1.5rem;
+  scroll-margin-top: 5.5rem;
 }
 
 /* The theme switch is animated by hand (a circle from the top-left corner, see
