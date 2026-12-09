@@ -1,0 +1,86 @@
+---
+// The DECAY20 window on a price (pricing card, /buy): in the window, $30 crossed out, $24,
+// "20% off", the code and how long it lasts; outside it, when the next window starts. The
+// schedule is PROMO (consts.ts), the same one the Worker's cron uses to switch the code on
+// and off, so the countdown is the truth. Without JavaScript the page shows $30.
+import { PROMO } from '../consts';
+---
+
+<div class="promo-note mt-4" data-promo hidden>
+  <div data-promo-on hidden class="promo-on flex flex-wrap items-center gap-2 rounded-2xl border border-dashed border-accent bg-accent-soft px-3 py-2.5 text-sm">
+    <span class="rounded-full bg-primary px-2 py-0.5 text-xs font-bold text-primary-ink">{PROMO.percent}% OFF</span>
+    <span>Code</span>
+    <button type="button" data-promo-copy title="Copy the code" class="promo-code rounded-lg border border-line-strong bg-surface px-2 py-0.5 font-mono font-semibold tracking-wider">
+      {PROMO.code}
+    </button>
+    <span class="text-muted">applied at checkout · ends in <b class="font-medium text-ink" data-promo-left>…</b></span>
+  </div>
+  <p data-promo-off hidden class="rounded-2xl bg-surface-2 px-3 py-2.5 text-sm text-muted">
+    Every day <b class="font-medium text-ink" data-promo-hours></b>, Pro is ${PROMO.sale} with the code
+    <b class="font-mono text-ink">{PROMO.code}</b> ({PROMO.percent}% off). Next window in
+    <b class="font-medium text-ink" data-promo-next>…</b>.
+  </p>
+</div>
+
+<script>
+  import { PROMO } from '../consts';
+
+  const HOUR = 3_600_000;
+  const DAY = 24 * HOUR;
+  const span = (ms: number) => {
+    const m = Math.max(0, Math.ceil(ms / 60_000));
+    return m >= 60 ? `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, '0')}m` : `${m}m`;
+  };
+  const time = (t: number) =>
+    new Date(t).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+
+  function update() {
+    const now = Date.now();
+    const start = Math.floor(now / DAY) * DAY + PROMO.startUtcHour * HOUR;
+    const end = start + PROMO.hours * HOUR;
+    const active = now >= start && now < end;
+    const next = now < start ? start : start + DAY;
+    // Every price on the page: "$30" → "~~$30~~ $24" in the window.
+    for (const el of document.querySelectorAll<HTMLElement>('[data-price-now]')) {
+      el.textContent = `$${active ? PROMO.sale : PROMO.full}`;
+    }
+    for (const el of document.querySelectorAll<HTMLElement>('[data-price]')) {
+      let was = el.querySelector<HTMLElement>('[data-price-was]');
+      if (active && !was) {
+        was = document.createElement('s');
+        was.dataset.priceWas = '';
+        was.className = 'price-was';
+        was.setAttribute('aria-label', `was $${PROMO.full}`);
+        was.textContent = `$${PROMO.full}`;
+        el.prepend(was);
+      } else if (!active && was) {
+        was.remove();
+      }
+    }
+    for (const box of document.querySelectorAll<HTMLElement>('[data-promo]')) {
+      box.hidden = false;
+      const on = box.querySelector<HTMLElement>('[data-promo-on]');
+      const off = box.querySelector<HTMLElement>('[data-promo-off]');
+      if (on) on.hidden = !active;
+      if (off) off.hidden = active;
+      const left = box.querySelector('[data-promo-left]');
+      if (left) left.textContent = span(end - now);
+      const nextEl = box.querySelector('[data-promo-next]');
+      if (nextEl) nextEl.textContent = span(next - now);
+      const hours = box.querySelector('[data-promo-hours]');
+      if (hours) hours.textContent = `${time(next)}–${time(next + PROMO.hours * HOUR)}`;
+    }
+  }
+
+  update();
+  setInterval(update, 30_000);
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-promo-copy]')) {
+    button.addEventListener('click', () => {
+      void navigator.clipboard?.writeText(PROMO.code).then(() => {
+        const text = button.textContent;
+        button.textContent = 'Copied';
+        setTimeout(() => (button.textContent = text), 1400);
+      });
+    });
+  }
+</script>

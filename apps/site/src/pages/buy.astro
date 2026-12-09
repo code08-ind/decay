@@ -2,14 +2,16 @@
 // Buying Decay Pro (P4.3): Paddle's checkout opens over this page. It's also Paddle's
 // "default payment link": Paddle sends buyers here with `?_ptxn=<transaction>`, and
 // Paddle.js then opens that transaction's checkout itself.
-import { PADDLE } from '../consts';
+import PromoNote from '../components/PromoNote.astro';
+import { PADDLE, PROMO } from '../consts';
 import Base from '../layouts/Base.astro';
 ---
 
-<Base title="Buy Decay Pro" description="Decay Pro: a one-time $24, with a 14-day free trial first.">
+<Base title="Buy Decay Pro" description="Decay Pro: a one-time $30 ($24 with DECAY20 during its daily window), with a 14-day free trial first.">
   <section class="load-in mx-auto max-w-2xl px-5 pt-10 text-center">
     <h1 class="font-serif text-5xl">Decay Pro</h1>
-    <p class="mt-4 text-lg text-muted">Pay <strong class="text-ink">$24 once</strong> and it’s yours for good. It works on all your computers, never expires, and needs no account.</p>
+    <p class="mt-4 text-lg text-muted">Pay <strong class="text-ink"><span data-price-now>$30</span> once</strong> and it’s yours for good. It works on all your computers, never expires, and needs no account.</p>
+    <div class="mx-auto mt-5 max-w-md text-start"><PromoNote /></div>
     <p class="mt-2 text-sm text-faint">Local tax may be added at checkout, depending on where you live.</p>
     <button
       id="buy"
@@ -17,7 +19,7 @@ import Base from '../layouts/Base.astro';
       class="mt-8 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-medium text-primary-ink disabled:opacity-60"
       disabled
     >
-      Buy Decay Pro — $24
+      Buy Decay Pro — <span data-price-now>$30</span>
     </button>
     <p id="buy-error" role="alert" class="mt-4 hidden text-sm text-danger">
       The checkout couldn't load. Check your connection (or a content blocker), then reload this page.
@@ -30,16 +32,25 @@ import Base from '../layouts/Base.astro';
     <p class="mt-3 text-sm text-faint">Not sure yet? <a class="underline" href="/docs/pro">Try Pro free for 14 days</a> first.</p>
   </section>
   <script is:inline src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
-  <script is:inline define:vars={{ paddle: PADDLE }}>
+  <script is:inline define:vars={{ paddle: PADDLE, promo: PROMO }}>
     (() => {
       const button = document.getElementById('buy');
       const failed = () => document.getElementById('buy-error')?.classList.remove('hidden');
       if (!window.Paddle) return failed();
       if (paddle.environment === 'sandbox') window.Paddle.Environment.set('sandbox');
       window.Paddle.Initialize({ token: paddle.clientToken });
+      // In the DECAY20 window the code is applied for the buyer (they still see it in the
+      // checkout and can remove it); outside it the checkout shows $30.
+      const inWindow = () => {
+        const now = Date.now();
+        const day = 864e5;
+        const start = Math.floor(now / day) * day + promo.startUtcHour * 36e5;
+        return now >= start && now < start + promo.hours * 36e5;
+      };
       const open = () =>
         window.Paddle.Checkout.open({
           items: [{ priceId: paddle.priceId, quantity: 1 }],
+          ...(inWindow() ? { discountCode: promo.code } : {}),
           settings: {
             displayMode: 'overlay',
             successUrl: new URL('/thanks', location.origin).href,

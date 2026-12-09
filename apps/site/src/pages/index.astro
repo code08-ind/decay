@@ -4,6 +4,7 @@
 // everyday words. Motion: the hero rises in on load (.load-in), sections fade up as they
 // scroll into view ([data-reveal], Base.astro), the search demo types by itself.
 import OsIcon from '../components/OsIcon.astro';
+import PromoNote from '../components/PromoNote.astro';
 import TabDecayDemo from '../components/TabDecayDemo.astro';
 import Base from '../layouts/Base.astro';
 import { REPO } from '../consts';
@@ -60,7 +61,7 @@ const faq = [
   },
   {
     q: 'Is it a subscription?',
-    a: 'No. Decay is free. Decay Pro is a single $24 payment (plus local tax where it applies). You can try Pro free for 14 days first, without an account or a card.',
+    a: 'No. Decay is free. Decay Pro is a single $30 payment (plus local tax where it applies), or $24 with the code DECAY20 during its daily window (13:30–21:30 IST). You can try Pro free for 14 days first, without an account or a card.',
   },
 ];
 const check = 'M5 12.5l4.5 4.5L19 7.5';
@@ -252,9 +253,10 @@ const check = 'M5 12.5l4.5 4.5L19 7.5';
         <p class="absolute -top-3 end-6 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-ink">Pay once, keep forever</p>
         <h3 class="font-serif text-2xl">Decay Pro</h3>
         <div class="mt-3 flex items-end gap-3">
-          <span class="font-serif text-6xl leading-none">$24</span>
+          <span class="font-serif text-6xl leading-none" data-price><span data-price-now>$30</span></span>
           <span class="pb-1 text-sm leading-tight text-muted">one-time<br />payment</span>
         </div>
+        <PromoNote />
         <ul class="mt-5 flex flex-wrap gap-2 text-xs font-medium" aria-label="Good to know">
           {['14-day free trial', 'No subscription', 'No sign-up needed'].map((t) => (
             <li class="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1.5 text-ink">
@@ -272,7 +274,7 @@ const check = 'M5 12.5l4.5 4.5L19 7.5';
           ))}
         </ul>
         <div class="mt-auto flex flex-wrap items-center gap-4 pt-8">
-          <a href="/buy" class="inline-block rounded-full bg-primary px-5 py-2.5 font-medium text-primary-ink">Buy Decay Pro — $24</a>
+          <a href="/buy" class="inline-block rounded-full bg-primary px-5 py-2.5 font-medium text-primary-ink">Buy Decay Pro — <span data-price-now>$30</span></a>
           <a href="/docs/pro" class="text-sm text-muted underline underline-offset-2 hover:text-ink">Try it free first</a>
         </div>
         <p class="mt-4 text-xs text-faint">Local tax may be added at checkout, depending on where you live.</p>

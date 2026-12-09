@@ -51,7 +51,7 @@ export const en = {
   'settings.seePro': 'See Decay Pro',
   'license.subtitle': 'One-time purchase. Verified on this computer: no account, nothing sent.',
   'license.pro': 'Decay Pro',
-  'license.oneTime': '$24 one-time · yours forever',
+  'license.oneTime': 'One-time payment · yours forever',
   'license.feature.close':
     'Close stale Finder and Explorer folder windows (they reopen from the archive)',
   'license.feature.batch': 'Restore a whole batch at once, in its original order',
@@ -76,7 +76,7 @@ export const en = {
   'license.keyPlaceholder': 'DECAY-…',
   'license.keyHint': 'Paste the key from your purchase email.',
   'license.activate': 'Activate',
-  'license.buy': 'Buy Decay Pro — $24',
+  'license.buy': 'Buy Decay Pro',
   'license.activated': 'Decay Pro is active',
   'license.startTrial': 'Start free trial',
   'license.trialStarted': 'Your 14-day Pro trial has started',

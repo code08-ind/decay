@@ -4,11 +4,16 @@
 #   wrangler secret put PADDLE_API_KEY         # a Paddle API key that can read customers
 #   wrangler secret put LICENSE_SIGNING_KEY    # ~/.decay/license-signing.key (64 hex)
 #   wrangler secret put RESEND_API_KEY         # Resend API key (sending only)
+#   wrangler secret put PADDLE_PROMO_KEY       # Paddle key (Discounts write) for the DECAY20 window
 #   wrangler secret put SENTRY_FEEDBACK_DSN    # optional: the decay-desktop project's DSN, so
 #                                              # in-product feedback also shows in Sentry
 name = "decay-license-webhook"
 main = "src/index.ts"
 compatibility_date = "2026-11-01"
+
+# The DECAY20 window (promo.ts): every 5 minutes the discount follows 08:00–16:00 UTC.
+[triggers]
+crons = ["*/5 * * * *"]
 
 [vars]
 # Who the license email comes from (a domain verified in Resend).
@@ -19,6 +24,8 @@ CONTACT_FROM = "Decay website <contact.decay@aryangarg.com>"
 PADDLE_PRICE_IDS = "pri_01m8bsze9kntjnct8hcx8jdgk8"
 # "sandbox" while testing with Paddle's sandbox; "production" for real sales.
 PADDLE_ENV = "production"
+# The DECAY20 discount the cron switches with its daily window (promo.ts).
+PADDLE_PROMO_DISCOUNT = "dsc_01m9dcjagpsjg0zptq15p19rgk"
 # Sender of in-product feedback emails (POST /feedback; to support.decay@).
 FEEDBACK_FROM = "Decay feedback <feedback.decay@aryangarg.com>"
 

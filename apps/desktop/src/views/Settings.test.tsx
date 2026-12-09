@@ -153,7 +153,7 @@ describe('Settings', () => {
     await flush();
     expect(screen.getByText('You’re using Decay Free.')).toBeTruthy();
     api.openLink.mockResolvedValue(undefined);
-    fireEvent.click(screen.getByRole('button', { name: 'Buy Decay Pro — $24' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Buy Decay Pro' }));
     expect(api.openLink).toHaveBeenCalledWith('buy');
     const field = screen.getByRole('textbox', { name: 'License key' }) as HTMLTextAreaElement;
     expect(field.value).toBe('DECAY-ABCDE-12345');

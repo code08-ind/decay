@@ -22,6 +22,19 @@ export const REPO = 'https://github.com/code08-ind/decay';
 export const PRIVACY = 'https://www.aryangarg.com/decay/privacy-policy';
 /** Support (forwarded by Cloudflare Email Routing; also the license email's reply-to). */
 export const SUPPORT_EMAIL = 'support.decay@aryangarg.com';
+/**
+ * Decay Pro's price and the daily DECAY20 window: $30, or $24 with the code DECAY20 every
+ * day 08:00–16:00 UTC (13:30–21:30 IST). The Worker's cron switches the code on and off on
+ * the same schedule (services/license-webhook/src/promo.ts): keep the two in step.
+ */
+export const PROMO = {
+  code: 'DECAY20',
+  percent: 20,
+  full: 30,
+  sale: 24,
+  startUtcHour: 8,
+  hours: 8,
+} as const;
 /** The latest release, for the "What's new" bar (the Worker reads latest.json). */
 export const RELEASE_API =
   'https://decay-license-webhook.decay-license-webhook.workers.dev/release';

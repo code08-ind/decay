@@ -5,6 +5,8 @@
 // POST /webhooks/purchase   (POST/OPTIONS /contact: the website's contact form, contact.ts;
 //                            POST/OPTIONS /feedback: in-product feedback, feedback.ts;
 //                            GET /release: the latest release for the site, release.ts;
+//                            GET /promo: the daily DECAY20 window, promo.ts (its cron
+//                            switches the discount on and off);
 //                            anything else: 404)
 //   401 bad or stale signature · 200 ignored (not a completed Decay Pro purchase)
 //   200 sent · 500 failed (Paddle retries non-2xx answers)
@@ -14,9 +16,10 @@ import { licenseMail, send } from './email';
 import { type FeedbackEnv, handleFeedback } from './feedback';
 import { hexSeed, issue } from './license';
 import { fetchCustomer, parseTransaction, verifySignature } from './paddle';
+import { handlePromo, type PromoEnv, syncPromo } from './promo';
 import { handleRelease } from './release';
 
-export interface Env extends FeedbackEnv {
+export interface Env extends FeedbackEnv, PromoEnv {
   /** The notification destination's secret key (Paddle → Developer tools → Notifications). */
   PADDLE_WEBHOOK_SECRET: string;
   /** A Paddle API key that can read customers. */
@@ -48,6 +51,7 @@ export async function handle(
   if (url.pathname === '/contact') return handleContact(request, env, fetcher);
   if (url.pathname === '/feedback') return handleFeedback(request, env, fetcher);
   if (url.pathname === '/release') return handleRelease(request, fetcher);
+  if (url.pathname === '/promo') return handlePromo(request);
   if (request.method !== 'POST' || url.pathname !== '/webhooks/purchase') {
     return answer(404, 'not found');
   }
@@ -101,4 +105,15 @@ export async function handle(
   return answer(200, 'sent');
 }
 
-export default { fetch: (request: Request, env: Env) => handle(request, env) };
+export default {
+  fetch: (request: Request, env: Env) => handle(request, env),
+  /** Cron (wrangler.toml): the DECAY20 discount follows its daily window. */
+  scheduled: async (_event: unknown, env: Env) => {
+    try {
+      const did = await syncPromo(env, Date.now());
+      if (did !== 'unchanged') console.log(`promo: ${did}`);
+    } catch (e) {
+      console.error(`promo: ${e instanceof Error ? e.message : String(e)}`);
+    }
+  },
+};

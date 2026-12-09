@@ -14,7 +14,7 @@ These terms cover Decay, the desktop app and its browser extension, and Decay Pr
 
 Our order process is conducted by our online reseller **Paddle.com**. Paddle.com is the **Merchant of Record** for all our orders: Paddle handles payment, invoicing, sales tax and VAT, and provides customer service for purchases and refunds. Purchases are also subject to [Paddle's buyer terms](https://www.paddle.com/legal/checkout-buyer-terms).
 
-Decay Pro is a **one-time purchase of $24** (plus any tax Paddle collects). It isn't a subscription.
+Decay Pro is a **one-time purchase of $30**, or $24 with the code DECAY20 while its daily window is open (13:30–21:30 IST; the price shown at checkout is the one you pay), plus any tax Paddle collects. It isn't a subscription.
 
 ## Your license
 
