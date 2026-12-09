@@ -28,7 +28,7 @@ Private by design
 Details
 • macOS 14+ (Windows 10/11 too). Works with Chrome, Edge, Brave and Firefox through a small extension.
 • Free: tab archiving, search, restore, Undo, window hiding, 90 days of archive.
-• Decay Pro ($24, one-time, 14-day free trial, no account): closes stale Finder folder windows (they reopen from the archive), restores whole batches at once, keeps the archive longer than 90 days, unlimited custom timing rules, and names each archived batch on your Mac (Apple's on-device model where available).
+• Decay Pro ($30 one-time, $24 with the code DECAY20 every day 13:30–21:30 IST / 08:00–16:00 UTC; 14-day free trial, no account): closes stale Finder folder windows (they reopen from the archive), restores whole batches at once, keeps the archive longer than 90 days, unlimited custom timing rules, and names each archived batch on your Mac (Apple's on-device model where available).
 
 Download: https://decay.aryangarg.com/download  ·  Chrome extension: https://chromewebstore.google.com/detail/jidljehgkacgjoefbancbihmdkkpcaaa  ·  Site: https://decay.aryangarg.com
 
@@ -45,4 +45,4 @@ I'd love feedback, especially on how it decides a tab is stale. Happy to answer 
 - **"Will it close a window with unsaved work?"** No. Windows are only minimised; Pro closes Finder folder windows (which have nothing to save) and reopens them on restore.
 - **"Is it signed / notarized?"** Not yet: I'm a solo developer and haven't paid for the Apple Developer Program yet. The first launch needs System Settings → Privacy & Security → Open Anyway (once), and after an update macOS may ask for your login password so Decay can open its encrypted database (click Always Allow). The source of the core is public, and the builds are made by GitHub Actions from the public tags. *(Change this to "yes" once the Apple Developer account exists.)*
 - **"Firefox?"** Yes: the add-on is on Firefox Add-ons.
-- **"Subscription?"** No. Free forever for the basics; Pro is a one-time $24.
+- **"Subscription?"** No. Free forever for the basics; Pro is a one-time $30, or $24 with DECAY20 during its daily window (13:30–21:30 IST).

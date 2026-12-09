@@ -16,7 +16,7 @@ Decay quietly archives the browser tabs and windows you've stopped using, by act
 
 **Launch tags** (max 3): Productivity, Chrome Extensions, Mac.
 
-**Pricing:** Free (Decay Pro: $24 one-time, 14-day trial).
+**Pricing:** Free (Decay Pro: $30 one-time, or $24 with the code DECAY20 every day 13:30–21:30 IST; 14-day trial).
 
 **Links:** https://decay.aryangarg.com · https://decay.aryangarg.com/download · https://chromewebstore.google.com/detail/jidljehgkacgjoefbancbihmdkkpcaaa · https://addons.mozilla.org/firefox/addon/decay-tabs/ · https://microsoftedge.microsoft.com/addons/detail/eeaegefjfdjnianmndialmkjdeffgoac · https://github.com/code08-ind/decay
 
@@ -31,7 +31,7 @@ A few things I cared about:
 • It earns trust first. For a week it only shows you what it *would* archive (shadow mode). After that, every sweep is small and has Undo.
 • It never touches what you're using: pinned tabs, audio, pages you're typing in, calls and meetings.
 • It's yours. Everything stays on your computer in an encrypted database, no account, no analytics. The core is open source.
-• No subscription. The basics are free; Decay Pro is a one-time purchase.
+• No subscription. The basics are free; Decay Pro is a one-time purchase ($30). For Product Hunt day, the code DECAY20 makes it $24 until 21:30 IST (08:00 PT), and every day in that window after.
 
 I'd love to hear how you manage your tabs today, and what would make you trust an app to tidy them.
 
@@ -48,4 +48,7 @@ Thumbnail: `assets/ph-thumbnail-240.png` (240×240, the leaf). Gallery images ar
 4. `assets/ph-gallery-3-sweeps.png`: sweeps with Undo.
 5. `assets/ph-gallery-4-shadow-review.png`: shadow mode, what it would have archived.
 6. `assets/ph-gallery-5-insights.png`: Insights, open tabs falling.
+7. `assets/ph-gallery-6-pricing-light.png` (or `-dark`): pricing, $30 or $24 with DECAY20 daily 13:30–21:30 IST (added 9 Dec 2026).
+
+Video: re-rendered 9 Dec 2026 (`assets/decay-launch.mp4`): the end card now says "Pro is one-time, no subscription" instead of "Pro $24 one-time". Upload it to YouTube (unlisted) and replace the link in item 1.
 7. Optional, when available: the desktop app's Library and search panel on a Mac, and the same on Windows (screenshots by hand: 1270×760, nothing private on screen).

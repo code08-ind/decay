@@ -26,7 +26,7 @@ For Product Hunt (first gallery item), the website and the launch posts. It show
 | 6 | 30–38 s | The Library: today's archived items with the **Reason** column (why each one was archived); hover one. Then Insights: the open-tabs chart going down. | **It ages tabs by active time, not the clock** |
 | 7 | 38–44 s | Settings → Rules: an "Always keep" site; then a pinned tab and a tab playing audio staying put during a sweep (optional). | **Never touches pinned tabs, audio, or sites you keep** |
 | 8 | 44–50 s | Settings → Privacy ("Everything stays on this device, encrypted. No account, no tracking."), quickly. | **Local only. No account. No analytics.** |
-| 9 | 50–56 s | End card: the leaf icon, "Decay", `decay.aryangarg.com`. | **Free for macOS and Windows · Pro $24 one-time** |
+| 9 | 50–56 s | End card: the leaf icon, "Decay", `decay.aryangarg.com`. | **Free for macOS and Windows · Pro is one-time, no subscription** (no price, so the video stays right when prices change; re-rendered 9 Dec 2026) |
 
 **Shorter cut (30 s) for X / Bluesky:** shots 1, 2, 4, 9.
 
