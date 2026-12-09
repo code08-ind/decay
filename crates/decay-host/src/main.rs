@@ -7,7 +7,7 @@ use std::time::Duration;
 
 use decay_bridge::ipc::{Endpoint, support_dir};
 use decay_host::config::HostConfig;
-use decay_host::relay::{Outcome, Relay};
+use decay_host::relay::{Outcome, POLL_EVERY, Relay};
 use decay_host::{APP_BUNDLE_ID, QUIT_MARKER};
 
 /// Starts the app in the background, detached from this process and from the browser
@@ -62,6 +62,7 @@ fn main() -> ExitCode {
         launch_app: Box::new(move || launch_app(&launch_config, &support)),
         connect_timeout: Duration::from_secs(3),
         pid: std::process::id(),
+        poll_every: POLL_EVERY,
     };
     let finished = relay.run(std::io::stdin(), std::io::stdout());
     // Relay threads may still be blocked on stdin or the socket. Exit while holding the

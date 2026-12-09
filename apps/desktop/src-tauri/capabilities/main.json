@@ -50,6 +50,8 @@
     "allow-open-link",
     "allow-ui-show-whats-new",
     "allow-whats-new",
-    "allow-whats-new-seen"
+    "allow-whats-new-seen",
+    "allow-get-update-state",
+    "allow-install-update"
   ]
 }

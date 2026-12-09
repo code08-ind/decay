@@ -47,8 +47,11 @@ export default defineConfig({
               gecko: {
                 id: FIREFOX_EXTENSION_ID,
                 strict_min_version: '128.0',
-                // Mozilla's data-collection consent (required for new add-ons on AMO): Decay sends
-                // nothing off the device (the desktop app link is local native messaging).
+                // Mozilla's data-collection consent (required for new add-ons on AMO): nothing
+                // leaves the device by itself (the desktop app link is local native messaging).
+                // The one exception is feedback the user writes and sends on purpose from the
+                // feedback page (with optional technical details); check AMO's current policy
+                // on user-initiated sends before the 0.1.3 upload.
                 data_collection_permissions: { required: ['none'] },
               },
             },

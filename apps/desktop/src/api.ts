@@ -317,6 +317,16 @@ export interface DailySummary {
   items: PanelItem[];
 }
 
+/** What Settings → Feedback sends (`send_feedback`). */
+export interface FeedbackInput {
+  kind: 'bug' | 'idea' | 'praise' | 'other';
+  message: string;
+  email?: string;
+  includeDiagnostics: boolean;
+  /** How long the form was open (instant posts are taken for spam). */
+  elapsedMs: number;
+}
+
 /** The updater (`get_update_state`, `update:state`). */
 export interface UpdateState {
   current: string;
@@ -389,6 +399,8 @@ export const api = {
   /** Saves the daily CSV where the user picks; `null` when cancelled. */
   saveMetricsFile: (kind: 'csv', content: string) =>
     invoke<string | null>('save_metrics_file', { kind, content }),
+  /** Sends in-app feedback to the support inbox (Settings → Feedback). */
+  sendFeedback: (input: FeedbackInput) => invoke<void>('send_feedback', { input }),
   /** Help and feedback (P2.7): opens a fixed link (no address leaves the page). */
   openLink: (link: 'help' | 'changelog' | 'feedback' | 'buy') =>
     invoke<void>('open_link', { link }),

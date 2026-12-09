@@ -177,7 +177,9 @@ const show = (id: string, on = true) => $(id).classList.toggle('hidden', !on);
 
 const scene = {
   async setup() {
-    OPEN.forEach(([title, host], i) => tabs.push(makeTab(title, host, i)));
+    OPEN.forEach(([title, host], i) => {
+      tabs.push(makeTab(title, host, i));
+    });
     render();
     activate(tabs[0]);
     $<HTMLIFrameElement>('panel').src = './index.html?view=panel';

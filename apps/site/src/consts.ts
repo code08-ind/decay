@@ -22,6 +22,12 @@ export const REPO = 'https://github.com/code08-ind/decay';
 export const PRIVACY = 'https://www.aryangarg.com/decay/privacy-policy';
 /** Support (forwarded by Cloudflare Email Routing; also the license email's reply-to). */
 export const SUPPORT_EMAIL = 'support.decay@aryangarg.com';
+/** The latest release, for the "What's new" bar (the Worker reads latest.json). */
+export const RELEASE_API =
+  'https://decay-license-webhook.decay-license-webhook.workers.dev/release';
+/** All releases with their notes (GitHub's API allows the site's origin). */
+export const RELEASES_API =
+  'https://api.github.com/repos/code08-ind/decay-releases/releases?per_page=20';
 /** Feedback and bug reports. */
 export const ISSUES = 'https://github.com/code08-ind/decay-releases/issues';
 

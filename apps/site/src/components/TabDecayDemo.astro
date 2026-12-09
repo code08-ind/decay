@@ -1,0 +1,127 @@
+---
+// The hero's moving picture of what Decay does: a browser's tabs get older (their dots
+// fade from green to amber), the oldest drops into the archive, the archive count goes up,
+// and now and then one comes back with the shortcut. A loop, paused off screen; still
+// (one frame) for visitors who prefer less motion. Decorative: the text says it all.
+const tabs = [
+  { letter: 'G', title: 'Inbox (3)', site: 'mail' },
+  { letter: 'F', title: 'Q4 roadmap', site: 'docs' },
+  { letter: 'S', title: 'Stripe pricing', site: 'stripe' },
+  { letter: 'Y', title: 'Lo-fi beats', site: 'youtube' },
+  { letter: 'L', title: 'Cycle 42', site: 'linear' },
+  { letter: 'G', title: 'PR #418', site: 'github' },
+];
+---
+
+<div class="decay-demo" aria-hidden="true">
+  <div class="decay-window">
+    <div class="decay-chrome">
+      <span class="decay-lights"><i></i><i></i><i></i></span>
+      <ol class="decay-tabs">
+        {tabs.map((t, i) => (
+          <li class="decay-tab" data-age="0" data-i={i} data-site={t.site} data-active={i === 0 ? '' : undefined}>
+            <span class="decay-fav">{t.letter}</span>
+            <span class="decay-title">{t.title}</span>
+            <span class="decay-dot"></span>
+          </li>
+        ))}
+      </ol>
+      <span class="decay-archive">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1.5" /><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4" /></svg>
+        <b class="decay-count">0</b>
+      </span>
+    </div>
+    <div class="decay-page">
+      <span class="decay-line w-3/4"></span>
+      <span class="decay-line w-1/2"></span>
+      <span class="decay-line w-2/3"></span>
+      <p class="decay-caption"><span class="decay-caption-text">Working…</span></p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.decay-demo');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (root && !still) {
+    const tabs = [...root.querySelectorAll<HTMLElement>('.decay-tab')];
+    const count = root.querySelector<HTMLElement>('.decay-count');
+    const caption = root.querySelector<HTMLElement>('.decay-caption-text');
+    const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+    let onScreen = false;
+    new IntersectionObserver(([e]) => (onScreen = e.isIntersecting)).observe(root);
+    const ready = async () => {
+      while (!onScreen || document.hidden) await wait(400);
+    };
+    const say = (text: string) => {
+      if (!caption) return;
+      caption.classList.remove('is-new');
+      void caption.offsetWidth; // restart the fade
+      caption.textContent = text;
+      caption.classList.add('is-new');
+    };
+    let archived = 0;
+    const age = (tab: HTMLElement, n: number) => (tab.dataset.age = String(Math.min(3, n)));
+    (async () => {
+      await wait(1400);
+      for (;;) {
+        // 1. Time passes: tabs you don't touch get older; the one you use stays fresh.
+        await ready();
+        say('You work as usual. Tabs you ignore get older.');
+        for (let step = 1; step <= 3; step++) {
+          for (const tab of tabs) {
+            if (tab.hasAttribute('data-active') || tab.hidden) continue;
+            const i = Number(tab.dataset.i);
+            if (i % 2 === 1 || step === 3) age(tab, Number(tab.dataset.age) + 1);
+          }
+          await wait(900);
+        }
+        // 2. The oldest ones are put away, one by one.
+        await ready();
+        say('Decay puts the old ones away. Nothing is lost.');
+        const old = tabs.filter((t) => t.dataset.age === '3' && !t.hidden).slice(0, 3);
+        for (const tab of old) {
+          tab.classList.add('is-leaving');
+          await wait(520);
+          tab.hidden = true;
+          tab.classList.remove('is-leaving');
+          archived++;
+          if (count) {
+            count.textContent = String(archived);
+            count.parentElement?.classList.remove('is-bump');
+            void count.offsetWidth;
+            count.parentElement?.classList.add('is-bump');
+          }
+          await wait(260);
+        }
+        await wait(1200);
+        // 3. One comes back with the shortcut, fresh.
+        await ready();
+        say('Need one back? ⌥⌘D, type a word, Enter.');
+        await wait(1100);
+        const back = old[0];
+        if (back) {
+          age(back, 0);
+          back.hidden = false;
+          back.classList.add('is-returning');
+          archived = Math.max(0, archived - 1);
+          if (count) count.textContent = String(archived);
+          await wait(700);
+          back.classList.remove('is-returning');
+        }
+        await wait(2600);
+        // Reset quietly for the next round.
+        await ready();
+        for (const tab of tabs) {
+          tab.classList.add('is-fading-in');
+          tab.hidden = false;
+          age(tab, 0);
+        }
+        archived = 0;
+        if (count) count.textContent = '0';
+        await wait(600);
+        for (const tab of tabs) tab.classList.remove('is-fading-in');
+      }
+    })();
+  }
+</script>

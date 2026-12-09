@@ -1,0 +1,8 @@
+{
+  "name": "@decay/triage",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Daily / weekly triage of Sentry errors and feedback (run by .github/workflows/triage.yml).",
+  "license": "MIT OR Apache-2.0",
+  "type": "module"
+}

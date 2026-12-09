@@ -62,7 +62,8 @@ pub mod timing {
     /// A quiet moment needs no typing for this long (and no app switch for `QUIET_MS`).
     pub const NO_TYPING_MS: i64 = 60_000;
     /// The first snapshot is asked for again after this long if it hasn't come.
-    pub const FIRST_SNAPSHOT_RETRY_MS: i64 = 60_000;
+    /// Short: until it comes the app shows the browser as not connected (0 tabs).
+    pub const FIRST_SNAPSHOT_RETRY_MS: i64 = 15_000;
     /// A fresh snapshot this often corrects state the events don't carry (minimised windows).
     pub const RESYNC_EVERY_MS: i64 = 10 * 60_000;
     /// A connection with no message for this long (the extension's heartbeat is 20 s) is

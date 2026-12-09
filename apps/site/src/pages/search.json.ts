@@ -21,7 +21,9 @@ function plain(md: string): string {
 }
 
 export async function GET() {
-  const pages = import.meta.glob<MarkdownInstance<{ title: string }>>('./docs/*.md', { eager: true });
+  const pages = import.meta.glob<MarkdownInstance<{ title: string }>>('./docs/*.md', {
+    eager: true,
+  });
   const sections: Section[] = [];
 
   for (const [file, md] of Object.entries(pages)) {
@@ -35,7 +37,13 @@ export async function GET() {
     const intro = parts[0].replace(/^#\s+.*$/m, '');
     sections.push({ page, title: page, heading: '', href, text: plain(intro) });
     headings.forEach((h, i) => {
-      sections.push({ page, title: h.text, heading: h.text, href: `${href}#${h.slug}`, text: plain(parts[i + 1] ?? '') });
+      sections.push({
+        page,
+        title: h.text,
+        heading: h.text,
+        href: `${href}#${h.slug}`,
+        text: plain(parts[i + 1] ?? ''),
+      });
     });
   }
 
@@ -43,5 +51,7 @@ export async function GET() {
   const order = (s: Section) => DOCS.findIndex((d) => s.href.split('#')[0] === d.href);
   sections.sort((a, b) => order(a) - order(b));
 
-  return new Response(JSON.stringify(sections), { headers: { 'Content-Type': 'application/json' } });
+  return new Response(JSON.stringify(sections), {
+    headers: { 'Content-Type': 'application/json' },
+  });
 }

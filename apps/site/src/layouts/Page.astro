@@ -5,7 +5,7 @@ const { frontmatter } = Astro.props;
 ---
 
 <Base title={frontmatter.title} description={frontmatter.description}>
-  <article class="prose mx-auto max-w-3xl px-5 pt-10">
+  <article class="prose load-in mx-auto max-w-3xl px-5 pt-10">
     <slot />
   </article>
 </Base>

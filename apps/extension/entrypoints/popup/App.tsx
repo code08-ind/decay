@@ -18,9 +18,12 @@ import { sendDecay } from '@/lib/sweep/messages';
 import type { TabInfo } from '@/lib/tracker/tabs';
 import { faviconFor } from '@/lib/ui/favicon';
 import { applyTheme } from '@/lib/ui/theme';
+import { dismissUpdate, recentUpdate } from '@/lib/updates';
 
 const message = (e: unknown) => (e instanceof Error ? e.message : String(e));
 const isMac = /Mac/i.test(navigator.platform || navigator.userAgent);
+/** The site's release notes (extension and app). */
+const WHATS_NEW_URL = 'https://decay.aryangarg.com/changelog';
 
 /** Extension popup (Designs/15): status, search across the archive, restore, undo. */
 export function App() {
@@ -36,6 +39,12 @@ export function App() {
   /** The app is connected and answered: search, restore and Undo go through it (P1.5). */
   const [viaApp, setViaApp] = useState(false);
   const [appProfile, setAppProfile] = useState<PopupProfile | null>(null);
+  const [updatedTo, setUpdatedTo] = useState<string | null>(null);
+  useEffect(() => {
+    recentUpdate(browser.runtime.getManifest().version)
+      .then((u) => setUpdatedTo(u?.to ?? null))
+      .catch(() => undefined);
+  }, []);
 
   const load = useCallback(async () => {
     try {
@@ -83,6 +92,34 @@ export function App() {
 
   useEffect(() => {
     void load();
+    // If the link to the app is down, try again now rather than at the next watchdog tick.
+    void sendDecay({ type: 'decay.app.wake' }).catch(() => undefined);
+  }, [load]);
+
+  // Live counts: tabs opened, closed or loaded while the popup is open (or the app closing
+  // or reopening some) show at once. Bursts (a window of tabs) reload once.
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const soon = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => void load(), 250);
+    };
+    // A page load or navigation, not a title change: some pages retitle every second
+    // (unread counters, players), which would reload the popup over and over.
+    const updated = (_id: number, change: { status?: string; url?: string }) => {
+      if (change.status === 'complete' || change.url !== undefined) soon();
+    };
+    browser.tabs.onCreated.addListener(soon);
+    browser.tabs.onRemoved.addListener(soon);
+    browser.tabs.onReplaced.addListener(soon);
+    browser.tabs.onUpdated.addListener(updated);
+    return () => {
+      clearTimeout(timer);
+      browser.tabs.onCreated.removeListener(soon);
+      browser.tabs.onRemoved.removeListener(soon);
+      browser.tabs.onReplaced.removeListener(soon);
+      browser.tabs.onUpdated.removeListener(updated);
+    };
   }, [load]);
 
   // The index is built on the first keystroke, not on open: most opens never search.
@@ -140,7 +177,7 @@ export function App() {
     }
   };
 
-  const open = (path: '/review.html' | '/sweeps.html' | '/insights.html') => {
+  const open = (path: '/review.html' | '/sweeps.html' | '/insights.html' | '/feedback.html') => {
     void browser.tabs.create({ url: browser.runtime.getURL(path) });
     window.close();
   };
@@ -258,6 +295,17 @@ export function App() {
       onOpenReview={() => open('/review.html')}
       onOpenSweeps={() => open('/sweeps.html')}
       onOpenInsights={() => open('/insights.html')}
+      onOpenFeedback={() => open('/feedback.html')}
+      updatedTo={updatedTo}
+      onWhatsNew={() => {
+        void browser.tabs.create({ url: WHATS_NEW_URL });
+        void dismissUpdate();
+        window.close();
+      }}
+      onDismissUpdate={() => {
+        setUpdatedTo(null);
+        void dismissUpdate();
+      }}
       onProtectSite={() => void onProtectSite()}
       appLink={appLink}
       onConnectApp={onConnectApp}

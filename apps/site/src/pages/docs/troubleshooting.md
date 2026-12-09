@@ -16,9 +16,9 @@ Decay keeps its database key in your macOS Keychain. Until Decay is signed by Ap
 
 ## The extension says it can't reach the app
 
-Open Decay (it lives in the menu bar / the tray), then click **Connect to the Decay app** in the extension's popup again. If you quit Decay from its menu, the extension won't start it again until you open it yourself.
+Open Decay (it lives in the menu bar / the tray). From Decay 0.1.7 and extension 0.1.3 on, the extension and the app find each other **within a second or two**, whichever starts first, and again right after an update: there's nothing to click and no need to restart the browser. If you quit Decay from its menu, the extension won't start it again until you open it yourself.
 
-Right after updating Decay, the extension may stay disconnected: quit your browser completely (⌘Q on a Mac) and open it again.
+With older versions the extension only looked for the app about once a minute, and after an update it could stay disconnected until the browser was restarted. Update both (the app updates itself; browsers update the extension within a day) and this goes away. Opening the extension's popup also makes it look for the app straight away.
 
 ## "Open Chrome · Work to restore this"
 
@@ -37,4 +37,6 @@ Decay needs Accessibility access (System Settings → Privacy & Security → Acc
 
 ## Still stuck?
 
-Settings → Privacy & data → **Export diagnostics** saves a file without addresses, titles or sites. [Report the problem](https://github.com/code08-ind/decay-releases/issues) and attach it if you like.
+Tell us from inside Decay: **Settings → Feedback** in the app (or Help → Send Feedback…), or the speech-bubble button in the extension's popup. No account needed; add your email if you'd like an answer. You can also [write to support](/contact).
+
+Settings → Privacy & data → **Export diagnostics** saves a file without addresses, titles or sites, if you're asked for more detail.

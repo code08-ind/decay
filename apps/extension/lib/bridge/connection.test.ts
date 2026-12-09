@@ -242,4 +242,72 @@ describe('Bridge', () => {
     }
     expect(t.messages.at(-1)?.type).toBe('config');
   });
+
+  describe('a host that waits for the app (hostWait)', () => {
+    const waitingFor = (hello: Envelope) =>
+      envelope(kinds.hostWaiting, { reason: "Decay isn't running" }, hello.id);
+
+    it('works on its own while waiting, keeps the port, and connects on a late welcome', async () => {
+      const t = setup();
+      await t.bridge.connect({ launch: false });
+      const port = must(t.ports[0]);
+      const hello = must(port.sent[0]);
+      port.receive(waitingFor(hello));
+      expect(t.bridge.state).toBe('unavailable');
+      expect(t.bridge.waitingForApp).toBe(true);
+      expect(port.disconnected).toBe(false);
+      // The handshake timer doesn't end a waiting port.
+      t.fireTimers();
+      expect(port.disconnected).toBe(false);
+      // The watchdog doesn't open a second port while waiting.
+      await t.bridge.connect({ launch: false });
+      expect(t.ports).toHaveLength(1);
+      // The app starts: its welcome connects.
+      port.receive(welcomeFor(hello));
+      expect(t.bridge.state).toBe('connected');
+      expect(t.bridge.waitingForApp).toBe(false);
+      expect(t.states).toEqual(['connecting', 'unavailable', 'connected']);
+    });
+
+    it('ends the session but keeps the port when the app quits, then reconnects', async () => {
+      const t = setup();
+      await t.bridge.connect({ launch: false });
+      const port = must(t.ports[0]);
+      const hello = must(port.sent[0]);
+      port.receive(welcomeFor(hello));
+      const pending = t.bridge.request(envelope(kinds.archiveSearch, {}), 30_000);
+      port.receive(waitingFor(hello));
+      await expect(pending).rejects.toThrow('disconnected');
+      expect(t.bridge.state).toBe('unavailable');
+      expect(port.disconnected).toBe(false);
+      // No heartbeats to an app that isn't there.
+      const before = port.sent.length;
+      t.fireHeartbeat();
+      expect(port.sent.length).toBe(before);
+      port.receive(welcomeFor(hello));
+      expect(t.bridge.state).toBe('connected');
+    });
+
+    it('starts a fresh attempt when the user asks to start the app', async () => {
+      const t = setup();
+      await t.bridge.connect({ launch: false });
+      const first = must(t.ports[0]);
+      first.receive(waitingFor(must(first.sent[0])));
+      await t.bridge.connect({ launch: true });
+      expect(first.disconnected).toBe(true);
+      expect(t.ports).toHaveLength(2);
+      expect(must(t.ports[1]).sent[0]?.payload).toMatchObject({ launch: true });
+    });
+
+    it('drops a waiting port that closes, so the watchdog can try again', async () => {
+      const t = setup();
+      await t.bridge.connect({ launch: false });
+      const port = must(t.ports[0]);
+      port.receive(waitingFor(must(port.sent[0])));
+      port.drop();
+      expect(t.bridge.waitingForApp).toBe(false);
+      await t.bridge.connect({ launch: false });
+      expect(t.ports).toHaveLength(2);
+    });
+  });
 });

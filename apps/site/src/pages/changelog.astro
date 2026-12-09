@@ -1,0 +1,93 @@
+---
+// What's new: every Decay release with its notes (from the public releases repo). Built
+// with the releases known at deploy time, then refreshed in the browser, so a release
+// shows here the moment it's published, without a new deploy.
+import Base from '../layouts/Base.astro';
+import { RELEASES_API } from '../consts';
+import { formatDay, type Release, toReleases } from '../lib/notes';
+
+let releases: Release[] = [];
+try {
+  const res = await fetch(RELEASES_API, { headers: { Accept: 'application/vnd.github+json' } });
+  if (res.ok) releases = toReleases(await res.json());
+} catch {
+  // Offline build: the browser fills the list in.
+}
+---
+
+<Base title="What’s new" description="Every Decay release and what changed in it." announce>
+  <section class="mx-auto max-w-3xl px-5 pt-10">
+    <div class="load-in">
+      <p class="text-xs font-semibold tracking-wider text-accent-text uppercase">Changelog</p>
+      <h1 class="mt-2 font-serif text-5xl">What’s new in Decay</h1>
+      <p class="mt-4 text-lg text-muted">
+        Decay updates itself: when a new version is out, the app shows <strong class="font-medium text-ink">Update now</strong>
+        and one click installs it. The browser extension updates through your browser’s store.
+      </p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a href="/download?os=auto" class="inline-flex rounded-full bg-primary px-5 py-2.5 font-medium text-primary-ink">Download the latest</a>
+        <a href="/contact" class="inline-flex rounded-full border border-line-strong px-5 py-2.5 font-medium">Suggest something</a>
+      </div>
+    </div>
+    <ol id="releases" class="timeline mt-14 grid gap-10">
+      {releases.map((r, i) => (
+        <li class="timeline-item relative ps-8" data-reveal>
+          <span class:list={['timeline-dot', i === 0 && 'is-latest']} aria-hidden="true"></span>
+          <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <h2 class="font-serif text-3xl">Decay {r.version}</h2>
+            {i === 0 && <span class="rounded-full bg-lime px-2.5 py-0.5 text-xs font-semibold text-lime-ink">Latest</span>}
+            <time class="text-sm text-muted" datetime={r.date ?? undefined}>{formatDay(r.date)}</time>
+          </div>
+          <div class="prose release-notes mt-3" set:html={r.html} />
+        </li>
+      ))}
+    </ol>
+    <p id="releases-empty" class="mt-10 text-muted" hidden={releases.length > 0}>
+      Loading releases… You can also see them <a class="underline" href="https://github.com/code08-ind/decay-releases/releases">on GitHub</a>.
+    </p>
+  </section>
+
+  <script>
+    import { RELEASES_API } from '../consts';
+    import { formatDay, toReleases } from '../lib/notes';
+
+    // Newer than the build? Show the live list (same markup as above).
+    const list = document.getElementById('releases');
+    const empty = document.getElementById('releases-empty');
+    fetch(RELEASES_API, { headers: { Accept: 'application/vnd.github+json' } })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then((data) => {
+        const releases = toReleases(data);
+        if (!list || !releases.length) return;
+        const shown = list.querySelectorAll('.timeline-item').length;
+        const firstShown = list.querySelector('h2')?.textContent?.replace('Decay ', '');
+        if (shown === releases.length && firstShown === releases[0].version) return;
+        list.replaceChildren(
+          ...releases.map((r, i) => {
+            const li = document.createElement('li');
+            li.className = 'timeline-item relative ps-8 is-visible';
+            li.innerHTML = `<span class="timeline-dot${i === 0 ? ' is-latest' : ''}" aria-hidden="true"></span>
+              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <h2 class="font-serif text-3xl">Decay ${r.version}</h2>
+                ${i === 0 ? '<span class="rounded-full bg-lime px-2.5 py-0.5 text-xs font-semibold text-lime-ink">Latest</span>' : ''}
+                <time class="text-sm text-muted">${formatDay(r.date)}</time>
+              </div>
+              <div class="prose release-notes mt-3">${r.html}</div>`;
+            return li;
+          }),
+        );
+        empty?.setAttribute('hidden', '');
+      })
+      .catch(() => {
+        if (empty && !list?.children.length) {
+          empty.textContent = '';
+          empty.append('Couldn’t load the releases. ');
+          const a = document.createElement('a');
+          a.href = 'https://github.com/code08-ind/decay-releases/releases';
+          a.className = 'underline';
+          a.textContent = 'See them on GitHub';
+          empty.append(a, '.');
+        }
+      });
+  </script>
+</Base>

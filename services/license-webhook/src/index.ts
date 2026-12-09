@@ -3,16 +3,20 @@
 // transaction (its id and time), so a retried notification issues the same key.
 //
 // POST /webhooks/purchase   (POST/OPTIONS /contact: the website's contact form, contact.ts;
+//                            POST/OPTIONS /feedback: in-product feedback, feedback.ts;
+//                            GET /release: the latest release for the site, release.ts;
 //                            anything else: 404)
 //   401 bad or stale signature · 200 ignored (not a completed Decay Pro purchase)
 //   200 sent · 500 failed (Paddle retries non-2xx answers)
 
 import { handleContact } from './contact';
 import { licenseMail, send } from './email';
+import { type FeedbackEnv, handleFeedback } from './feedback';
 import { hexSeed, issue } from './license';
 import { fetchCustomer, parseTransaction, verifySignature } from './paddle';
+import { handleRelease } from './release';
 
-export interface Env {
+export interface Env extends FeedbackEnv {
   /** The notification destination's secret key (Paddle → Developer tools → Notifications). */
   PADDLE_WEBHOOK_SECRET: string;
   /** A Paddle API key that can read customers. */
@@ -42,6 +46,8 @@ export async function handle(
 ): Promise<Response> {
   const url = new URL(request.url);
   if (url.pathname === '/contact') return handleContact(request, env, fetcher);
+  if (url.pathname === '/feedback') return handleFeedback(request, env, fetcher);
+  if (url.pathname === '/release') return handleRelease(request, fetcher);
   if (request.method !== 'POST' || url.pathname !== '/webhooks/purchase') {
     return answer(404, 'not found');
   }

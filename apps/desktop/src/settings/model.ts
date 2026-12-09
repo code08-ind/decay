@@ -13,6 +13,7 @@ export const TABS = [
   { id: 'notifications', label: 'settings.tab.notifications' },
   { id: 'license', label: 'settings.tab.license' },
   { id: 'updates', label: 'settings.tab.updates' },
+  { id: 'feedback', label: 'settings.tab.feedback' },
   { id: 'about', label: 'settings.tab.about' },
 ] as const satisfies readonly { id: string; label: Key }[];
 

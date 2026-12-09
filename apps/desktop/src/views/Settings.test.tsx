@@ -19,6 +19,7 @@ vi.mock('../useStatus', async () => {
 });
 
 const api = {
+  sendFeedback: vi.fn(),
   getSettings: vi.fn(),
   updateSettings: vi.fn(),
   setLaunchAtLogin: vi.fn(),
@@ -548,20 +549,70 @@ describe('Settings', () => {
     api.showWhatsNew.mockResolvedValue(undefined);
     await show('/about');
     expect(screen.getByText('Version 0.1.0')).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: /send feedback/i }));
     fireEvent.click(screen.getByRole('button', { name: /^changelog/i }));
     fireEvent.click(screen.getByRole('button', { name: /help & guides/i }));
-    expect(api.openLink.mock.calls).toEqual([['feedback'], ['changelog'], ['help']]);
+    expect(api.openLink.mock.calls).toEqual([['changelog'], ['help']]);
     fireEvent.click(screen.getByRole('button', { name: /what’s new/i }));
     expect(api.showWhatsNew).toHaveBeenCalledTimes(1);
     fireEvent.click(screen.getByRole('button', { name: /keyboard shortcuts/i }));
     expect(await screen.findByRole('button', { name: 'Record a new shortcut' })).toBeTruthy();
   });
 
+  it('about: Send feedback opens the in-app form (no GitHub account needed)', async () => {
+    await show('/about');
+    fireEvent.click(screen.getByRole('button', { name: /send feedback/i }));
+    expect(await screen.findByRole('heading', { name: 'Feedback' })).toBeTruthy();
+    expect(api.openLink).not.toHaveBeenCalled();
+  });
+
+  it('feedback: checks the message, sends it, and thanks', async () => {
+    api.sendFeedback.mockResolvedValue(undefined);
+    await show('/feedback');
+    const send = screen.getByRole('button', { name: 'Send feedback' });
+    fireEvent.click(send);
+    expect(await screen.findByText('Please write a little more.')).toBeTruthy();
+    expect(api.sendFeedback).not.toHaveBeenCalled();
+    fireEvent.change(screen.getByRole('textbox', { name: /Your message/ }), {
+      target: { value: 'The tab count stays at 0.' },
+    });
+    fireEvent.change(screen.getByRole('textbox', { name: /Your email/ }), {
+      target: { value: 'nope' },
+    });
+    fireEvent.click(send);
+    expect(await screen.findByText(/check your email address/i)).toBeTruthy();
+    fireEvent.change(screen.getByRole('textbox', { name: /Your email/ }), {
+      target: { value: 'sam@example.com' },
+    });
+    fireEvent.click(send);
+    await flush();
+    expect(api.sendFeedback).toHaveBeenCalledWith(
+      expect.objectContaining({
+        kind: 'bug',
+        message: 'The tab count stays at 0.',
+        email: 'sam@example.com',
+        includeDiagnostics: true,
+      }),
+    );
+    expect(await screen.findByText(/answer at sam@example.com/)).toBeTruthy();
+  });
+
+  it('feedback: shows why it could not be sent', async () => {
+    api.sendFeedback.mockRejectedValue({
+      code: 'NETWORK',
+      message: 'Decay can’t reach the internet.',
+    });
+    await show('/feedback');
+    fireEvent.change(screen.getByRole('textbox', { name: /Your message/ }), {
+      target: { value: 'An idea for rules' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Send feedback' }));
+    expect(await screen.findByText('Decay can’t reach the internet.')).toBeTruthy();
+  });
+
   it('about: a link that cannot open says so', async () => {
     api.openLink.mockRejectedValue({ code: 'IO_ERROR', message: 'Couldn’t open the link' });
     await show('/about');
-    fireEvent.click(screen.getByRole('button', { name: /send feedback/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^changelog/i }));
     await flush();
     expect(screen.getByText(/couldn’t open the link/i)).toBeTruthy();
   });

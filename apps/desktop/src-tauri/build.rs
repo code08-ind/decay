@@ -59,6 +59,7 @@ const COMMANDS: &[&str] = &[
     "record_search",
     "save_metrics_file",
     "open_link",
+    "send_feedback",
     "system_language",
     "whats_new",
     "whats_new_seen",

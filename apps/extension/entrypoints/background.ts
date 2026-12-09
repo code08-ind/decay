@@ -16,6 +16,7 @@ import { localEngineMayRun } from '@/lib/bridge/ownership';
 import {
   type Ack,
   type ArchiveSearchResult,
+  CAP_HOST_WAIT,
   envelope,
   kinds,
   type RestoreSummary,
@@ -33,10 +34,16 @@ import { type DecayRequest, type DecayResponse, isDecayRequest } from '@/lib/swe
 import { chromeApi, chromeCommands, detectAppId } from '@/lib/tracker/browser-api';
 import { TICK_MS } from '@/lib/tracker/clock';
 import { type TickResult, Tracker } from '@/lib/tracker/tracker';
+import { UPDATED_KEY } from '@/lib/updates';
 
 const TICK_ALARM = 'decay-tick';
 /** Reconnects to the Decay app while the link is on (Software Design §4.7 watchdog). */
 const APP_WATCHDOG_ALARM = 'decay-app-watchdog';
+/**
+ * The watchdog's period: Chrome's shortest (30 s). With app 0.1.7+ the host waits for the
+ * app on an open port, so this only matters for older apps and lost ports.
+ */
+const WATCHDOG_MINUTES = 0.5;
 const SWEEP_NOTIFICATION = 'decay-sweep:';
 const PROTECT_NOTIFICATION = 'decay-protect:';
 /** The "Always keep site?" offer is removed after a minute. */
@@ -163,7 +170,7 @@ export default defineBackground(() => {
       extVersion: version,
       browser: browserKind(appId),
       profileId: await profileId(),
-      capabilities: ['tabGroups', 'probe'],
+      capabilities: ['tabGroups', 'probe', CAP_HOST_WAIT],
       session: await browserSession(),
     }),
     onMessage: (env) => run(`app ${env.type}`, () => adapter.handle(env)),
@@ -190,7 +197,7 @@ export default defineBackground(() => {
   const turnLinkOn = async () => {
     linkOn = true;
     await setLinkEnabled(true);
-    await browser.alarms.create(APP_WATCHDOG_ALARM, { periodInMinutes: 1 });
+    await browser.alarms.create(APP_WATCHDOG_ALARM, { periodInMinutes: WATCHDOG_MINUTES });
     await bridge.connect({ launch: true });
   };
 
@@ -322,6 +329,10 @@ export default defineBackground(() => {
       }
       case 'decay.app.connect':
         await turnLinkOn();
+        return { ok: true };
+      case 'decay.app.wake':
+        // Quiet (never starts the app): the popup opened while the link may be down.
+        if (bridge.state !== 'connected') connectApp(false);
         return { ok: true };
       case 'decay.app.disconnect': {
         linkOn = false;
@@ -529,6 +540,35 @@ export default defineBackground(() => {
     run('window focus', () => tracker.windowFocused(windowId));
   });
 
+  // Extension updates. The browser downloads a new version by itself but applies it only
+  // when the extension is idle, and the open port to the app keeps this worker busy for
+  // good: without this, an update would wait for a browser restart. Reloading applies it
+  // now; the new worker reconnects to the app on its own (the port closes and reopens).
+  browser.runtime.onUpdateAvailable?.addListener((details) => {
+    console.info(`[decay] update ${details.version} ready: reloading to apply it`);
+    run('apply update', async () => {
+      await browser.storage.local.set({ [UPDATED_KEY]: { from: version, at: Date.now() } });
+      // Never in the middle of a sweep here (one the app runs is the app's own): wait for
+      // it to finish, up to 5 minutes (a sweep left "running" is recovered at start-up).
+      for (let waited = 0; waited < 300_000; waited += 5_000) {
+        const busy = await db.sweeps.where('status').equals('running').count();
+        if (!busy) break;
+        await new Promise((r) => setTimeout(r, 5_000));
+      }
+      // A moment for in-flight writes (a tab event) to finish.
+      setTimeout(() => browser.runtime.reload(), 2_000);
+    });
+  });
+  browser.runtime.onInstalled?.addListener((details) => {
+    if (details.reason !== 'update' || details.previousVersion === version) return;
+    // The popup shows "Updated to <version>" once (cleared when it's seen).
+    run('note update', () =>
+      browser.storage.local.set({
+        [UPDATED_KEY]: { from: details.previousVersion ?? '', to: version, at: Date.now() },
+      }),
+    );
+  });
+
   // Browser start-up may start the app (the user expects Decay to be running); a worker
   // restart only reconnects.
   browser.runtime.onStartup.addListener(() => connectApp(true));
@@ -537,7 +577,7 @@ export default defineBackground(() => {
     await linkReady;
     if (!linkOn) return;
     if (!(await browser.alarms.get(APP_WATCHDOG_ALARM))) {
-      await browser.alarms.create(APP_WATCHDOG_ALARM, { periodInMinutes: 1 });
+      await browser.alarms.create(APP_WATCHDOG_ALARM, { periodInMinutes: WATCHDOG_MINUTES });
     }
     // A stale "connected" from a previous worker isn't true any more.
     const status = await readLinkStatus();

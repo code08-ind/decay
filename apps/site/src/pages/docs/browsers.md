@@ -10,7 +10,11 @@ Decay works with **Google Chrome, Microsoft Edge, Brave, Chromium** and **Firefo
 
 ## Connecting
 
-Click **Connect to the Decay app** in the extension's popup, once per browser profile. The extension then hands its tabs to the app, which does the archiving for every browser at once. If the app isn't running, the extension keeps working on its own.
+Click **Connect to the Decay app** in the extension's popup, once per browser profile. The extension then hands its tabs to the app, which does the archiving for every browser at once. If the app isn't running, the extension keeps working on its own, and the two connect by themselves within a second or two once Decay opens (also right after an update). Tab counts in the app and the popup follow your tabs live.
+
+## Updates
+
+The app checks for a new version every few hours. When there is one, a notice appears and the main window shows **Update now**: one click downloads it, restarts Decay and keeps your tabs, archive and settings. Browsers update the extension by themselves; Decay applies the new version at once instead of waiting for a browser restart, and the popup says "Updated to …" once. Downloading Decay again from this site always gets the latest version, and installing it over the old one keeps everything.
 
 Each profile is tracked separately, so tabs come back in the profile they came from. Name your profiles in Settings → Browsers to tell them apart.
 

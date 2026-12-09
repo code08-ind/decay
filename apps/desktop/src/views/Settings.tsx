@@ -9,6 +9,7 @@ import {
   KeyRound,
   LayoutGrid,
   Lock,
+  MessageSquare,
   RefreshCw,
   ShieldCheck,
 } from 'lucide-react';
@@ -24,6 +25,7 @@ import { api, errorMessage, isProRequired } from '../api';
 import { About } from '../settings/About';
 import { Aging } from '../settings/Aging';
 import { Browsers } from '../settings/Browsers';
+import { Feedback } from '../settings/Feedback';
 import { General } from '../settings/General';
 import { License } from '../settings/License';
 import { TABS, type TabId, tabFor } from '../settings/model';
@@ -46,6 +48,7 @@ const ICONS: Record<TabId, ReactNode> = {
   notifications: <Bell size={16} />,
   license: <KeyRound size={16} />,
   updates: <RefreshCw size={16} />,
+  feedback: <MessageSquare size={16} />,
   about: <Info size={16} />,
 };
 
@@ -218,6 +221,7 @@ export function Settings() {
               <License pendingKey={licenseKey} keyTaken={keyTaken} notify={notify} />
             )}
             {tab === 'updates' && <Updates {...props} />}
+            {tab === 'feedback' && <Feedback />}
             {tab === 'about' && <About go={go} fail={fail} />}
           </div>
         </div>

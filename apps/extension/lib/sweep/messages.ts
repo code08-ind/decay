@@ -35,6 +35,8 @@ export type DecayRequest =
   | { type: 'decay.app.connect' }
   /** The user turned the link off: back to standalone mode. */
   | { type: 'decay.app.disconnect' }
+  /** A page opened (the popup): if the link is on but down, try the app again right away. */
+  | { type: 'decay.app.wake' }
   /** Names this browser profile in the app (P2.8; `null`: unnamed). App mode only. */
   | { type: 'decay.profile.rename'; name: string | null };
 
@@ -89,6 +91,7 @@ export function isDecayRequest(msg: unknown): msg is DecayRequest {
       return m.name === null || (typeof m.name === 'string' && m.name.length <= 200);
     case 'decay.app.connect':
     case 'decay.app.disconnect':
+    case 'decay.app.wake':
     case 'decay.searched':
       return true;
     default:

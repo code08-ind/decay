@@ -1,4 +1,4 @@
-//! Updates (P1.13, PRD F18, API Design §2.x / §7.1): a daily check of the channel's
+//! Updates (P1.13, PRD F18, API Design §2.x / §7.1): a check every 6 hours of the channel's
 //! `latest.json` (stable / beta, public releases repo), a background download when
 //! "Download updates automatically" is on, then "Restart now" or "Install on quit".
 //! Every package is checked against the Ed25519 updater key in `tauri.conf.json` when
@@ -7,7 +7,8 @@
 //!
 //! Every decision is made by [`Slot`] (pure, tested); the Tauri glue below only carries
 //! out what it returns ([`Next`]). Every change is broadcast as `update:state`, and a
-//! newly found version once as `update:available`.
+//! newly found version once as `update:available` (the windows' update banner) and as a
+//! system notification.
 
 #![allow(clippy::needless_pass_by_value, reason = "Tauri commands take their arguments by value")]
 
@@ -31,10 +32,11 @@ pub const BETA_URL: &str =
 
 /// First check this long after start-up (let the engine and browsers settle).
 const FIRST_CHECK: Duration = Duration::from_secs(60);
-/// The checker wakes this often and checks when the last check is a day old (a sleeping
-/// Mac doesn't advance a plain 24 h sleep).
+/// The checker wakes this often and checks when the last check is [`CHECK_EVERY_MS`] old (a
+/// sleeping Mac doesn't advance a plain long sleep).
 const WAKE_EVERY: Duration = Duration::from_hours(1);
-const DAY_MS: i64 = 24 * 60 * 60 * 1000;
+/// How often releases are looked for: a fix reaches people the same day.
+const CHECK_EVERY_MS: i64 = 6 * 60 * 60 * 1000;
 /// Progress events at most every this many bytes.
 const PROGRESS_STEP: u64 = 256 * 1024;
 
@@ -416,9 +418,22 @@ pub async fn check(app: &AppHandle) -> UpdateState {
     if is_new {
         let (version, notes) = with(app, |s| (s.state.version.clone(), s.state.notes.clone()));
         let _ = app.emit("update:available", json!({ "version": version, "notes": notes }));
+        if let Some(version) = version {
+            announce(app, &version);
+        }
     }
     carry_out(app, next);
     with(app, |s| s.state.clone())
+}
+
+/// A system notification for a newly found release (once per version and run).
+fn announce(app: &AppHandle, version: &str) {
+    use tauri_plugin_notification::NotificationExt as _;
+    let title = crate::i18n::tf("notify.update", &[("version", version.into())]);
+    let body = crate::i18n::t("notify.update.text");
+    if let Err(e) = app.notification().builder().title(title).body(body).show() {
+        tracing::warn!("update notification not shown: {e}");
+    }
 }
 
 fn carry_out(app: &AppHandle, next: Next) {
@@ -501,7 +516,7 @@ pub fn start(app: &AppHandle) {
         std::thread::sleep(FIRST_CHECK);
         loop {
             let last = with(&handle, |s| s.state.checked_at);
-            if last.is_none_or(|t| now_ms() - t >= DAY_MS) {
+            if last.is_none_or(|t| now_ms() - t >= CHECK_EVERY_MS) {
                 tauri::async_runtime::block_on(check(&handle));
             }
             std::thread::sleep(WAKE_EVERY);

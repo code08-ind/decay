@@ -208,24 +208,25 @@ a.border-line-strong:hover {
 }
 .js .load-in > * {
   animation: rise-in 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--intro-delay, 0ms);
 }
 .js .load-in > :nth-child(2) {
-  animation-delay: 90ms;
+  animation-delay: calc(var(--intro-delay, 0ms) + 90ms);
 }
 .js .load-in > :nth-child(3) {
-  animation-delay: 180ms;
+  animation-delay: calc(var(--intro-delay, 0ms) + 180ms);
 }
 .js .load-in > :nth-child(4) {
-  animation-delay: 270ms;
+  animation-delay: calc(var(--intro-delay, 0ms) + 270ms);
 }
 .js .load-in > :nth-child(5) {
-  animation-delay: 360ms;
+  animation-delay: calc(var(--intro-delay, 0ms) + 360ms);
 }
 .js .load-in > :nth-child(6) {
-  animation-delay: 450ms;
+  animation-delay: calc(var(--intro-delay, 0ms) + 450ms);
 }
 .js .load-in > :nth-child(n + 7) {
-  animation-delay: 540ms;
+  animation-delay: calc(var(--intro-delay, 0ms) + 540ms);
 }
 
 /* Scrolling: [data-reveal] blocks fade up as they come into view; data-reveal="stagger"
@@ -376,5 +377,473 @@ a.border-line-strong:hover {
   }
   .lift:hover {
     transform: none;
+  }
+}
+
+/* ---------- Hero demo: tabs that age and are put away (components/TabDecayDemo.astro) ---------- */
+.decay-demo {
+  margin: 3.5rem auto 0;
+  max-width: 46rem;
+  perspective: 1400px;
+}
+.decay-window {
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: var(--shadow-panel);
+  overflow: hidden;
+  transform: rotateX(8deg);
+  transform-origin: 50% 100%;
+  transition: transform 900ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.decay-demo:hover .decay-window {
+  transform: rotateX(0deg);
+}
+.decay-chrome {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.75rem 0;
+  background: var(--surface-2);
+}
+.decay-lights {
+  display: flex;
+  gap: 6px;
+  padding-bottom: 0.6rem;
+}
+.decay-lights i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--border-strong);
+}
+.decay-tabs {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  gap: 2px;
+  overflow: hidden;
+}
+.decay-tab {
+  --dot: var(--age-0);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  flex: 0 1 8.5rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 10px 10px 0 0;
+  font-size: 12px;
+  color: var(--text-muted);
+  transition:
+    opacity 600ms ease,
+    filter 600ms ease,
+    transform 500ms cubic-bezier(0.5, 0, 0.75, 0),
+    flex-basis 500ms ease,
+    padding 500ms ease;
+}
+.decay-tab[data-active] {
+  background: var(--surface);
+  color: var(--text);
+}
+.decay-tab[data-age="1"] {
+  --dot: var(--age-1);
+}
+.decay-tab[data-age="2"] {
+  --dot: var(--age-2);
+  opacity: 0.8;
+}
+.decay-tab[data-age="3"] {
+  --dot: var(--age-3);
+  opacity: 0.6;
+  filter: grayscale(0.7);
+}
+.decay-fav {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  background: var(--surface-3);
+  font-size: 10px;
+  font-weight: 600;
+}
+.decay-title {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.decay-dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin-inline-start: auto;
+  border-radius: 50%;
+  background: var(--dot);
+  transition: background-color 600ms ease;
+}
+.decay-tab.is-leaving {
+  transform: translateY(70px) scale(0.6) rotate(-6deg);
+  opacity: 0;
+}
+@keyframes tab-return {
+  from {
+    transform: translateY(-24px) scale(0.85);
+    opacity: 0;
+  }
+  60% {
+    transform: translateY(3px) scale(1.03);
+    opacity: 1;
+  }
+  to {
+    transform: none;
+  }
+}
+.decay-tab.is-returning {
+  animation: tab-return 650ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  box-shadow: 0 0 0 2px var(--lime) inset;
+}
+.decay-tab.is-fading-in {
+  animation: rise-in 500ms ease both;
+}
+.decay-archive {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.45rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: var(--chip);
+  color: var(--chip-text);
+  font-size: 12px;
+}
+.decay-archive svg {
+  width: 14px;
+  height: 14px;
+}
+@keyframes bump {
+  40% {
+    transform: scale(1.25);
+  }
+}
+.decay-archive.is-bump {
+  animation: bump 380ms ease;
+}
+.decay-page {
+  display: grid;
+  gap: 0.7rem;
+  padding: 1.75rem 1.75rem 1.25rem;
+  text-align: start;
+}
+.decay-line {
+  height: 10px;
+  border-radius: 6px;
+  background: var(--surface-2);
+}
+.decay-caption {
+  margin-top: 0.5rem;
+  min-height: 1.5rem;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+@keyframes caption-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.decay-caption-text.is-new {
+  display: inline-block;
+  animation: caption-in 450ms ease both;
+}
+@media (max-width: 639px) {
+  .decay-tab:nth-child(n + 4),
+  .decay-lights {
+    display: none;
+  }
+  .decay-window {
+    transform: none;
+  }
+}
+
+/* ---------- First visit: a short intro (home only, once a session; Base.astro) ---------- */
+.intro-splash {
+  display: none;
+}
+@keyframes intro-leaf {
+  0% {
+    transform: scale(0.4) rotate(-25deg);
+    opacity: 0;
+  }
+  55% {
+    transform: scale(1.08) rotate(4deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+}
+@keyframes intro-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes intro-word {
+  from {
+    opacity: 0;
+    letter-spacing: 0.4em;
+  }
+  to {
+    opacity: 1;
+    letter-spacing: 0.02em;
+  }
+}
+.intro .intro-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.9rem;
+  background: var(--canvas);
+  pointer-events: none;
+  animation: intro-out 450ms ease 1000ms forwards;
+}
+.intro .intro-splash img {
+  animation: intro-leaf 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.intro .intro-word {
+  font-family: var(--font-serif, serif);
+  font-size: 1.75rem;
+  animation: intro-word 700ms ease 200ms both;
+}
+.intro {
+  --intro-delay: 1000ms;
+}
+
+/* ---------- "What's new" bar (Base.astro, announce) ---------- */
+@keyframes bar-down {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.release-bar:not([hidden]) {
+  display: flex;
+  animation: bar-down 500ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.release-bar .release-pill {
+  background: linear-gradient(
+    100deg,
+    var(--lime) 30%,
+    color-mix(in oklab, var(--lime) 50%, white) 50%,
+    var(--lime) 70%
+  );
+  background-size: 250% 100%;
+  animation: shine 3.2s ease-in-out infinite;
+}
+@keyframes shine {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -150% 0;
+  }
+}
+
+/* ---------- Reading progress (all pages) ---------- */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 40;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(var(--progress, 0));
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+/* ---------- Page to page: a soft cross-fade (browsers with cross-document View
+   Transitions; the theme switch keeps its own circle, which has no type). ---------- */
+@view-transition {
+  navigation: auto;
+  types: page;
+}
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+html:active-view-transition-type(page)::view-transition-old(root) {
+  animation: page-out 180ms ease both;
+}
+html:active-view-transition-type(page)::view-transition-new(root) {
+  animation: page-in 360ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* ---------- Primary buttons: a light sweep on hover ---------- */
+a.bg-primary,
+button.bg-primary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+a.bg-primary::after,
+button.bg-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    110deg,
+    transparent 35%,
+    rgb(255 255 255 / 0.22) 50%,
+    transparent 65%
+  );
+  transform: translateX(-120%);
+  transition: transform 700ms ease;
+}
+a.bg-primary:hover::after,
+button.bg-primary:not(:disabled):hover::after {
+  transform: translateX(120%);
+}
+
+/* ---------- Home: the headline's last words get a slowly moving highlight ---------- */
+.headline-glow {
+  background: linear-gradient(90deg, var(--text) 0%, var(--accent-text) 45%, var(--text) 90%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: glow-move 7s ease-in-out infinite alternate;
+}
+@keyframes glow-move {
+  from {
+    background-position: 0% 0;
+  }
+  to {
+    background-position: 100% 0;
+  }
+}
+
+/* "Works quietly with": a slow, endless row (paused on hover). */
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 2.5rem;
+  animation: marquee 28s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* The hero glow follows the pointer a little (--mx / --my set by index.astro). */
+.hero-glow {
+  translate: var(--mx, 0px) var(--my, 0px);
+  transition: translate 600ms ease-out;
+}
+
+/* Section headings: a short accent line draws in under them as they appear. */
+.js .draw-line::after {
+  content: "";
+  display: block;
+  width: 3.5rem;
+  height: 3px;
+  margin: 0.9rem auto 0;
+  border-radius: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform 800ms cubic-bezier(0.2, 0.7, 0.2, 1) 200ms;
+}
+.js .is-visible .draw-line::after,
+.js .draw-line.is-visible::after {
+  transform: scaleX(1);
+}
+
+/* Changelog timeline. */
+.timeline {
+  border-inline-start: 2px solid var(--border);
+  margin-inline-start: 0.4rem;
+}
+.timeline-dot {
+  position: absolute;
+  inset-inline-start: -0.5rem;
+  top: 0.9rem;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--border-strong);
+}
+.timeline-dot.is-latest {
+  background: var(--lime);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 6px color-mix(in oklab, var(--lime) 40%, transparent);
+}
+.release-notes h3 {
+  margin-top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro .intro-splash {
+    display: none;
+  }
+  .intro {
+    --intro-delay: 0ms;
+  }
+  .release-bar:not([hidden]),
+  .release-bar .release-pill,
+  .headline-glow,
+  .marquee-track,
+  .decay-archive.is-bump,
+  a.bg-primary::after {
+    animation: none;
+  }
+  .headline-glow {
+    color: inherit;
+    background: none;
+  }
+  .decay-window {
+    transform: none;
+  }
+  .hero-glow {
+    translate: none;
+  }
+  .js .draw-line::after {
+    transform: scaleX(1);
+    transition: none;
+  }
+  html:active-view-transition-type(page)::view-transition-old(root),
+  html:active-view-transition-type(page)::view-transition-new(root) {
+    animation: none;
   }
 }

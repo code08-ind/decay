@@ -4,3 +4,26 @@
 /* Chrome's built-in extension-page stylesheet sets body to 75%; theme.css resets it to
    1rem. Everything else (fonts, token utilities, focus, reduced motion) comes from
    @decay/ui. */
+
+/* Feedback page and popup notes: a short rise-in (off with reduced motion). */
+@keyframes decay-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.feedback-rise {
+  animation: decay-rise 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.feedback-rise:nth-child(2) {
+  animation-delay: 80ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .feedback-rise {
+    animation: none;
+  }
+}

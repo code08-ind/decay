@@ -15,8 +15,8 @@ import { DecayLeaf } from '../DecayLeaf';
 import { t } from '../strings';
 import { Group, Row, TabHeader } from './parts';
 
-// About (Designs/09h, PRD F32): version, help, the changelog, feedback (a prefilled GitHub
-// issue with the version and OS only) and what Decay promises.
+// About (Designs/09h, PRD F32): version, help, the changelog, feedback (the Feedback tab)
+// and what Decay promises.
 export function About(props: { go: (tab: string) => void; fail: (e: unknown) => void }) {
   const { go, fail } = props;
   const [version, setVersion] = useState('');
@@ -48,7 +48,7 @@ export function About(props: { go: (tab: string) => void; fail: (e: unknown) => 
             <Button icon={<FileText size={14} />} onClick={() => open('changelog')}>
               {t('about.changelog')}
             </Button>
-            <Button icon={<MessageSquare size={14} />} onClick={() => open('feedback')}>
+            <Button icon={<MessageSquare size={14} />} onClick={() => go('feedback')}>
               {t('about.feedback')}
             </Button>
           </div>

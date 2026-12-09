@@ -1,12 +1,17 @@
 ---
 import '../styles/site.css';
 import Search from '../components/Search.astro';
-import { SUPPORT_EMAIL, cleanPath } from '../consts';
+import { RELEASE_API, SUPPORT_EMAIL, cleanPath } from '../consts';
 
 interface Props {
   title: string;
   description?: string;
+  /** Show the "Decay x.y.z is out" bar (home, download, changelog). */
+  announce?: boolean;
+  /** The short first-visit intro (home only). */
+  intro?: boolean;
 }
+const { announce = false, intro = false } = Astro.props;
 const { title, description = 'Decay quietly archives the browser tabs and app windows you stopped using, and brings any of them back with one shortcut. Local-only, no account.' } = Astro.props;
 const full = title === 'Decay' ? 'Decay — Your tabs, gently put away' : `${title} · Decay`;
 const here = cleanPath(Astro.url.pathname);
@@ -60,8 +65,43 @@ const nav = [
         document.documentElement.classList.add('js');
       })();
     </script>
+    {intro && (
+      <script is:inline>
+        // Home, first visit of the session: a one-second intro (skipped with less motion).
+        (function () {
+          try {
+            if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            if (sessionStorage.getItem('decay-intro')) return;
+            sessionStorage.setItem('decay-intro', '1');
+            document.documentElement.classList.add('intro');
+            setTimeout(function () {
+              document.documentElement.classList.remove('intro');
+            }, 2600);
+          } catch (e) {}
+        })();
+      </script>
+    )}
   </head>
   <body class="flex min-h-screen flex-col bg-canvas text-ink antialiased">
+    {intro && (
+      <div class="intro-splash" aria-hidden="true">
+        <img src="/icon.png" alt="" width="72" height="72" class="rounded-2xl" />
+        <span class="intro-word">Decay</span>
+      </div>
+    )}
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+    {announce && (
+      <div id="release-bar" class="release-bar relative items-center justify-center gap-2 border-b border-line bg-surface px-10 py-2 text-sm" hidden data-api={RELEASE_API}>
+        <a id="release-link" href="/changelog" class="flex min-w-0 items-center gap-2 hover:underline">
+          <span class="release-pill shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold text-lime-ink">New</span>
+          <span id="release-text" class="truncate"></span>
+          <span aria-hidden="true" class="shrink-0 text-muted">→</span>
+        </a>
+        <button id="release-close" type="button" aria-label="Dismiss" class="absolute end-3 grid size-7 place-items-center rounded-full text-muted hover:bg-surface-2 hover:text-ink">
+          <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+    )}
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:m-2 focus:rounded-lg focus:bg-surface focus:px-3 focus:py-2">Skip to content</a>
     <div id="site-header" class="site-header sticky top-0 z-30">
     <header class="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-4 max-[359px]:px-4">
@@ -123,7 +163,7 @@ const nav = [
         <a href="/terms" class="hover:text-ink">Terms</a>
         <a href="/refunds" class="hover:text-ink">Refunds</a>
         <a href="https://github.com/code08-ind/decay" class="hover:text-ink">Source code</a>
-        <a href="https://github.com/code08-ind/decay-releases/releases" class="hover:text-ink">What’s new</a>
+        <a href="/changelog" class="hover:text-ink">What’s new</a>
       </nav>
       </div>
     </footer>
@@ -215,11 +255,48 @@ const nav = [
         reveals.forEach((el) => el.classList.add('is-visible'));
       }
 
-      // The header gets a soft edge once the page has scrolled.
+      // The header gets a soft edge once the page has scrolled; the thin bar at the top
+      // shows how far down the page is.
       const header = document.getElementById('site-header');
-      const onScroll = () => header?.toggleAttribute('data-scrolled', scrollY > 8);
+      const progress = document.getElementById('scroll-progress');
+      const onScroll = () => {
+        header?.toggleAttribute('data-scrolled', scrollY > 8);
+        const room = document.documentElement.scrollHeight - innerHeight;
+        progress?.style.setProperty('--progress', room > 0 ? String(Math.min(1, scrollY / room)) : '0');
+      };
       onScroll();
       addEventListener('scroll', onScroll, { passive: true });
+
+      // "Decay x.y.z is out": the latest release (from the Worker, which reads the same
+      // manifest the app's updater does), for 30 days after it's published, until dismissed.
+      const bar = document.getElementById('release-bar');
+      if (bar?.dataset.api) {
+        const DISMISSED = 'decay-release-dismissed';
+        fetch(bar.dataset.api)
+          .then((r) => (r.ok ? r.json() : null))
+          .then((rel: { version?: string; date?: string | null; headline?: string } | null) => {
+            if (!rel?.version) return;
+            const age = rel.date ? Date.now() - Date.parse(rel.date) : 0;
+            if (age > 30 * 24 * 3600 * 1000) return;
+            let dismissed: string | null = null;
+            try {
+              dismissed = localStorage.getItem(DISMISSED);
+            } catch {}
+            if (dismissed === rel.version) return;
+            const text = document.getElementById('release-text');
+            if (text) {
+              text.textContent = `Decay ${rel.version} is out${rel.headline ? `: ${rel.headline}` : ''}`;
+            }
+            bar.hidden = false;
+            document.getElementById('release-close')?.addEventListener('click', () => {
+              bar.hidden = true;
+              try {
+                localStorage.setItem(DISMISSED, rel.version ?? '');
+              } catch {}
+            });
+          })
+          .catch(() => {});
+      }
 
       // Until the visitor picks a theme, follow the OS when it changes.
       osDark.addEventListener('change', (e) => {

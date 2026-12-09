@@ -3,9 +3,12 @@ import {
   ChartColumn,
   CircleAlert,
   History,
+  MessageSquare,
   RotateCcw,
   Search,
   ShieldCheck,
+  Sparkles,
+  X,
 } from 'lucide-react';
 import {
   type KeyboardEvent,
@@ -57,6 +60,12 @@ export interface PopupProps {
   onOpenReview: () => void;
   onOpenSweeps: () => void;
   onOpenInsights?: () => void;
+  /** Opens the feedback page. */
+  onOpenFeedback?: () => void;
+  /** "Updated to x.y.z" once after an extension update. */
+  updatedTo?: string | null;
+  onWhatsNew?: () => void;
+  onDismissUpdate?: () => void;
   onProtectSite: () => void;
   /** Ask for site access so pages can be checked for unsaved work (P0.7). */
   onAllowProbe?: () => void;
@@ -198,16 +207,57 @@ export function Popup(props: PopupProps) {
             <span className="sr-only">{t('popup.insights')}</span>
           </button>
         )}
+        {props.onOpenFeedback && (
+          <button
+            type="button"
+            onClick={props.onOpenFeedback}
+            title={t('popup.feedback')}
+            className={`${props.onOpenInsights ? '' : 'ms-auto '}grid size-8 place-items-center rounded-full text-muted hover:bg-surface-2`}
+          >
+            <MessageSquare size={16} aria-hidden />
+            <span className="sr-only">{t('popup.feedback')}</span>
+          </button>
+        )}
         <button
           type="button"
           onClick={props.onOpenSweeps}
           title={t('popup.sweepHistory')}
-          className={`${props.onOpenInsights ? '' : 'ms-auto '}grid size-8 place-items-center rounded-full text-muted hover:bg-surface-2`}
+          className={`${props.onOpenInsights || props.onOpenFeedback ? '' : 'ms-auto '}grid size-8 place-items-center rounded-full text-muted hover:bg-surface-2`}
         >
           <History size={16} aria-hidden />
           <span className="sr-only">{t('popup.sweepHistory')}</span>
         </button>
       </header>
+
+      {props.updatedTo && (
+        <p
+          role="status"
+          className="feedback-rise mt-3 flex items-center gap-2 rounded-tile bg-surface-2 px-3 py-2 text-xs"
+        >
+          <Sparkles size={14} className="shrink-0 text-accent" aria-hidden />
+          <span className="min-w-0 flex-1">{t('popup.updated', { version: props.updatedTo })}</span>
+          {props.onWhatsNew && (
+            <button
+              type="button"
+              onClick={props.onWhatsNew}
+              className="underline-offset-2 hover:underline"
+            >
+              {t('popup.updated.whatsNew')}
+            </button>
+          )}
+          {props.onDismissUpdate && (
+            <button
+              type="button"
+              onClick={props.onDismissUpdate}
+              title={t('popup.updated.dismiss')}
+              className="grid size-5 place-items-center rounded-full text-muted hover:bg-surface"
+            >
+              <X size={12} aria-hidden />
+              <span className="sr-only">{t('popup.updated.dismiss')}</span>
+            </button>
+          )}
+        </p>
+      )}
 
       <div className="relative mt-3">
         <label htmlFor={inputId} className="sr-only">

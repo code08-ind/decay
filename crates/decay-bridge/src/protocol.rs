@@ -145,9 +145,18 @@ pub mod kinds {
     pub const TABS_FOCUS: &str = "tabs.focus";
     pub const RESYNC: &str = "resync";
     pub const CONFIG: &str = "config";
+    // Host → extension.
+    /// The app isn't reachable, but the host keeps the port open and connects as soon as
+    /// it starts (only for an extension that sent [`super::CAP_HOST_WAIT`]); the app's
+    /// `welcome` follows then, as a reply to the same `hello`.
+    pub const HOST_WAITING: &str = "host.waiting";
     // Both ways.
     pub const ERROR: &str = "error";
 }
+
+/// `hello.capabilities`: the extension keeps its port open after [`kinds::HOST_WAITING`]
+/// and accepts a late `welcome`, so the host can wait for the app instead of exiting.
+pub const CAP_HOST_WAIT: &str = "hostWait";
 
 /// Error codes (API Design §4.4).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]

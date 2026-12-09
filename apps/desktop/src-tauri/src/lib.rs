@@ -21,6 +21,7 @@ mod commands;
 mod core;
 mod deeplink;
 mod diagnostics;
+mod feedback;
 mod help;
 mod i18n;
 mod keychain_note;
@@ -542,12 +543,13 @@ pub fn run() {
             help::whats_new,
             help::whats_new_seen,
             help::ui_show_whats_new,
+            feedback::send_feedback,
         ])
         .menu(app_menu)
         .on_menu_event(|app, event| match event.id().as_ref() {
             APP_QUIT => shell::quit(app),
             HELP_DOCS => help::open_link_from_menu(app, help::Link::Help),
-            HELP_FEEDBACK => help::open_link_from_menu(app, help::Link::Feedback),
+            HELP_FEEDBACK => shell::show_window(app, Window::Settings, "/feedback"),
             HELP_SHORTCUTS => shell::show_window(app, Window::Settings, "/shortcuts"),
             HELP_WHATS_NEW => help::show_whats_new(app),
             _ => {}

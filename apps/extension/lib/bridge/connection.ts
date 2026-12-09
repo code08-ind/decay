@@ -3,7 +3,11 @@
 // connected, chunking both ways, and request / reply matching.
 //
 // Reconnecting is the caller's job (a `chrome.alarms` watchdog): the bridge only reports
-// its state. `launch: true` in `hello` lets the host start the app; the caller sets it only
+// its state. With `hostWait` in `hello.capabilities`, a host (app 0.1.7+) whose app isn't
+// running answers `host.waiting` and keeps the port open instead of ending it: the bridge
+// reports `unavailable` (the extension works on its own) but keeps listening, and the
+// app's `welcome` arrives the moment the app starts (or restarts after an update). An
+// older host just ends the port, as before. `launch: true` in `hello` lets the host start the app; the caller sets it only
 // at browser start-up or on a user action, so a reconnect never reopens an app the user
 // quit.
 
@@ -79,6 +83,8 @@ export class Bridge {
   /** When the current attempt started, and which attempt it is (a stale one is ignored). */
   private connectingSince = 0;
   private attempt = 0;
+  /** The port is open and the host is waiting for the app (`host.waiting`). */
+  private waiting = false;
 
   constructor(private readonly deps: BridgeDeps) {}
 
@@ -90,6 +96,12 @@ export class Bridge {
   /** Connects unless already connecting or connected. */
   async connect(opts: { launch: boolean }): Promise<void> {
     if (this.state === 'connected') return;
+    if (this.waiting && this.port) {
+      // The host connects by itself once the app runs. Only a request to start the app
+      // needs a fresh attempt (the waiting host doesn't start it).
+      if (!opts.launch) return;
+      this.end('unavailable', undefined);
+    }
     if (this.state === 'connecting' && this.deps.now() - this.connectingSince > STUCK_ATTEMPT_MS) {
       // An attempt that never reached the handshake timer (its `hello()` never settled,
       // e.g. the worker was swapped mid-update) would otherwise block every reconnect
@@ -145,6 +157,11 @@ export class Bridge {
     }
   }
 
+  /** The host is holding the port open until the app starts. */
+  get waitingForApp(): boolean {
+    return this.waiting;
+  }
+
   /** Disconnects on purpose (the user turned the link off). */
   disconnect(): void {
     this.launchAfter = false;
@@ -193,7 +210,11 @@ export class Bridge {
       return; // a broken chunk group is dropped
     }
     if (!env) return;
-    if (this.state === 'connecting') {
+    if (env.type === kinds.hostWaiting) {
+      this.hostWaiting();
+      return;
+    }
+    if (this.state === 'connecting' || this.waiting) {
       this.handshake(env);
       return;
     }
@@ -214,9 +235,29 @@ export class Bridge {
     this.deps.onMessage(env);
   }
 
+  /**
+   * The app isn't reachable but the host waits for it: work on our own (`unavailable`)
+   * while keeping the port. A session that was connected ends here (the app quit).
+   */
+  private hostWaiting() {
+    this.deps.clearTimer(this.handshakeTimer);
+    if (this.launchAfter) {
+      // A user action asked to start the app during a quiet attempt: try again with launch.
+      this.launchAfter = false;
+      this.end('unavailable', "Decay isn't running");
+      void this.connect({ launch: true });
+      return;
+    }
+    if (this.waiting) return;
+    this.endSession();
+    this.waiting = true;
+    this.setState('unavailable', "Decay isn't running");
+  }
+
   private handshake(env: Envelope) {
     if (env.type === kinds.welcome && env.replyTo === this.helloId) {
       this.deps.clearTimer(this.handshakeTimer);
+      this.waiting = false;
       this.welcome = env.payload as Welcome;
       this.setState('connected');
       const sec = Math.max(5, Number(this.welcome?.config?.heartbeatSec) || 20);
@@ -241,12 +282,10 @@ export class Bridge {
     this.end(this.state === 'outdated' ? 'outdated' : 'unavailable', lastError, false);
   }
 
-  private end(state: BridgeState, detail?: string, disconnect = true) {
-    const port = this.port;
-    this.port = null;
-    this.helloId = null;
+  /** Ends a connected session with the app (heartbeat, pending requests), keeping the port. */
+  private endSession() {
     this.welcome = null;
-    this.deps.clearTimer(this.handshakeTimer);
+    this.reassembler = new Reassembler();
     if (this.heartbeat !== null) this.deps.clearRepeating(this.heartbeat);
     this.heartbeat = null;
     for (const [id, p] of this.pending) {
@@ -254,6 +293,15 @@ export class Bridge {
       p.reject(new Error('disconnected'));
       this.pending.delete(id);
     }
+  }
+
+  private end(state: BridgeState, detail?: string, disconnect = true) {
+    const port = this.port;
+    this.port = null;
+    this.helloId = null;
+    this.waiting = false;
+    this.deps.clearTimer(this.handshakeTimer);
+    this.endSession();
     if (disconnect && port) {
       try {
         port.disconnect();

@@ -46,6 +46,8 @@ const api = {
   saveMetricsFile: vi.fn(),
   whatsNew: vi.fn(),
   whatsNewSeen: vi.fn(),
+  getUpdateState: vi.fn(async () => ({ current: '0.1.7', phase: 'idle', version: null })),
+  installUpdate: vi.fn(),
   openLink: vi.fn(),
 };
 vi.mock('../api', async (orig) => ({ ...(await orig<typeof import('../api')>()), api }));
@@ -597,7 +599,7 @@ describe("What's New", () => {
     api.whatsNew.mockResolvedValue({ version: '9.9.9', show: false });
     render(<Library />);
     const dialog = await screen.findByRole('dialog');
-    expect(within(dialog).getByText('Latest notes · 0.1.0')).toBeTruthy();
+    expect(within(dialog).getByText('Latest notes · 0.1.7')).toBeTruthy();
   });
 
   it('keeps Escape and Tab to itself, and says when the changelog cannot open', async () => {

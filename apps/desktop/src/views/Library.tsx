@@ -23,6 +23,7 @@ import { ShadowReview } from '../library/ShadowReview';
 import { Summary } from '../library/Summary';
 import { Sweeps } from '../library/Sweeps';
 import { t } from '../strings';
+import { UpdateBanner } from '../UpdateBanner';
 import { useProfiles, useRoute, useStatus } from '../useStatus';
 
 const MODE_TEXT = {
@@ -189,6 +190,7 @@ export function Library() {
           aria-labelledby={tabId('library', r.view)}
           className="grid gap-4"
         >
+          <UpdateBanner onDetails={() => run(() => api.showWindow('settings', '/updates'))} />
           {status && status.browsers.length === 0 && (
             <Banner tone="info">{t('library.noBrowser')}</Banner>
           )}

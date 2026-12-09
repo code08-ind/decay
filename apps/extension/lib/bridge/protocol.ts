@@ -5,6 +5,8 @@
 
 export const HOST_NAME = 'com.decay.host';
 export const PROTOCOL_VERSION = 1;
+/** `hello.capabilities`: this extension waits on an open port for an app that isn't running. */
+export const CAP_HOST_WAIT = 'hostWait';
 
 export interface Chunk {
   seq: number;
@@ -52,6 +54,12 @@ export const kinds = {
   tabsFocus: 'tabs.focus',
   resync: 'resync',
   config: 'config',
+  // Host → extension.
+  /**
+   * The app isn't reachable; the host keeps the port open and connects once it starts
+   * (only after `hostWait` in `hello.capabilities`). The app's `welcome` follows then.
+   */
+  hostWaiting: 'host.waiting',
   // Both ways.
   error: 'error',
 } as const;

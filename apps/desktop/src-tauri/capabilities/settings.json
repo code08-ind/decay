@@ -45,6 +45,7 @@
     "allow-export-diagnostics",
     "allow-log-ui-error",
     "allow-open-link",
-    "allow-ui-show-whats-new"
+    "allow-ui-show-whats-new",
+    "allow-send-feedback"
   ]
 }

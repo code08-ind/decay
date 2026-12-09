@@ -8,12 +8,13 @@ const MODE_LABEL: Record<Mode, Key> = {
   paused: 'mode.paused',
 };
 
-export type PageId = 'review' | 'sweeps' | 'insights';
+export type PageId = 'review' | 'sweeps' | 'insights' | 'feedback';
 
 const PAGES: { id: PageId; href: string; label: Key }[] = [
   { id: 'review', href: 'review.html', label: 'pages.review' },
   { id: 'sweeps', href: 'sweeps.html', label: 'pages.sweeps' },
   { id: 'insights', href: 'insights.html', label: 'pages.insights' },
+  { id: 'feedback', href: 'feedback.html', label: 'pages.feedback' },
 ];
 
 /** Shared header of the extension pages: wordmark, links between the pages, current mode. */

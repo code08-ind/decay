@@ -4,6 +4,8 @@
 #   wrangler secret put PADDLE_API_KEY         # a Paddle API key that can read customers
 #   wrangler secret put LICENSE_SIGNING_KEY    # ~/.decay/license-signing.key (64 hex)
 #   wrangler secret put RESEND_API_KEY         # Resend API key (sending only)
+#   wrangler secret put SENTRY_FEEDBACK_DSN    # optional: the decay-desktop project's DSN, so
+#                                              # in-product feedback also shows in Sentry
 name = "decay-license-webhook"
 main = "src/index.ts"
 compatibility_date = "2026-11-01"
@@ -17,3 +19,14 @@ CONTACT_FROM = "Decay website <contact.decay@aryangarg.com>"
 PADDLE_PRICE_IDS = "pri_01m8bsze9kntjnct8hcx8jdgk8"
 # "sandbox" while testing with Paddle's sandbox; "production" for real sales.
 PADDLE_ENV = "production"
+# Sender of in-product feedback emails (POST /feedback; to support.decay@).
+FEEDBACK_FROM = "Decay feedback <feedback.decay@aryangarg.com>"
+
+# POST /feedback: at most 5 submissions a minute from one address.
+[[ratelimits]]
+name = "FEEDBACK_LIMITER"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 5
+  period = 60

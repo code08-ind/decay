@@ -18,6 +18,26 @@ export interface ReleaseNotes {
 /** Newest first. */
 export const RELEASES: ReleaseNotes[] = [
   {
+    version: '0.1.7',
+    date: '2026-12-10',
+    major: {
+      title: 'Your browser and Decay, always in step',
+      text: 'The extension and the app now find each other within a second or two, whichever starts first, and again right after an update. No more “0 tabs” or restarting the browser.',
+    },
+    items: [
+      {
+        icon: 'transfer',
+        title: 'Updates in one click',
+        text: 'When a new version is out you get a notice and an Update now button: Decay installs it and restarts, keeping everything.',
+      },
+      {
+        icon: 'summary',
+        title: 'Tell us what you think',
+        text: 'Settings → Feedback (or Help → Send Feedback…) sends a note straight to the maker. No account needed.',
+      },
+    ],
+  },
+  {
     version: '0.1.0',
     date: '2026-11-17',
     major: {
