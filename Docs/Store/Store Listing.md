@@ -87,7 +87,7 @@ Questions or bugs: support.decay@aryangarg.com
 
 **Single purpose description:**
 
-> Decay archives browser tabs that have gone unused for a while, and lets the user search and restore them. All of its features (aging tabs by active browsing time, archiving, the optional unsaved-work check, search, restore, undo, on-device statistics, and the optional link to the Decay desktop app on the same computer) serve that one purpose.
+> Decay archives browser tabs that have gone unused for a while, and lets the user search and restore them. All of its features (aging tabs by active browsing time, archiving, the optional unsaved-work check, search, restore, undo, on-device statistics, the optional link to the Decay desktop app on the same computer, and a feedback form for reporting problems with Decay) serve that one purpose.
 
 **Permission justifications** (one box each):
 
@@ -112,7 +112,9 @@ Decay keeps tab URLs, titles and usage times on the user's device and never tran
 
 - ☑ **Web history** (URLs and titles of tabs)
 - ☑ **User activity** (when tabs were used)
-- ☐ everything else (personally identifiable information, health, financial, authentication, personal communications, location, website content: Decay never reads page content)
+- ☑ **Personal communications** (from 0.1.3: the feedback message the user writes and chooses to send)
+- ☑ **Personally identifiable information** (from 0.1.3: the email address the user may add to feedback, only to reply)
+- ☐ everything else (health, financial, authentication, location, website content: Decay never reads page content)
 
 Then certify all three:
 
@@ -147,7 +149,9 @@ No account or login is needed. The extension works on its own; the "Connect" but
 4. Tabs become stale only after 60 hours of active browsing without being used (120 hours for pages Decay isn't allowed to check), so on a fresh install "Sweep now" on the Sweeps page has nothing to archive yet. The screenshots show the flow with aged tabs: a sweep archives the stale tabs, the popup search finds an archived tab, Enter restores it, Undo reopens the whole sweep.
 5. Optional site access ("Allow checks") is used only to check pages for unsaved typing, uploads and "leave site?" prompts before archiving; typed text is never stored.
 
-No remote code, no network requests of its own. Privacy policy: https://www.aryangarg.com/decay/privacy-policy. Source: https://github.com/code08-ind/decay (apps/extension).
+6. Feedback (speech-bubble button in the popup) opens a form; only when the user clicks Send does it post the message, an optional email and, if the box stays ticked, technical details (versions, browser, OS, link state, tab count: never URLs or titles) to Decay's own feedback service (decay-license-webhook.decay-license-webhook.workers.dev/feedback), which emails it to support.
+
+No remote code. The only network request is the feedback the user chooses to send. Privacy policy: https://www.aryangarg.com/decay/privacy-policy. Source: https://github.com/code08-ind/decay (apps/extension).
 ```
 
 ---
