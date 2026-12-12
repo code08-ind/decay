@@ -6,7 +6,7 @@ description: What Decay Pro adds, the trial, and activating a license.
 
 # Decay Pro
 
-Decay is free. **Decay Pro** is a one-time purchase ($30, or $24 with the code **DECAY20** every day from 13:30 to 21:30 IST; no subscription) that adds:
+Decay is free. **Decay Pro** is a one-time purchase ($30, or $24 with the code **DECAY20** every day from 13:30 to 21:30 IST; plus local tax where it applies, shown at checkout; no subscription) that adds:
 
 - Closing stale **Finder and Explorer folder windows** (they reopen from the archive).
 - **Restoring a whole batch** at once, in its original order (<span class="os-mac">⌘ Return</span><span class="os-win">Ctrl+Enter</span>).
