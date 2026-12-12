@@ -8,7 +8,7 @@
 - [x] Bought **decaytabs.com** (Cloudflare Registrar); the app keeps the name Decay. Site on Vercel at decaytabs.com, `www` → 308 → apex, **decay.aryangarg.com → 308 → decaytabs.com (keep forever**: app ≤ 0.1.7 and extension ≤ 0.1.3 link to it).
 - [x] Email on decaytabs.com: Resend (new account, domain verified) sends from licenses@ / contact@ / feedback@ / triage@; Cloudflare Email Routing forwards **support@** and **licenses@** to the maker's Gmail. Worker redeployed with the new `RESEND_API_KEY` and both site origins; test contact email delivered. The old @aryangarg.com addresses still forward.
 - [x] Launch video re-rendered with the decaytabs.com end card (`Docs/Launch/assets`).
-- [x] Site shows a **Mac or Windows version** (detected, `Mac | Windows` switch in docs, download page and footer): shortcuts, install steps, troubleshooting, hero download button, demo window.
+- [x] Site shows a **Mac or Windows version** (detected automatically from the visitor's system; no switch): shortcuts, install steps, troubleshooting, hero download button, demo window.
 - [ ] Paddle live: approve the website decaytabs.com, default payment link `https://decaytabs.com/buy`.
 - [ ] Product Hunt: website link + new video (upload `decay-launch.mp4` to YouTube).
 - [ ] GitHub secret `RESEND_API_KEY` (triage job) → the new Resend key.

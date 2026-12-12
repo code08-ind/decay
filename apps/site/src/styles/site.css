@@ -33,20 +33,6 @@ html {
 [data-os="mac"] .os-win {
   display: none;
 }
-/* The Mac | Windows switch (components/OsSwitch.astro): the current one is filled. */
-.os-switch button {
-  transition:
-    background-color 0.2s,
-    color 0.2s;
-}
-.os-switch button:hover {
-  color: var(--text);
-}
-[data-os="mac"] .os-switch [data-set-os="mac"],
-[data-os="windows"] .os-switch [data-set-os="windows"] {
-  background: var(--primary);
-  color: var(--primary-text);
-}
 /* Download page: the visitor's system first. */
 [data-os="windows"] #os-windows {
   order: -1;

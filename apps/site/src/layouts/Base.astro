@@ -1,6 +1,5 @@
 ---
 import '../styles/site.css';
-import OsSwitch from '../components/OsSwitch.astro';
 import Search from '../components/Search.astro';
 import { RELEASE_API, SUPPORT_EMAIL, cleanPath } from '../consts';
 
@@ -62,16 +61,14 @@ const nav = [
           t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         }
         document.documentElement.dataset.theme = t;
-        // Mac or Windows, before first paint: the visitor's saved choice (the Mac | Windows
-        // switch), else their system. Shortcuts, steps and the download button follow it
-        // (.os-mac / .os-win in site.css). Anything that isn't Windows gets the Mac version.
-        var o = null;
-        try { o = localStorage.getItem('decay-os'); } catch (e) {}
-        if (o !== 'mac' && o !== 'windows') {
-          var p = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
-          o = /^win|windows/i.test(p) || /Windows NT/.test(navigator.userAgent) ? 'windows' : 'mac';
-        }
-        document.documentElement.dataset.os = o;
+        // Mac or Windows, detected before first paint: the visitor's system decides the
+        // shortcuts, steps and download button (.os-mac / .os-win in site.css). Anything
+        // that isn't Windows gets the Mac version.
+        var p = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+        document.documentElement.dataset.os =
+          /^win|windows/i.test(p) || /Windows NT/.test(navigator.userAgent) ? 'windows' : 'mac';
+        // A choice saved by the old Mac | Windows switch (12 Dec 2026) no longer applies.
+        try { localStorage.removeItem('decay-os'); } catch (e) {}
         // Lets the page animate in (site.css "Motion"); without JavaScript nothing is hidden.
         document.documentElement.classList.add('js');
       })();
@@ -165,7 +162,7 @@ const nav = [
     </main>
     <footer class="mx-auto mt-24 w-full max-w-6xl px-5 text-sm text-muted">
       <div class="flex flex-wrap items-center justify-between gap-4 border-t border-line py-8">
-      <p class="flex flex-wrap items-center gap-x-3 gap-y-2"><OsSwitch /><span>© 2026 <a href="/about" class="hover:text-ink">Aryan Garg</a> · Decay · <a href={`mailto:${SUPPORT_EMAIL}`} class="hover:text-ink">{SUPPORT_EMAIL}</a></span></p>
+      <p>© 2026 <a href="/about" class="hover:text-ink">Aryan Garg</a> · Decay · <a href={`mailto:${SUPPORT_EMAIL}`} class="hover:text-ink">{SUPPORT_EMAIL}</a></p>
       <nav aria-label="Footer" class="flex flex-wrap gap-x-5 gap-y-2">
         <a href="/about" class="hover:text-ink">About</a>
         <a href="/contact" class="hover:text-ink">Contact</a>
@@ -178,28 +175,6 @@ const nav = [
       </nav>
       </div>
     </footer>
-    <script>
-      // The Mac | Windows switches (components/OsSwitch.astro): show the other system's
-      // shortcuts and steps, remembered on this browser. Others listen for "decay-os".
-      const syncOs = () => {
-        const os = document.documentElement.dataset.os;
-        document.querySelectorAll<HTMLButtonElement>('[data-set-os]').forEach((b) => {
-          b.setAttribute('aria-pressed', String(b.dataset.setOs === os));
-        });
-      };
-      syncOs();
-      document.addEventListener('click', (e) => {
-        const b = (e.target as Element | null)?.closest<HTMLButtonElement>('[data-set-os]');
-        const os = b?.dataset.setOs;
-        if (!os || os === document.documentElement.dataset.os) return;
-        document.documentElement.dataset.os = os;
-        try {
-          localStorage.setItem('decay-os', os);
-        } catch {}
-        syncOs();
-        document.dispatchEvent(new CustomEvent('decay-os', { detail: os }));
-      });
-    </script>
     <script>
       // Light / dark toggle, like aryangarg.com: the new theme sweeps over the page as a
       // circle growing from the top-left corner to the bottom-right (View Transitions).
