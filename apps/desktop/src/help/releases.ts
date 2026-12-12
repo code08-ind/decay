@@ -18,6 +18,21 @@ export interface ReleaseNotes {
 /** Newest first. */
 export const RELEASES: ReleaseNotes[] = [
   {
+    version: '0.1.9',
+    date: '2026-12-12',
+    major: {
+      title: 'See every tab’s countdown',
+      text: 'Library → Overview now lists every open tab and app window: how long it has gone unused, and when it turns stale, is minimised or put away. Finder and File Explorer folders included.',
+    },
+    items: [
+      {
+        icon: 'windows',
+        title: 'Windows: no more freezing',
+        text: 'Opening a window from Decay (like Open Decay at the end of setup) could freeze it on Windows. Fixed.',
+      },
+    ],
+  },
+  {
     version: '0.1.7',
     date: '2026-12-10',
     major: {

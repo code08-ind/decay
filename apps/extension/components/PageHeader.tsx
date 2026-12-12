@@ -1,6 +1,6 @@
+import { DecayLeaf } from '@decay/ui';
 import type { Mode } from '@/lib/db/types';
 import { type Key, t } from '@/lib/strings';
-import { DecayLeaf } from './DecayLeaf';
 
 const MODE_LABEL: Record<Mode, Key> = {
   shadow: 'mode.shadow',

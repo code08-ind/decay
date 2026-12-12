@@ -228,6 +228,76 @@ mockIPC(
             lastSeenAt: NOW,
           },
         ];
+      case 'get_open_items': {
+        const row = (id: string, kind: 'tab' | 'window', title: string, where: string) => ({
+          id,
+          kind,
+          title,
+          url: kind === 'tab' ? `https://${where}/` : null,
+          domain: kind === 'tab' ? where : null,
+          appName: kind === 'tab' ? 'Google Chrome' : where,
+          sourceId: null,
+          sourceTitle: null,
+          profile: null,
+          archivedAt: null,
+          reason: null,
+          batch: false,
+        });
+        return {
+          mode: status.mode,
+          items: [
+            {
+              ...row('o1', 'tab', 'Stripe pricing — Compare plans', 'stripe.com'),
+              state: 'stale',
+              unusedMinutes: 172,
+              protected: null,
+              next: { step: 'archive', inMinutes: 0 },
+            },
+            {
+              ...row('o2', 'tab', 'Linear — Cycle 42 roadmap', 'linear.app'),
+              state: 'stale',
+              unusedMinutes: 95,
+              protected: null,
+              next: { step: 'archive', inMinutes: 85 },
+            },
+            {
+              ...row('o3', 'tab', 'React docs — useEffect', 'react.dev'),
+              state: 'active',
+              unusedMinutes: 22,
+              protected: null,
+              next: { step: 'stale', inMinutes: 38 },
+            },
+            {
+              ...row('o4', 'tab', 'Lo-fi beats to work to', 'youtube.com'),
+              state: 'active',
+              unusedMinutes: 140,
+              protected: 'Playing sound',
+              next: null,
+            },
+            {
+              ...row('o5', 'tab', 'Inbox (3)', 'mail.google.com'),
+              state: 'active',
+              unusedMinutes: 0,
+              protected: 'The tab you’re on',
+              next: null,
+            },
+            {
+              ...row('o6', 'window', 'Downloads', 'Finder'),
+              state: 'hidden',
+              unusedMinutes: 150,
+              protected: null,
+              next: { step: 'close', inMinutes: 30 },
+            },
+            {
+              ...row('o7', 'window', 'Projects', 'Finder'),
+              state: 'stale',
+              unusedMinutes: 80,
+              protected: null,
+              next: { step: 'hide', inMinutes: 40 },
+            },
+          ],
+        };
+      }
       case 'library_stats':
         return {
           archivedTotal: 214,

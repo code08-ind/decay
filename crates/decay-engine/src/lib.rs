@@ -33,6 +33,7 @@ mod control;
 mod domain;
 mod engine;
 mod hide;
+mod live;
 mod log_limit;
 mod metrics;
 mod platform;
@@ -52,6 +53,7 @@ pub use engine::{
     RestoreRefused, SweepRefused, UndoRefused, browser_bundle_id, timing,
 };
 pub use hide::WindowCommand;
+pub use live::{LiveAge, NextStep};
 pub use metrics::{MetricsReport, SiteCount, SourceProfile, SourceTotal};
 pub use profiles::{FORGET_IDLE_PROFILE_MS, ForgetRefused, ProfileInfo, RenameRefused};
 pub use rules::{RuleInput, RuleRefused, RuleTest, normalize_domain, validate_rule};

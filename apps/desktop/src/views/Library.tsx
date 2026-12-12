@@ -2,6 +2,7 @@ import {
   Banner,
   Button,
   Card,
+  DecayLeaf,
   FeatureCard,
   LiveRegion,
   StatusDot,
@@ -13,12 +14,12 @@ import { listen } from '@tauri-apps/api/event';
 import { Pause, Play, RotateCcw, Settings as SettingsIcon, Wind } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { api, describe, type EngineStatus, errorMessage, profileLabel } from '../api';
-import { DecayLeaf } from '../DecayLeaf';
 import { notesFor, RELEASES, type ReleaseNotes } from '../help/releases';
 import { WhatsNew } from '../help/WhatsNew';
 import { Archive } from '../library/Archive';
 import { Insights } from '../library/Insights';
 import { parseRoute, routeFor, type View } from '../library/model';
+import { OpenNow } from '../library/OpenNow';
 import { ShadowReview } from '../library/ShadowReview';
 import { Summary } from '../library/Summary';
 import { Sweeps } from '../library/Sweeps';
@@ -314,6 +315,14 @@ function Overview(props: {
           {paused ? t('overview.resume') : t('overview.pause')}
         </Button>
       </Card>
+      <OpenNow
+        mode={status?.mode}
+        tick={
+          status
+            ? `${status.mode} ${status.staleCount} ${status.undoableSweep} ${status.sweeping}`
+            : ''
+        }
+      />
     </div>
   );
 }

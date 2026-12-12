@@ -1,4 +1,13 @@
-import { Button, cx, FeatureCard, formatDate, IconButton, Shortcut, StatusDot } from '@decay/ui';
+import {
+  Button,
+  cx,
+  DecayLeaf,
+  FeatureCard,
+  formatDate,
+  IconButton,
+  Shortcut,
+  StatusDot,
+} from '@decay/ui';
 import { getVersion } from '@tauri-apps/api/app';
 import { listen } from '@tauri-apps/api/event';
 import { getCurrentWindow } from '@tauri-apps/api/window';
@@ -12,7 +21,6 @@ import {
 } from 'lucide-react';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { api, describe, type HoldDuration, type SweepRow } from '../api';
-import { DecayLeaf } from '../DecayLeaf';
 import { t } from '../strings';
 import { useStatus } from '../useStatus';
 

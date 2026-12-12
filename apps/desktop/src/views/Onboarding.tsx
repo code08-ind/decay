@@ -3,6 +3,7 @@ import {
   Button,
   Chip,
   cx,
+  DecayLeaf,
   detectPlatform,
   formatList,
   LiveRegion,
@@ -43,7 +44,6 @@ import {
   type Preset,
   type WindowManagement,
 } from '../api';
-import { DecayLeaf } from '../DecayLeaf';
 import {
   back,
   hostProblem,

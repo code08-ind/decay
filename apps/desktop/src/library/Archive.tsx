@@ -3,6 +3,7 @@ import {
   Button,
   Chip,
   cx,
+  DecayLeaf,
   DialogActions,
   EmptyState,
   FeatureCard,
@@ -34,7 +35,6 @@ import {
   profileLabel,
   restoreChoices,
 } from '../api';
-import { DecayLeaf } from '../DecayLeaf';
 import { displayUrl, timeLabel } from '../panel/results';
 import { t } from '../strings';
 import { useProfiles } from '../useStatus';

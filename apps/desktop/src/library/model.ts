@@ -1,7 +1,7 @@
 // The Library window without the UI (P1.11): routes, calendar boundaries and the words
 // the screens use.
 import { getLocale } from '@decay/ui';
-import type { SweepRow } from '../api';
+import type { Mode, OpenItem, SweepRow } from '../api';
 import { dayLabel } from '../panel/results';
 import { t } from '../strings';
 
@@ -233,4 +233,26 @@ export function shadowDaysLeft(day: number, days = 7): string {
 /** The shadow week is over: time to decide about automatic mode. */
 export function shadowWeekOver(day: number, days = 7): boolean {
   return day > days;
+}
+
+/** Active minutes as "47 min" or "2 h 05 min" (Overview, "Open now"). */
+export function activeTime(minutes: number): string {
+  const m = Math.max(0, Math.round(minutes));
+  if (m < 60) return t('open.minutes', { n: m });
+  return t('open.hours', { h: Math.floor(m / 60), m: String(m % 60).padStart(2, '0') });
+}
+
+/**
+ * What an open item's row says comes next. Shadow mode says what *would* happen (nothing
+ * closes); turning stale is the same in both (it's only a mark).
+ */
+export function nextStepText(item: OpenItem, mode: Mode): string | null {
+  if (item.protected) return t('open.kept', { why: item.protected });
+  if (!item.next) return item.state === 'hidden' ? t('open.stays') : null;
+  const { step, inMinutes } = item.next;
+  if (step === 'stale') return t('open.stale.in', { time: activeTime(inMinutes) });
+  const prefix = mode === 'shadow' ? 'open.shadow.' : 'open.';
+  return inMinutes <= 0
+    ? t(`${prefix}${step}.due`)
+    : t(`${prefix}${step}.in`, { time: activeTime(inMinutes) });
 }

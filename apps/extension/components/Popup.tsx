@@ -1,3 +1,4 @@
+import { DecayLeaf } from '@decay/ui';
 import {
   ArrowRight,
   ChartColumn,
@@ -34,7 +35,6 @@ import {
 import { localDay } from '@/lib/shadow/shadow';
 import { t } from '@/lib/strings';
 import { AppLink } from './AppLink';
-import { DecayLeaf } from './DecayLeaf';
 import { avatarClass, shortUrl } from './format';
 import { ProbeBanner } from './ProbeBanner';
 

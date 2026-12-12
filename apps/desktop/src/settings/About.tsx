@@ -1,4 +1,4 @@
-import { Button, Shortcut } from '@decay/ui';
+import { Button, DecayLeaf, Shortcut } from '@decay/ui';
 import { getVersion } from '@tauri-apps/api/app';
 import {
   ChevronRight,
@@ -11,7 +11,6 @@ import {
 } from 'lucide-react';
 import { type ReactNode, useEffect, useState } from 'react';
 import { api } from '../api';
-import { DecayLeaf } from '../DecayLeaf';
 import { t } from '../strings';
 import { Group, Row, TabHeader } from './parts';
 

@@ -1,9 +1,8 @@
-import { Banner, Button } from '@decay/ui';
+import { Banner, Button, DecayLeaf } from '@decay/ui';
 import { listen } from '@tauri-apps/api/event';
 import { RotateCcw } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { api, errorMessage, type UpdateState } from './api';
-import { DecayLeaf } from './DecayLeaf';
 import { t } from './strings';
 
 /** The updater's state, kept current by `update:state`. */

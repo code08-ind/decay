@@ -1,8 +1,7 @@
-import { cx } from '@decay/ui';
+import { cx, DecayLeaf } from '@decay/ui';
 import { getCurrentWindow } from '@tauri-apps/api/window';
 import { Copy, Minus, Square, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { DecayLeaf } from './DecayLeaf';
 import { t } from './strings';
 
 /** What the window's page was told about its chrome (Rust `shell::page_query`). */

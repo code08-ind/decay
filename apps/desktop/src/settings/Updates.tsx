@@ -1,9 +1,8 @@
-import { Banner, Button, formatDate, SegmentedControl, Switch } from '@decay/ui';
+import { Banner, Button, DecayLeaf, formatDate, SegmentedControl, Switch } from '@decay/ui';
 import { listen } from '@tauri-apps/api/event';
 import { RefreshCw, RotateCcw } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { api, errorMessage, type UpdateState } from '../api';
-import { DecayLeaf } from '../DecayLeaf';
 import { t } from '../strings';
 import { Group, Row, TabHeader, type TabProps } from './parts';
 

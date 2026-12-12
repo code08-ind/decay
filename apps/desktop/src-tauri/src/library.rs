@@ -563,6 +563,93 @@ pub async fn get_shadow_report(app: AppHandle) -> Res<ShadowReport> {
     .await
 }
 
+// ── Open now (Overview) ─────────────────────────────────────────────────────────────
+
+/// An open tab or window, how long it has gone unused and what happens next.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct OpenItem {
+    #[serde(flatten)]
+    pub row: PanelItem,
+    /// `active`, `stale` or `hidden` (a minimised window).
+    pub state: ItemState,
+    /// Active (at-the-computer) minutes since it was last used.
+    pub unused_minutes: u64,
+    /// Kept as it is right now, in words ("Pinned"); then there's no next step.
+    pub protected: Option<String>,
+    pub next: Option<NextStepView>,
+}
+
+/// What happens to an open item next, and when.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct NextStepView {
+    /// `stale`, `hide`, `archive` or `close`.
+    pub step: &'static str,
+    /// Active minutes until it happens; 0: at the next sweep.
+    pub in_minutes: u64,
+}
+
+/// `get_open_items`.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct OpenItems {
+    /// Shadow mode only shows what would happen; automatic mode does it.
+    pub mode: Mode,
+    pub items: Vec<OpenItem>,
+}
+
+pub fn open_items(store: &Store, mode: Mode, live: Vec<decay_engine::LiveAge>) -> OpenItems {
+    use decay_engine::NextStep;
+    let mut names = crate::search::RowCache::default();
+    let items = live
+        .into_iter()
+        .map(|l| {
+            let age_s = l.item.active_age_s;
+            let state = l.item.state;
+            let next = l.next.map(|(step, at_hours)| {
+                #[allow(
+                    clippy::cast_possible_truncation,
+                    clippy::cast_sign_loss,
+                    clippy::cast_precision_loss,
+                    reason = "thresholds are at most 1440 h: well within u64 seconds"
+                )]
+                let at_s = (at_hours * 3600.0).ceil().max(0.0) as u64;
+                NextStepView {
+                    step: match step {
+                        NextStep::Stale => "stale",
+                        NextStep::Hide => "hide",
+                        NextStep::Archive => "archive",
+                        NextStep::Close => "close",
+                    },
+                    in_minutes: at_s.saturating_sub(age_s).div_ceil(60),
+                }
+            });
+            OpenItem {
+                row: row(store, l.item, &mut names),
+                state,
+                unused_minutes: age_s / 60,
+                protected: l.protected.map(protected_text),
+                next,
+            }
+        })
+        .collect();
+    OpenItems { mode, items }
+}
+
+/// Every open tab and tracked window with its age and next step (Overview, "Open now").
+#[tauri::command]
+pub async fn get_open_items(app: AppHandle) -> Res<OpenItems> {
+    blocking(app, move |core| {
+        core.ask(move |e, now| {
+            let mode = e.status(now).mode;
+            let live = e.live_ages(now);
+            (Ok(open_items(e.store(), mode, live)), Vec::new())
+        })?
+    })
+    .await
+}
+
 #[cfg(test)]
 mod tests {
     use decay_core::{SweepItemResult, Thresholds};

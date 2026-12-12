@@ -15,6 +15,11 @@
 - [x] **Decay 0.1.8** (Windows fix: opening a window from a page, e.g. onboarding's "Open Decay", froze the app; plus Help/Buy links → decaytabs.com). Fix proven on hosted Windows 10 + 11 (windows-ui-check: froze before, passes after). **PUBLISHED 12 Dec 2026** (latest.json 0.1.8, site downloads point at it). **Confirmed working on the user's Windows PC, 12 Dec 2026** (K7 antivirus needed an exclusion).
 - [ ] **Extension 0.1.4** (popup "What's new" → decaytabs.com) + store listing homepage/support URLs and email, submitted 12 Dec 2026 to all three: **Firefox live** (0.1.4, new links + support email, checked); Chrome and Edge in review (0.1.3 live meanwhile). decaytabs.com verified in Google Search Console (Chrome Official URL).
 
+### Decay 0.1.9 (12 Dec 2026)
+- [x] **Open now** (Library → Overview): every open tab and tracked app window (Finder / Explorer folders too) with its active time unused and the next step with time left (stale, minimised, archived, closed) or what keeps it; shadow mode words steps as "would be…". Engine `live_ages` reads the same policy decisions sweeps use (`tab_archive_hours`, `close_allowed` shared in decay-core). Asked for by the user while testing.
+- [x] Toasts (app + extension) use Decay's logo leaf (DecayLeaf moved to packages/ui; the extension's copy removed).
+- [ ] Tag v0.1.9 → draft → user checks on the Mac → publish.
+
 ### 0. Sentry crash reports (set up 26 Nov 2026)
 - [x] Sign up at sentry.io (free Developer plan; choose the EU or US region, fixed forever), create project `decay-desktop` (platform **Rust**).
 - [x] Project → Settings → **Security & Privacy**: turn on **Prevent Storing of IP Addresses** and the **Data Scrubber** (the privacy policy promises it).

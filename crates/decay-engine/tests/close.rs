@@ -299,3 +299,21 @@ fn a_close_cut_short_by_a_restart_is_settled_by_the_lists() {
         assert_eq!(s.status, SweepStatus::Done, "closed: {closed_after}");
     }
 }
+
+#[test]
+fn live_ages_show_a_minimised_folder_window_and_whether_it_will_close() {
+    use decay_engine::NextStep;
+    let finder = |h: &Harness| {
+        h.engine.live_ages(h.now).into_iter().find(|l| l.item.app_id == FINDER).unwrap()
+    };
+    // Pro: hidden and past the 60 h archive threshold (70 h): closed at the next sweep.
+    let w = finder(&hidden_folder(true));
+    assert_eq!(w.item.state, ItemState::Hidden);
+    assert_eq!(w.protected, None);
+    let (step, at) = w.next.unwrap();
+    assert_eq!(step, NextStep::Close);
+    assert!(at <= 70.0, "due now: {at}");
+    // Without Pro a minimised window stays minimised: nothing comes next.
+    let w = finder(&hidden_folder(false));
+    assert_eq!((w.item.state, w.next), (ItemState::Hidden, None));
+}

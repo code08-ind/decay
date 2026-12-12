@@ -158,6 +158,30 @@ pub fn is_excluded(target: &MatchTarget<'_>, rules: &[Rule]) -> bool {
     rules.iter().any(|r| r.action == RuleAction::Exclude && rule_matches(r, target))
 }
 
+/// The active hours at which a tab is archived: a web page that couldn't be checked for
+/// typed input waits [`UNKNOWN_FORM_FACTOR`] × the archive threshold.
+pub fn tab_archive_hours(threshold: Thresholds, url: Option<&str>, form_input: FormInput) -> f64 {
+    if form_input == FormInput::Unknown && url.is_some_and(is_web) {
+        threshold.archive * UNKNOWN_FORM_FACTOR
+    } else {
+        threshold.archive
+    }
+}
+
+/// Whether Decay may close this window once it's hidden past the archive threshold (PRD
+/// F11): Pro, and an app-scope `closeAllowed` rule for its app (other scopes are ignored
+/// defensively). Its document must be saved too, which `evaluate` checks.
+pub fn close_allowed(item: &PolicyTarget<'_>, ctx: &PolicyContext<'_>) -> bool {
+    let target = item.match_target();
+    ctx.pro
+        && item.kind == ItemKind::Window
+        && ctx.rules.iter().any(|r| {
+            r.action == RuleAction::CloseAllowed
+                && r.scope == RuleScope::App
+                && rule_matches(r, &target)
+        })
+}
+
 fn protect(by: ProtectedBy) -> Decision {
     Decision::Protect { by, rule_id: None }
 }
@@ -223,26 +247,14 @@ pub fn evaluate(item: &PolicyTarget<'_>, signals: &Signals, ctx: &PolicyContext<
     match item.kind {
         ItemKind::Tab => {
             // A web page might hold typed input we can't see: archive only at 2×.
-            let archive_at =
-                if signals.form_input == FormInput::Unknown && item.url.is_some_and(is_web) {
-                    threshold.archive * UNKNOWN_FORM_FACTOR
-                } else {
-                    threshold.archive
-                };
+            let archive_at = tab_archive_hours(threshold, item.url, signals.form_input);
             if active_hours >= archive_at {
                 return Decision::Archive { reason: archive_reason(archive_at) };
             }
         }
         ItemKind::Window => {
-            // Closing is Pro and allowlisted *apps* only (PRD F11: an app-scope
-            // `closeAllowed` rule; other scopes are ignored defensively), and only with the
-            // document saved.
-            let allowlisted = ctx.pro
-                && ctx.rules.iter().any(|r| {
-                    r.action == RuleAction::CloseAllowed
-                        && r.scope == RuleScope::App
-                        && rule_matches(r, &target)
-                });
+            // Closing is Pro and allowlisted apps only, with the document saved.
+            let allowlisted = close_allowed(item, ctx);
             let past_archive = active_hours >= threshold.archive;
             if allowlisted && past_archive && signals.save_state == SaveState::Saved {
                 return Decision::Archive { reason: archive_reason(threshold.archive) };

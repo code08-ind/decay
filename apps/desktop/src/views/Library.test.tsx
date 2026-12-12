@@ -2,6 +2,7 @@
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { EngineStatus, PanelItem, ProfileInfo, SweepRow } from '../api';
+import { RELEASES } from '../help/releases';
 
 const listeners = new Map<string, (e: { payload: unknown }) => void>();
 vi.mock('@tauri-apps/api/event', () => ({
@@ -39,6 +40,7 @@ const api = {
   listSweeps: vi.fn(),
   getSweep: vi.fn(),
   getShadowReport: vi.fn(),
+  getOpenItems: vi.fn(),
   setMode: vi.fn(),
   resume: vi.fn(),
   showWindow: vi.fn(),
@@ -113,6 +115,47 @@ beforeEach(() => {
     inMeeting: false,
   };
   api.whatsNew.mockResolvedValue({ version: '0.1.0', show: false });
+  api.getOpenItems.mockResolvedValue({
+    mode: 'automatic',
+    items: [
+      {
+        id: 'open1',
+        kind: 'tab',
+        title: 'Stripe pricing',
+        url: 'https://stripe.com/pricing',
+        domain: 'stripe.com',
+        appName: 'Google Chrome',
+        sourceId: null,
+        sourceTitle: null,
+        profile: null,
+        archivedAt: null,
+        reason: null,
+        batch: false,
+        state: 'stale',
+        unusedMinutes: 75,
+        protected: null,
+        next: { step: 'archive', inMinutes: 108 },
+      },
+      {
+        id: 'open2',
+        kind: 'window',
+        title: 'Downloads',
+        url: null,
+        domain: null,
+        appName: 'Finder',
+        sourceId: null,
+        sourceTitle: null,
+        profile: null,
+        archivedAt: null,
+        reason: null,
+        batch: false,
+        state: 'hidden',
+        unusedMinutes: 130,
+        protected: null,
+        next: { step: 'close', inMinutes: 50 },
+      },
+    ],
+  });
   api.whatsNewSeen.mockResolvedValue(undefined);
   api.openLink.mockResolvedValue(undefined);
   api.libraryStats.mockResolvedValue({
@@ -544,6 +587,13 @@ describe('Library', () => {
   it('switches screens from the tab bar and shows errors', async () => {
     api.runSweepNow.mockRejectedValueOnce({ code: 'CONFLICT', message: 'already sweeping' });
     await show('/overview');
+    // Open now: each tab and window, how long it's been unused, and what comes next.
+    expect(screen.getByText('Stripe pricing')).toBeTruthy();
+    expect(screen.getByText('Unused 1 h 15 min')).toBeTruthy();
+    expect(screen.getByText('Archived in 1 h 48 min')).toBeTruthy();
+    expect(screen.getByText('Downloads')).toBeTruthy();
+    expect(screen.getByText('Minimised')).toBeTruthy();
+    expect(screen.getByText('Closed in 50 min')).toBeTruthy();
     fireEvent.click(screen.getAllByRole('button', { name: 'Sweep now' })[0] as HTMLElement);
     await flush();
     expect(screen.getByText('already sweeping')).toBeTruthy();
@@ -599,7 +649,7 @@ describe("What's New", () => {
     api.whatsNew.mockResolvedValue({ version: '9.9.9', show: false });
     render(<Library />);
     const dialog = await screen.findByRole('dialog');
-    expect(within(dialog).getByText('Latest notes · 0.1.7')).toBeTruthy();
+    expect(within(dialog).getByText(`Latest notes · ${RELEASES[0]?.version}`)).toBeTruthy();
   });
 
   it('keeps Escape and Tab to itself, and says when the changelog cannot open', async () => {

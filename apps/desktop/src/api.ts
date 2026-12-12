@@ -259,6 +259,25 @@ export interface KeptItem extends PanelItem {
   activeHours: number;
 }
 
+/** What happens to an open tab or window next (`get_open_items`). */
+export type NextStepKind = 'stale' | 'hide' | 'archive' | 'close';
+
+/** An open tab or window, how long it has gone unused, and what happens next. */
+export interface OpenItem extends PanelItem {
+  state: ItemState;
+  /** Active (at-the-computer) minutes since it was last used. */
+  unusedMinutes: number;
+  /** Why it's kept as it is right now, in words; then `next` is null. */
+  protected: string | null;
+  /** The next step and the active minutes until it; 0: at the next sweep. */
+  next: { step: NextStepKind; inMinutes: number } | null;
+}
+
+export interface OpenItems {
+  mode: Mode;
+  items: OpenItem[];
+}
+
 export interface ShadowReport {
   mode: Mode;
   startedAt: number | null;
@@ -427,6 +446,7 @@ export const api = {
     invoke<SweepRow[]>('list_sweeps', { input }),
   getSweep: (id: string) => invoke<SweepDetail>('get_sweep', { id }),
   getShadowReport: () => invoke<ShadowReport>('get_shadow_report'),
+  getOpenItems: () => invoke<OpenItems>('get_open_items'),
   listRules: () => invoke<Rule[]>('list_rules'),
   createRule: (rule: RuleInput) => invoke<{ rule: Rule; purged: number }>('create_rule', { rule }),
   updateRule: (id: string, rule: RuleInput) =>

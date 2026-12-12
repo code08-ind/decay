@@ -1,6 +1,7 @@
-import { Leaf, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { cx } from './cx';
+import { DecayLeaf } from './DecayLeaf';
 import { t } from './strings';
 
 /** Default lifetime (UI Design Guidelines §7: 30 s, paused on hover). */
@@ -66,7 +67,7 @@ export function Toast(props: {
         aria-hidden
         className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-feature text-lime"
       >
-        <Leaf size={18} />
+        <DecayLeaf size={18} />
       </span>
       <div className="min-w-0 flex-1 text-xs leading-snug text-ink">{children}</div>
       {action}

@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import type { SweepRow } from '../api';
+import type { OpenItem, SweepRow } from '../api';
 import {
+  activeTime,
   byBatchName,
   entryState,
   eventText,
   firstDayOfWeek,
   groupByDay,
+  nextStepText,
   parseRoute,
   percent,
   routeFor,
@@ -166,5 +168,57 @@ describe('batch names', () => {
       ['Rust async', ['c']],
     ]);
     expect(byBatchName([])).toEqual([]);
+  });
+});
+
+describe('Open now wording', () => {
+  const item = (over: Partial<OpenItem>): OpenItem => ({
+    id: 'i',
+    kind: 'tab',
+    title: 'Docs',
+    url: 'https://docs.example/',
+    domain: 'docs.example',
+    appName: 'Google Chrome',
+    sourceId: null,
+    sourceTitle: null,
+    profile: null,
+    archivedAt: null,
+    reason: null,
+    batch: false,
+    state: 'stale',
+    unusedMinutes: 75,
+    protected: null,
+    next: { step: 'archive', inMinutes: 108 },
+    ...over,
+  });
+
+  it('writes active time in minutes, then hours and minutes', () => {
+    expect(activeTime(0)).toBe('0 min');
+    expect(activeTime(47)).toBe('47 min');
+    expect(activeTime(125)).toBe('2 h 05 min');
+  });
+
+  it('says what happens next, and in shadow mode what would', () => {
+    expect(nextStepText(item({}), 'automatic')).toBe('Archived in 1 h 48 min');
+    expect(nextStepText(item({}), 'shadow')).toBe('Would be archived in 1 h 48 min');
+    expect(nextStepText(item({ next: { step: 'archive', inMinutes: 0 } }), 'automatic')).toBe(
+      'Archived at the next sweep',
+    );
+    expect(nextStepText(item({ next: { step: 'stale', inMinutes: 20 } }), 'shadow')).toBe(
+      'Stale in 20 min',
+    );
+    expect(
+      nextStepText(item({ kind: 'window', next: { step: 'close', inMinutes: 30 } }), 'automatic'),
+    ).toBe('Closed in 30 min');
+  });
+
+  it('names a protection instead, and a window that stays minimised', () => {
+    expect(nextStepText(item({ protected: 'Pinned', next: null }), 'automatic')).toBe(
+      'Kept: Pinned',
+    );
+    expect(nextStepText(item({ kind: 'window', state: 'hidden', next: null }), 'automatic')).toBe(
+      'Stays minimised',
+    );
+    expect(nextStepText(item({ state: 'active', next: null }), 'automatic')).toBeNull();
   });
 });

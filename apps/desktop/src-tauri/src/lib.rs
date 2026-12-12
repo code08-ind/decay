@@ -522,6 +522,7 @@ pub fn run() {
             library::list_sweeps,
             library::get_sweep,
             library::get_shadow_report,
+            library::get_open_items,
             rules::list_rules,
             rules::create_rule,
             rules::update_rule,

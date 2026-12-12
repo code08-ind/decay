@@ -1,4 +1,4 @@
-import { Button } from '@decay/ui';
+import { Button, DecayLeaf } from '@decay/ui';
 import {
   AppWindow,
   ArrowRight,
@@ -13,7 +13,6 @@ import {
 } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
 import { errorMessage } from '../api';
-import { DecayLeaf } from '../DecayLeaf';
 import { t } from '../strings';
 import { formatDate, type NoteIcon, type ReleaseNotes } from './releases';
 

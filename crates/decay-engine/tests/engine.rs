@@ -2027,3 +2027,36 @@ fn batch_restore_needs_pro() {
     h.collect(out);
     assert_eq!(h.take(1, kinds::TABS_RESTORE).len(), 1);
 }
+
+#[test]
+fn live_ages_show_each_open_tab_and_when_its_next_step_comes() {
+    use decay_engine::NextStep;
+    let h = ready_to_sweep(Mode::Automatic);
+    let live = h.engine.live_ages(h.now);
+    let of = |url: &str| live.iter().find(|l| l.item.url.as_deref() == Some(url)).unwrap();
+    assert_eq!(live.len(), 3, "{live:?}");
+    // The old page couldn't be checked for typing: archived at 2 × the 60 h threshold.
+    let old = of("https://old.example/page");
+    assert_eq!((old.protected, old.next), (None, Some((NextStep::Archive, 120.0))));
+    assert_eq!(old.item.active_age_s, 61 * 3600);
+    assert_eq!(of("https://pinned.example/").protected, Some(ProtectedBy::Pinned));
+    assert_eq!(of("https://active.example/").protected, Some(ProtectedBy::ActiveTab));
+    assert_eq!(of("https://pinned.example/").next, None);
+    // The soonest next step first, protected tabs last.
+    assert_eq!(live[0].item.url.as_deref(), Some("https://old.example/page"));
+    // Read-only: listing changes nothing.
+    assert_eq!(h.engine.live_ages(h.now), live);
+
+    // A new tab turns stale at the stale threshold.
+    let mut f = Harness::new();
+    f.set_mode(Mode::Automatic);
+    f.connect(1, "s");
+    f.msg(
+        1,
+        kinds::SNAPSHOT,
+        serde_json::to_value(snapshot(vec![tab(1, 1, "https://new.example/")])).unwrap(),
+    );
+    let fresh = f.engine.live_ages(f.now);
+    assert_eq!(fresh.len(), 1);
+    assert_eq!(fresh[0].next, Some((NextStep::Stale, 12.0)));
+}
