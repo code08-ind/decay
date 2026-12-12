@@ -311,6 +311,13 @@ export const en = {
   'general.language': 'Language',
   'general.language.text': 'Decay is in English for now; dates and numbers follow this choice.',
   'general.language.system': 'Match system',
+  'general.windows': 'App windows',
+  'general.windows.tidy': 'Tidy app windows',
+  'general.windows.text':
+    'Minimise windows you’ve left alone. With Decay Pro, old Finder and File Explorer folder windows are closed too.',
+  'general.windowsOn': 'Decay tidies app windows too',
+  'general.windowsOff': 'Decay only tidies browser tabs',
+  'general.windows.ax.missing': 'Not allowed yet: windows aren’t tidied until you allow Decay.',
   'general.mode': 'Mode',
   'general.mode.paused': 'Paused from the menu bar: nothing ages or is archived until you resume.',
   'general.mode.text':

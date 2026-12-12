@@ -20,7 +20,7 @@ function languageName(tag: string): string {
   }
 }
 
-// General (Designs/09a): launch at login, theme, mode, the search shortcut.
+// General (Designs/09a): launch at login, theme, mode, app windows, the search shortcut.
 export function General(props: TabProps & { go: (tab: string) => void }) {
   const { settings, save, notify, fail } = props;
   const status = useStatus();
@@ -115,6 +115,37 @@ export function General(props: TabProps & { go: (tab: string) => void }) {
               />
             )}
           </Row>
+        </Group>
+        <Group title={t('general.windows')}>
+          <Switch
+            label={t('general.windows.tidy')}
+            description={t('general.windows.text')}
+            checked={settings?.window_management === 'hide'}
+            onChange={(on) =>
+              save(
+                { window_management: on ? 'hide' : 'off' },
+                on ? t('general.windowsOn') : t('general.windowsOff'),
+              )
+            }
+          />
+          {settings?.window_management === 'hide' && status?.accessibility != null && (
+            <Row
+              label={t('windows.ax')}
+              description={
+                status.accessibility ? t('windows.ax.allowed') : t('general.windows.ax.missing')
+              }
+            >
+              {!status.accessibility && (
+                <button
+                  type="button"
+                  className="text-[13px] text-accent-text underline underline-offset-2"
+                  onClick={() => api.requestAccessibility().catch(fail)}
+                >
+                  {t('windows.ax.open')}
+                </button>
+              )}
+            </Row>
+          )}
         </Group>
         <Group title={t('general.shortcut')}>
           <Row label={t('general.search')} description={t('general.search.text')}>

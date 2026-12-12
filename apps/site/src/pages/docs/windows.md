@@ -6,7 +6,7 @@ description: How Decay tidies app windows you've left alone, and which ones Deca
 
 # App windows
 
-Decay can tidy your app windows too, not just browser tabs. Turn this on or off in **Settings → General → Window access**.
+Decay can tidy your app windows too, not just browser tabs. Turn this on or off in **Settings → General → Tidy app windows**.
 
 ## What Decay does with windows
 

@@ -63,7 +63,7 @@ More help: [Browsers and the extension](/docs/browsers).
 
 ## Step 4: Let Decay tidy app windows too (optional)
 
-<span class="os-mac">To minimise app windows you've left alone, Decay needs your permission. The guide opens **System Settings → Privacy & Security → Accessibility**: turn on **Decay** there. If you skip this, Decay only tidies browser tabs.</span><span class="os-win">There's nothing to do on Windows. Decay can minimise app windows you've left alone without any extra permission. You can turn this off in **Settings → General → Window access**.</span>
+<span class="os-mac">To minimise app windows you've left alone, Decay needs your permission. The guide opens **System Settings → Privacy & Security → Accessibility**: turn on **Decay** there. If you skip this, Decay only tidies browser tabs.</span><span class="os-win">There's nothing to do on Windows. Decay can minimise app windows you've left alone without any extra permission. You can turn this off in **Settings → General → Tidy app windows**.</span>
 
 ## Step 5: A practice week
 

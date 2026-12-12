@@ -144,6 +144,9 @@ describe('Settings', () => {
     expect(api.setMode).toHaveBeenCalledWith('automatic');
     fireEvent.click(screen.getByRole('switch', { name: 'Launch Decay at login' }));
     expect(api.setLaunchAtLogin).toHaveBeenCalledWith(false);
+    // App windows can be turned on after setup (it used to be a setup-only choice).
+    fireEvent.click(screen.getByRole('switch', { name: 'Tidy app windows' }));
+    expect(api.updateSettings).toHaveBeenCalledWith({ window_management: 'hide' });
   });
 
   it('license: a key from a link is prefilled; activating, the trial and deactivating', async () => {

@@ -85,7 +85,7 @@ Check these:
 
 ## App windows aren't minimised
 
-<span class="os-mac">Decay needs permission: **System Settings → Privacy & Security → Accessibility**, then turn on **Decay**. After an update, your Mac may need this again: select Decay, click **−** to remove it, then **+** to add it back.</span><span class="os-win">Check that **Settings → General → Window access** is turned on. Full-screen windows, windows that can't be minimised, and the window you're using are always left alone.</span>
+<span class="os-mac">Decay needs permission: **System Settings → Privacy & Security → Accessibility**, then turn on **Decay**. After an update, your Mac may need this again: select Decay, click **−** to remove it, then **+** to add it back.</span><span class="os-win">Check that **Settings → General → Tidy app windows** is turned on. Full-screen windows, windows that can't be minimised, and the window you're using are always left alone.</span>
 
 ## Still stuck?
 
