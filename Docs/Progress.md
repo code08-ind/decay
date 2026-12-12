@@ -11,7 +11,7 @@
 - [x] Site shows a **Mac or Windows version** (detected automatically from the visitor's system; no switch): shortcuts, install steps, troubleshooting, hero download button, demo window.
 - [x] Paddle live: website decaytabs.com approved, default payment link `https://decaytabs.com/buy` (user, 12 Dec 2026).
 - [ ] Product Hunt: website link + new video (upload `decay-launch.mp4` to YouTube).
-- [ ] GitHub secret `RESEND_API_KEY` (triage job) → the new Resend key.
+- [x] GitHub secret `RESEND_API_KEY` (triage job) → the new Resend key (12 Dec 2026).
 - [ ] Next app release (help.rs links) and next batched extension upload (popup link, store listing homepage/support URLs and email).
 
 ### 0. Sentry crash reports (set up 26 Nov 2026)
