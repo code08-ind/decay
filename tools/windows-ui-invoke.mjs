@@ -10,15 +10,24 @@ const [command, args = '{}', title = ''] = process.argv.slice(2);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 let target;
+let seen = 'nothing';
 for (let i = 0; i < 30 && !target; i++) {
-  try {
-    const pages = await (await fetch('http://127.0.0.1:9222/json/list')).json();
-    target = pages.find((p) => p.type === 'page' && (!title || p.title.includes(title)));
-  } catch {}
+  for (const host of ['127.0.0.1', 'localhost']) {
+    try {
+      const pages = await (await fetch(`http://${host}:9222/json/list`)).json();
+      seen = pages.map((p) => `${p.type} "${p.title}" ${p.url}`).join(' | ') || 'an empty list';
+      target = pages.find((p) => p.type === 'page' && (!title || p.title.includes(title)));
+    } catch (e) {
+      seen = `${host}: ${e.cause?.code ?? e.message}`;
+    }
+    if (target) break;
+  }
   if (!target) await sleep(500);
 }
 if (!target) {
-  console.log('no page on the DevTools port');
+  console.log(
+    `no page on the DevTools port (saw ${seen}; WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=${process.env.WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS ?? 'unset'})`,
+  );
   process.exit(0);
 }
 
