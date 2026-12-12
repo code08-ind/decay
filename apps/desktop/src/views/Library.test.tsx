@@ -613,7 +613,10 @@ describe("What's New", () => {
     render(<Library />);
     const dialog = await screen.findByRole('dialog', { name: /what’s new in decay/i });
     expect(within(dialog).getByText('Updated to 0.1.0')).toBeTruthy();
-    expect(document.activeElement).toBe(within(dialog).getByRole('button', { name: 'Got it' }));
+    // Focus moves to "Got it" just after the dialog appears (an effect): wait for it.
+    await vi.waitFor(() =>
+      expect(document.activeElement).toBe(within(dialog).getByRole('button', { name: 'Got it' })),
+    );
     fireEvent.click(within(dialog).getByRole('button', { name: 'Later' }));
     expect(screen.queryByRole('dialog')).toBeNull();
     expect(api.whatsNewSeen.mock.calls).toEqual([[true]]);
