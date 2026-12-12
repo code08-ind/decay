@@ -78,7 +78,7 @@ SEARCH AND RESTORE
 • The Sweeps page lists your recent sweeps (the last 20 can be undone).
 
 WORKS WITH THE DECAY DESKTOP APP (OPTIONAL)
-The free Decay app for macOS and Windows does the same for your app windows, across all your browsers. Install it and click "Connect" in the extension: the two talk directly on your computer, never over the network. https://decay.aryangarg.com
+The free Decay app for macOS and Windows does the same for your app windows, across all your browsers. Install it and click "Connect" in the extension: the two talk directly on your computer, never over the network. https://decaytabs.com
 
 PRIVATE BY DESIGN
 • Everything stays on your computer. No account, no server, no analytics, no network requests.
@@ -89,11 +89,11 @@ PRIVATE BY DESIGN
 
 **Tags:** tabs, tab manager, productivity, archive, search.
 
-**Support email:** support.decay@aryangarg.com
+**Support email:** support@decaytabs.com
 
-**Support website:** https://decay.aryangarg.com/docs/browsers
+**Support website:** https://decaytabs.com/docs/browsers
 
-**Homepage:** https://decay.aryangarg.com
+**Homepage:** https://decaytabs.com
 
 **License:** the extension is MIT or Apache-2.0 (open core, `LICENSE.md`). AMO takes one: pick **MIT License**.
 

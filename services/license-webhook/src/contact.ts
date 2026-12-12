@@ -11,12 +11,15 @@ import { type Mail, send } from './email';
 
 /** Sites allowed to post the form (the live site, and `astro dev` / `astro preview`). */
 export const ALLOWED_ORIGINS = [
+  'https://decaytabs.com',
+  'https://www.decaytabs.com',
+  // The old address: it now redirects to decaytabs.com; kept so nothing breaks mid-switch.
   'https://decay.aryangarg.com',
   'http://localhost:4321',
   'http://127.0.0.1:4321',
 ];
 /** Where messages go (Cloudflare Email Routing forwards it to the maker's inbox). */
-export const SUPPORT = 'support.decay@aryangarg.com';
+export const SUPPORT = 'support@decaytabs.com';
 export const TOPICS = {
   question: 'A question',
   problem: 'Something isn’t working',
@@ -105,13 +108,13 @@ export function contactMail(from: string, m: ContactMessage): Mail {
     m.message,
     '',
     '—',
-    'Sent from the contact form on decay.aryangarg.com. Reply to this email to answer.',
+    'Sent from the contact form on decaytabs.com. Reply to this email to answer.',
   ].join('\n');
   const html = `<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;font-size:15px;line-height:1.55;color:#1d2219">
 <p style="margin:0 0 4px"><strong>From:</strong> ${escapeHtml(m.name)} &lt;${escapeHtml(m.email)}&gt;</p>
 <p style="margin:0 0 16px"><strong>Topic:</strong> ${escapeHtml(topic)}</p>
 <div style="white-space:pre-wrap;padding:14px 16px;background:#f7f3e8;border-radius:10px">${escapeHtml(m.message)}</div>
-<p style="margin:16px 0 0;color:#8a8d7c;font-size:13px">Sent from the contact form on decay.aryangarg.com. Reply to this email to answer.</p>
+<p style="margin:16px 0 0;color:#8a8d7c;font-size:13px">Sent from the contact form on decaytabs.com. Reply to this email to answer.</p>
 </div>`;
   return {
     from,

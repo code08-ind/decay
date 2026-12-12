@@ -49,10 +49,10 @@ describe('syncPromo', () => {
 describe('GET /promo', () => {
   it('tells the site the state, with CORS', async () => {
     const res = handlePromo(
-      new Request('https://w/promo', { headers: { Origin: 'https://decay.aryangarg.com' } }),
+      new Request('https://w/promo', { headers: { Origin: 'https://decaytabs.com' } }),
       at('2026-12-16T09:00:00Z'),
     );
-    expect(res.headers.get('Access-Control-Allow-Origin')).toBe('https://decay.aryangarg.com');
+    expect(res.headers.get('Access-Control-Allow-Origin')).toBe('https://decaytabs.com');
     expect(await res.json()).toMatchObject({ active: true, code: 'DECAY20', percent: 20 });
   });
 });

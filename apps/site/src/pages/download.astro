@@ -5,6 +5,7 @@
 // to the files (fixed names on the latest release, consts.ts DOWNLOAD), so the page works
 // without JavaScript too.
 import OsIcon from '../components/OsIcon.astro';
+import OsSwitch from '../components/OsSwitch.astro';
 import Base from '../layouts/Base.astro';
 import { CHROME_STORE, DOWNLOAD, EDGE_STORE, FIREFOX_STORE } from '../consts';
 ---
@@ -14,6 +15,7 @@ import { CHROME_STORE, DOWNLOAD, EDGE_STORE, FIREFOX_STORE } from '../consts';
     <div class="load-in">
     <h1 class="font-serif text-5xl">Download Decay</h1>
     <p class="mt-4 text-lg text-muted">Free to use. Try Decay Pro free for 14 days whenever you like. No sign-up.</p>
+    <div class="mt-5"><OsSwitch label="Your computer" /></div>
     </div>
     <p id="started" role="status" class="mt-6 hidden rounded-2xl bg-accent-soft px-5 py-4 text-ink">
       Your download for <strong data-os-name></strong> has started. It didn’t?

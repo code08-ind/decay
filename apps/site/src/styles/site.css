@@ -27,6 +27,31 @@ html {
   display: none;
 }
 
+/* Mac or Windows (html[data-os], set before first paint in Base.astro): .os-mac shows
+   only on Macs, .os-win only on Windows. Without JavaScript the page is the Mac version. */
+[data-os="windows"] .os-mac,
+[data-os="mac"] .os-win {
+  display: none;
+}
+/* The Mac | Windows switch (components/OsSwitch.astro): the current one is filled. */
+.os-switch button {
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.os-switch button:hover {
+  color: var(--text);
+}
+[data-os="mac"] .os-switch [data-set-os="mac"],
+[data-os="windows"] .os-switch [data-set-os="windows"] {
+  background: var(--primary);
+  color: var(--primary-text);
+}
+/* Download page: the visitor's system first. */
+[data-os="windows"] #os-windows {
+  order: -1;
+}
+
 /* Docs search dialog (components/Search.astro). */
 .search-dialog::backdrop {
   background: rgb(0 0 0 / 0.35);
@@ -429,6 +454,19 @@ a.border-line-strong:hover {
   border-radius: 50%;
   background: var(--border-strong);
 }
+/* Windows: minimise, maximise and close on the right instead of the Mac's lights. */
+.decay-controls {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 14px;
+  padding: 0 0.25rem 0.6rem 0.5rem;
+  color: var(--text-muted);
+}
+.decay-controls svg {
+  width: 10px;
+  height: 10px;
+}
 .decay-tabs {
   display: flex;
   flex: 1;
@@ -576,7 +614,8 @@ a.border-line-strong:hover {
 }
 @media (max-width: 639px) {
   .decay-tab:nth-child(n + 4),
-  .decay-lights {
+  .decay-lights,
+  .decay-controls {
     display: none;
   }
   .decay-window {

@@ -21,7 +21,7 @@ export const REPO = 'https://github.com/code08-ind/decay';
 /** The privacy policy (published on aryangarg.com; Docs/Store/Privacy Policy.md). */
 export const PRIVACY = 'https://www.aryangarg.com/decay/privacy-policy';
 /** Support (forwarded by Cloudflare Email Routing; also the license email's reply-to). */
-export const SUPPORT_EMAIL = 'support.decay@aryangarg.com';
+export const SUPPORT_EMAIL = 'support@decaytabs.com';
 /**
  * Decay Pro's price and the daily DECAY20 window: $30, or $24 with the code DECAY20 every
  * day 08:00–16:00 UTC (13:30–21:30 IST). The Worker's cron switches the code on and off on

@@ -6,17 +6,17 @@ description: The search panel, its keys, and how restoring works.
 
 # Search and restore
 
-Press **⌥⌘D** (Windows: **Ctrl+Alt+D**) from anywhere to open the search panel. It searches everything in the archive by title, site and address, most relevant first, grouped by day and by the window things came from. With nothing typed, it shows the most recent.
+Press <span class="os-mac">**⌥⌘D**</span><span class="os-win">**Ctrl+Alt+D**</span> from anywhere to open the search panel. It searches everything in the archive by title, site and address, most relevant first, grouped by day and by the window things came from. With nothing typed, it shows the most recent.
 
 ## Keys
 
 | Key | Does |
 | --- | --- |
-| Return | Restores the selected tab into its original window |
-| ⌥ Return (Windows: Alt+Enter) | Restores it into a new window |
-| ⌘ Return (Windows: Ctrl+Enter) | Restores the whole group, in order ([Decay Pro](/docs/pro)) |
-| ⌘P (Windows: Ctrl+P) | **Always keep** this site |
-| ⌘I (Windows: Ctrl+I) | Shows its details in the Library |
+| <span class="os-mac">Return</span><span class="os-win">Enter</span> | Restores the selected tab into its original window |
+| <span class="os-mac">⌥ Return</span><span class="os-win">Alt+Enter</span> | Restores it into a new window |
+| <span class="os-mac">⌘ Return</span><span class="os-win">Ctrl+Enter</span> | Restores the whole group, in order ([Decay Pro](/docs/pro)) |
+| <span class="os-mac">⌘P</span><span class="os-win">Ctrl+P</span> | **Always keep** this site |
+| <span class="os-mac">⌘I</span><span class="os-win">Ctrl+I</span> | Shows its details in the Library |
 | Esc | Closes the panel |
 
 ## Where tabs come back

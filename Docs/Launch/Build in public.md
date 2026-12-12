@@ -6,7 +6,7 @@ A launch-day thread (X / Bluesky; for LinkedIn, join the posts into one). Attach
 1/ I've shipped Decay: an app that quietly archives the browser tabs and windows you've stopped using, and brings any of them back with one shortcut.
 
 macOS + Windows, Chrome / Edge / Brave / Firefox. Free, with a one-time Pro: $30, or $24 with DECAY20 (13:30–21:30 IST daily).
-https://decay.aryangarg.com
+https://decaytabs.com
 ```
 
 ```
@@ -36,7 +36,7 @@ The core is open source, so you can check what it does with your tabs: https://g
 ```
 6/ Built with Rust + Tauri, one browser extension for Chromium and Firefox, and a lot of tests (the engine runs every "never lose work" scenario on every commit, on macOS and Windows).
 
-Try it, and tell me what it got wrong: https://decay.aryangarg.com/download
+Try it, and tell me what it got wrong: https://decaytabs.com/download
 ```
 
 ## Follow-ups (one every few days after launch)

@@ -14,7 +14,7 @@
 
 import { type Mail, send } from './email';
 
-export const SUPPORT = 'support.decay@aryangarg.com';
+export const SUPPORT = 'support@decaytabs.com';
 export const KINDS = {
   bug: 'Something isn’t working',
   idea: 'An idea',

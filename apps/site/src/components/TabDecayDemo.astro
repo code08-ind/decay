@@ -16,7 +16,7 @@ const tabs = [
 <div class="decay-demo" aria-hidden="true">
   <div class="decay-window">
     <div class="decay-chrome">
-      <span class="decay-lights"><i></i><i></i><i></i></span>
+      <span class="decay-lights os-mac"><i></i><i></i><i></i></span>
       <ol class="decay-tabs">
         {tabs.map((t, i) => (
           <li class="decay-tab" data-age="0" data-i={i} data-site={t.site} data-active={i === 0 ? '' : undefined}>
@@ -29,6 +29,11 @@ const tabs = [
       <span class="decay-archive">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1.5" /><path d="M5 9v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9M10 13h4" /></svg>
         <b class="decay-count">0</b>
+      </span>
+      <span class="decay-controls os-win">
+        <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1 5h8" /></svg>
+        <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="1.5" y="1.5" width="7" height="7" /></svg>
+        <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7" /></svg>
       </span>
     </div>
     <div class="decay-page">
@@ -97,7 +102,7 @@ const tabs = [
         await wait(1200);
         // 3. One comes back with the shortcut, fresh.
         await ready();
-        say('Need one back? ⌥⌘D, type a word, Enter.');
+        say(`Need one back? ${document.documentElement.dataset.os === 'windows' ? 'Ctrl+Alt+D' : '⌥⌘D'}, type a word, Enter.`);
         await wait(1100);
         const back = old[0];
         if (back) {

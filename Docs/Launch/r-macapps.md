@@ -30,7 +30,7 @@ Details
 • Free: tab archiving, search, restore, Undo, window hiding, 90 days of archive.
 • Decay Pro ($30 one-time, $24 with the code DECAY20 every day 13:30–21:30 IST / 08:00–16:00 UTC; 14-day free trial, no account): closes stale Finder folder windows (they reopen from the archive), restores whole batches at once, keeps the archive longer than 90 days, unlimited custom timing rules, and names each archived batch on your Mac (Apple's on-device model where available).
 
-Download: https://decay.aryangarg.com/download  ·  Chrome extension: https://chromewebstore.google.com/detail/jidljehgkacgjoefbancbihmdkkpcaaa  ·  Site: https://decay.aryangarg.com
+Download: https://decaytabs.com/download  ·  Chrome extension: https://chromewebstore.google.com/detail/jidljehgkacgjoefbancbihmdkkpcaaa  ·  Site: https://decaytabs.com
 
 Heads-up: Decay isn't notarized by Apple yet, so the first launch needs System Settings → Privacy & Security → Open Anyway (once).
 

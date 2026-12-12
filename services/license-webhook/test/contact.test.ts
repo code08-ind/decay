@@ -10,7 +10,7 @@ const env: Env = {
   EMAIL_FROM: 'Decay <licenses@example.com>',
   CONTACT_FROM: 'Decay website <contact@example.com>',
 };
-const ORIGIN = 'https://decay.aryangarg.com';
+const ORIGIN = 'https://decaytabs.com';
 const good = {
   name: 'Sam',
   email: 'sam@example.com',

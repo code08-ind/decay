@@ -4,6 +4,16 @@
 
 **Where things stand:** Decay v0.1.0 is published (https://github.com/code08-ind/decay-releases; the site's Download buttons start the right file for the visitor's system). Buying Pro works end to end in Paddle's **sandbox** (checkout → license email from licenses.decay@aryangarg.com → "Activate in Decay" turns Pro on). Support mail (support.decay@aryangarg.com) forwards to Gmail. The privacy policy covers the desktop app. The extension is **live on the Chrome Web Store** (26 Nov 2026) and on Firefox Add-ons (approved 28 Nov 2026: https://addons.mozilla.org/firefox/addon/decay-tabs/, version 0.1.0). **v0.1.1** (the app accepts the Chrome Web Store extension) is published.
 
+### Domain: decaytabs.com (12 Dec 2026)
+- [x] Bought **decaytabs.com** (Cloudflare Registrar); the app keeps the name Decay. Site on Vercel at decaytabs.com, `www` → 308 → apex, **decay.aryangarg.com → 308 → decaytabs.com (keep forever**: app ≤ 0.1.7 and extension ≤ 0.1.3 link to it).
+- [x] Email on decaytabs.com: Resend (new account, domain verified) sends from licenses@ / contact@ / feedback@ / triage@; Cloudflare Email Routing forwards **support@** and **licenses@** to the maker's Gmail. Worker redeployed with the new `RESEND_API_KEY` and both site origins; test contact email delivered. The old @aryangarg.com addresses still forward.
+- [x] Launch video re-rendered with the decaytabs.com end card (`Docs/Launch/assets`).
+- [x] Site shows a **Mac or Windows version** (detected, `Mac | Windows` switch in docs, download page and footer): shortcuts, install steps, troubleshooting, hero download button, demo window.
+- [ ] Paddle live: approve the website decaytabs.com, default payment link `https://decaytabs.com/buy`.
+- [ ] Product Hunt: website link + new video (upload `decay-launch.mp4` to YouTube).
+- [ ] GitHub secret `RESEND_API_KEY` (triage job) → the new Resend key.
+- [ ] Next app release (help.rs links) and next batched extension upload (popup link, store listing homepage/support URLs and email).
+
 ### 0. Sentry crash reports (set up 26 Nov 2026)
 - [x] Sign up at sentry.io (free Developer plan; choose the EU or US region, fixed forever), create project `decay-desktop` (platform **Rust**).
 - [x] Project → Settings → **Security & Privacy**: turn on **Prevent Storing of IP Addresses** and the **Data Scrubber** (the privacy policy promises it).

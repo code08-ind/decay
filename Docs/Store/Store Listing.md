@@ -58,14 +58,14 @@ INSIGHTS
 • See your open tabs fall over time, how often you needed an archived tab back, and how fast search found it. Counted on your computer.
 
 WORKS WITH THE DECAY DESKTOP APP (OPTIONAL)
-The free Decay app for macOS and Windows does the same for your app windows, across Chrome, Edge, Brave and Firefox. Install it and click "Connect" in the popup: the extension and the app talk directly on your computer, never over the network. The extension works fully on its own without it. https://decay.aryangarg.com
+The free Decay app for macOS and Windows does the same for your app windows, across Chrome, Edge, Brave and Firefox. Install it and click "Connect" in the popup: the extension and the app talk directly on your computer, never over the network. The extension works fully on its own without it. https://decaytabs.com
 
 PRIVATE BY DESIGN
 • Everything stays on your computer. No account, no server, no analytics, no ads.
 • The extension makes no network requests of its own.
 • Open source: https://github.com/code08-ind/decay
 
-Questions or bugs: support.decay@aryangarg.com
+Questions or bugs: support@decaytabs.com
 ```
 
 **Category:** Productivity → **Workflow & Planning** (or Tools).
@@ -76,9 +76,9 @@ Questions or bugs: support.decay@aryangarg.com
 
 | Field | Value |
 | --- | --- |
-| Official URL | `https://decay.aryangarg.com` if the domain shows in the list (it must be verified in Google Search Console with the same Google account; `aryangarg.com` already has a Search Console TXT record). Otherwise "None". |
-| Homepage URL | `https://decay.aryangarg.com` |
-| Support URL | `https://decay.aryangarg.com/docs/browsers` |
+| Official URL | `https://decaytabs.com` if the domain shows in the list (it must be verified in Google Search Console with the same Google account; `aryangarg.com` already has a Search Console TXT record). Otherwise "None". |
+| Homepage URL | `https://decaytabs.com` |
+| Support URL | `https://decaytabs.com/docs/browsers` |
 | Mature content | No |
 
 ---

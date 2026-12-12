@@ -80,9 +80,14 @@ const check = 'M5 12.5l4.5 4.5L19 7.5';
         away for you. Need one back? Press one shortcut, type a word, and it’s open again.
         <strong class="font-medium text-ink">Nothing is ever lost.</strong>
       </p>
-      <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <!-- The visitor's system first, as the main button (html[data-os], Base.astro). -->
+      <div class="os-mac mt-8 flex flex-wrap justify-center gap-3">
         <a href="/download?os=mac" class="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-medium text-primary-ink"><OsIcon os="mac" />Download for Mac</a>
         <a href="/download?os=windows" class="inline-flex items-center gap-2 rounded-full border border-line-strong bg-surface px-6 py-3 font-medium"><OsIcon os="windows" size={16} />Download for Windows</a>
+      </div>
+      <div class="os-win mt-8 flex flex-wrap justify-center gap-3">
+        <a href="/download?os=windows" class="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-medium text-primary-ink"><OsIcon os="windows" size={16} />Download for Windows</a>
+        <a href="/download?os=mac" class="inline-flex items-center gap-2 rounded-full border border-line-strong bg-surface px-6 py-3 font-medium"><OsIcon os="mac" />Download for Mac</a>
       </div>
       <p class="mt-4 text-sm text-faint">Free to use · No sign-up · Your data stays on your computer</p>
       <TabDecayDemo />
@@ -109,7 +114,7 @@ const check = 'M5 12.5l4.5 4.5L19 7.5';
         <div class="flex items-center gap-3 rounded-xl bg-surface-2 px-4 py-3">
           <span aria-hidden="true" class="text-faint">⌕</span>
           <span class="flex-1 text-start"><span id="demo-query">pricing</span><span class="demo-caret" aria-hidden="true">|</span></span>
-          <span class="rounded-md bg-surface px-2 py-0.5 font-mono text-xs text-muted">⌥⌘D</span>
+          <span class="rounded-md bg-surface px-2 py-0.5 font-mono text-xs text-muted"><span class="os-mac">⌥⌘D</span><span class="os-win">Ctrl+Alt+D</span></span>
         </div>
         <ul class="mt-2 grid gap-1 text-start" id="demo-results">
           {results.map((r, i) => (
@@ -172,7 +177,7 @@ const check = 'M5 12.5l4.5 4.5L19 7.5';
       <article class="lift rounded-3xl border border-line bg-surface p-6">
         <p class="grid size-8 place-items-center rounded-full bg-chip text-sm font-semibold text-chip-ink">3</p>
         <h3 class="mt-4 font-serif text-2xl">Anything comes back</h3>
-        <p class="mt-2 text-muted">Press <kbd class="rounded bg-surface-2 px-1.5 font-mono text-sm">⌥⌘D</kbd> on a Mac (<kbd class="rounded bg-surface-2 px-1.5 font-mono text-sm">Ctrl+Alt+D</kbd> on Windows), type a word or a website, and press Enter. The tab opens in the same window it was in.</p>
+        <p class="mt-2 text-muted">Press <kbd class="os-mac rounded bg-surface-2 px-1.5 font-mono text-sm">⌥⌘D</kbd><kbd class="os-win rounded bg-surface-2 px-1.5 font-mono text-sm">Ctrl+Alt+D</kbd>, type a word or a website, and press Enter. The tab opens in the same window it was in.</p>
       </article>
     </div>
   </section>

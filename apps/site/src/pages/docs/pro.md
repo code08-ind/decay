@@ -9,7 +9,7 @@ description: What Decay Pro adds, the trial, and activating a license.
 Decay is free. **Decay Pro** is a one-time purchase ($30, or $24 with the code **DECAY20** every day from 13:30 to 21:30 IST; plus local tax where it applies, shown at checkout; no subscription) that adds:
 
 - Closing stale **Finder and Explorer folder windows** (they reopen from the archive).
-- **Restoring a whole batch** at once, in its original order (⌘ Return).
+- **Restoring a whole batch** at once, in its original order (<span class="os-mac">⌘ Return</span><span class="os-win">Ctrl+Enter</span>).
 - Keeping the archive **longer than 90 days**.
 - **Unlimited custom timing rules** (three without Pro).
 - **Batch names** made on your computer (Settings → Privacy & data): Apple's on-device model on Macs with Apple Intelligence, the words the tabs share elsewhere.

@@ -18,7 +18,7 @@ Decay quietly archives the browser tabs and windows you've stopped using, by act
 
 **Pricing:** Free (Decay Pro: $30 one-time, or $24 with the code DECAY20 every day 13:30–21:30 IST; 14-day trial).
 
-**Links:** https://decay.aryangarg.com · https://decay.aryangarg.com/download · https://chromewebstore.google.com/detail/jidljehgkacgjoefbancbihmdkkpcaaa · https://addons.mozilla.org/firefox/addon/decay-tabs/ · https://microsoftedge.microsoft.com/addons/detail/eeaegefjfdjnianmndialmkjdeffgoac · https://github.com/code08-ind/decay
+**Links:** https://decaytabs.com · https://decaytabs.com/download · https://chromewebstore.google.com/detail/jidljehgkacgjoefbancbihmdkkpcaaa · https://addons.mozilla.org/firefox/addon/decay-tabs/ · https://microsoftedge.microsoft.com/addons/detail/eeaegefjfdjnianmndialmkjdeffgoac · https://github.com/code08-ind/decay
 
 ## Maker comment (post right at launch)
 

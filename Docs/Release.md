@@ -45,7 +45,11 @@ Workflow: `.github/workflows/release.yml`.
 
 ## Website (P4.4)
 
-https://decay.aryangarg.com is `apps/site`, a static Astro site. One-time setup (your accounts):
+https://decaytabs.com is `apps/site`, a static Astro site. (Until 12 Dec 2026 it lived at decay.aryangarg.com; that address now redirects here, because app 0.1.7 and earlier and extension 0.1.3 and earlier still link to it. Keep the redirect.)
+
+**Moved to decaytabs.com (12 Dec 2026):** domain registered at Cloudflare (its DNS zone is there). Vercel `decay-site` → Settings → Domains: `decaytabs.com` (production), `www.decaytabs.com` → 308 to `decaytabs.com`, `decay.aryangarg.com` → 308 to `decaytabs.com`. Cloudflare DNS for decaytabs.com: the `A`/`CNAME` records Vercel shows, **DNS only**. The Worker's `ALLOWED_ORIGINS` lists both addresses (deploy the Worker before the site switches). Paddle live → Checkout settings: approve `decaytabs.com` as a website and set the default payment link to `https://decaytabs.com/buy`.
+
+Original one-time setup (your accounts):
 
 1. **Vercel:** New Project → import `code08-ind/decay` → **Root Directory** `apps/site` (Vercel reads `apps/site/vercel.json`: install from the repo root with pnpm, build `pnpm run build`, output `dist`, clean URLs). Deploy.
 2. **Domain:** in the project's Settings → Domains add `decay.aryangarg.com`; Vercel shows the record to create.
@@ -61,7 +65,7 @@ Decay Pro ($24, one-time) is sold through **Paddle** (merchant of record: paymen
 
 1. **Paddle (sandbox first):** sign up at sandbox-vendors.paddle.com (test) and vendors.paddle.com (live; Paddle reviews the seller and the website: decay.aryangarg.com has pricing, [Terms](https://decay.aryangarg.com/terms) naming Paddle as merchant of record, a [Refund Policy](https://decay.aryangarg.com/refunds) and the privacy page). Create the product **Decay Pro** with a one-time price of **$24 USD**; note its **price id** (`pri_…`). Create a **hosted checkout** (Checkout → Hosted checkouts) for that price: its link is the Buy button. Create an **API key** with permission to read customers.
 2. **Resend:** the sending domain `aryangarg.com` (aryangarg.com's contact form may already use it), and an API key with sending access only.
-3. **Worker:** in `services/license-webhook/wrangler.toml` set `PADDLE_PRICE_IDS` (the price id) and `PADDLE_ENV` (`sandbox` while testing, then `production`); `EMAIL_FROM` is `Decay <licenses.decay@aryangarg.com>`. Then, logged in with `npx wrangler login`, from that folder:
+3. **Worker:** in `services/license-webhook/wrangler.toml` set `PADDLE_PRICE_IDS` (the price id) and `PADDLE_ENV` (`sandbox` while testing, then `production`); `EMAIL_FROM` is `Decay <licenses@decaytabs.com>`. Then, logged in with `npx wrangler login`, from that folder:
    - `npx wrangler secret put LICENSE_SIGNING_KEY < ~/.decay/license-signing.key` (read from the file: the key is never typed or shown)
    - `npx wrangler secret put PADDLE_API_KEY`
    - `npx wrangler secret put RESEND_API_KEY`

@@ -24,9 +24,9 @@ use crate::i18n::{t, tf};
 /// The public releases repo (Docs/Release.md).
 const RELEASES_REPO: &str = "https://github.com/code08-ind/decay-releases";
 /// Help: the website's docs (P4.4, apps/site; the one place to change).
-pub const HELP_URL: &str = "https://decay.aryangarg.com/docs";
+pub const HELP_URL: &str = "https://decaytabs.com/docs";
 /// Buying Decay Pro: the website's checkout page.
-pub const BUY_URL: &str = "https://decay.aryangarg.com/buy";
+pub const BUY_URL: &str = "https://decaytabs.com/buy";
 /// Every release with its notes.
 pub const CHANGELOG_URL: &str = "https://github.com/code08-ind/decay-releases/releases";
 

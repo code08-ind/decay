@@ -40,8 +40,8 @@ Edge Add-ons gives the extension its **own ID**, different from the Chrome Web S
 | Category | **Productivity** |
 | Does your extension access, collect or transmit personal information? | **Yes** (it keeps tab addresses and titles on the device; the policy explains nothing leaves it) |
 | Privacy policy URL | `https://www.aryangarg.com/decay/privacy-policy` |
-| Website URL | `https://decay.aryangarg.com` |
-| Support contact details | `support.decay@aryangarg.com` |
+| Website URL | `https://decaytabs.com` |
+| Support contact details | `support@decaytabs.com` |
 | Mature content | **No** |
 
 ## 4. Store listings (English)
@@ -69,14 +69,14 @@ INSIGHTS
 • See your open tabs fall over time, how often you needed an archived tab back, and how fast search found it. Counted on your computer.
 
 WORKS WITH THE DECAY DESKTOP APP (OPTIONAL)
-The free Decay app for macOS and Windows does the same for your app windows, across Edge, Chrome, Brave and Firefox. Install it and click "Connect" in the popup: the extension and the app talk directly on your computer, never over the network. The extension works fully on its own without it. https://decay.aryangarg.com
+The free Decay app for macOS and Windows does the same for your app windows, across Edge, Chrome, Brave and Firefox. Install it and click "Connect" in the popup: the extension and the app talk directly on your computer, never over the network. The extension works fully on its own without it. https://decaytabs.com
 
 PRIVATE BY DESIGN
 • Everything stays on your computer. No account, no server, no analytics, no ads.
 • The extension makes no network requests of its own.
 • Open source: https://github.com/code08-ind/decay
 
-Questions or bugs: support.decay@aryangarg.com
+Questions or bugs: support@decaytabs.com
 ```
 
 **Short description** (if asked; the manifest's): `Your tabs, gently put away. Archives stale tabs; search and restore anything.`

@@ -18,9 +18,9 @@ const escapeHtml = (s: string) =>
   );
 
 /** The site that hosts the logo and the activation page (apps/site). */
-const SITE = 'https://decay.aryangarg.com';
+const SITE = 'https://decaytabs.com';
 /** Support inbox (Cloudflare Email Routing forwards it); replies to the license email go here. */
-const SUPPORT = 'support.decay@aryangarg.com';
+const SUPPORT = 'support@decaytabs.com';
 
 // Decay's light theme (packages/ui/tokens.css). Mail apps ignore stylesheets and web fonts
 // unevenly, so the HTML uses tables and inline styles with system fallbacks.
@@ -95,7 +95,7 @@ export function licenseMail(from: string, to: string, name: string, key: string)
 </td></tr>
 <tr><td align="center" style="padding:20px 4px 0;font-family:${SANS};font-size:12px;line-height:1.6;color:${C.faint}">
 Decay quietly archives the tabs and windows you stopped using.<br>
-<a href="${SITE}" style="color:${C.muted}">decay.aryangarg.com</a>
+<a href="${SITE}" style="color:${C.muted}">decaytabs.com</a>
 </td></tr>
 </table>
 </td></tr>

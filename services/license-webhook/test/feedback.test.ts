@@ -200,12 +200,12 @@ describe('GET /release', () => {
       async () => new Response(JSON.stringify(manifest)),
     ) as unknown as typeof fetch;
     const res = await handle(
-      new Request('https://w/release', { headers: { Origin: 'https://decay.aryangarg.com' } }),
+      new Request('https://w/release', { headers: { Origin: 'https://decaytabs.com' } }),
       env,
       fetcher,
     );
     expect(res.status).toBe(200);
-    expect(res.headers.get('Access-Control-Allow-Origin')).toBe('https://decay.aryangarg.com');
+    expect(res.headers.get('Access-Control-Allow-Origin')).toBe('https://decaytabs.com');
     expect(res.headers.get('Cache-Control')).toContain('max-age');
     expect((await res.json()).version).toBe('0.1.7');
   });

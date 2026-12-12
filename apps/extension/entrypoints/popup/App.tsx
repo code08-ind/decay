@@ -23,7 +23,7 @@ import { dismissUpdate, recentUpdate } from '@/lib/updates';
 const message = (e: unknown) => (e instanceof Error ? e.message : String(e));
 const isMac = /Mac/i.test(navigator.platform || navigator.userAgent);
 /** The site's release notes (extension and app). */
-const WHATS_NEW_URL = 'https://decay.aryangarg.com/changelog';
+const WHATS_NEW_URL = 'https://decaytabs.com/changelog';
 
 /** Extension popup (Designs/15): status, search across the archive, restore, undo. */
 export function App() {

@@ -17,9 +17,9 @@ crons = ["*/5 * * * *"]
 
 [vars]
 # Who the license email comes from (a domain verified in Resend).
-EMAIL_FROM = "Decay <licenses.decay@aryangarg.com>"
+EMAIL_FROM = "Decay <licenses@decaytabs.com>"
 # Sender of the website contact form's emails (to support.decay@; reply-to is the visitor).
-CONTACT_FROM = "Decay website <contact.decay@aryangarg.com>"
+CONTACT_FROM = "Decay website <contact@decaytabs.com>"
 # Paddle price ids that are Decay Pro (comma-separated); empty: any.
 PADDLE_PRICE_IDS = "pri_01m8bsze9kntjnct8hcx8jdgk8"
 # "sandbox" while testing with Paddle's sandbox; "production" for real sales.
@@ -27,7 +27,7 @@ PADDLE_ENV = "production"
 # The DECAY20 discount the cron switches with its daily window (promo.ts).
 PADDLE_PROMO_DISCOUNT = "dsc_01m9dcjagpsjg0zptq15p19rgk"
 # Sender of in-product feedback emails (POST /feedback; to support.decay@).
-FEEDBACK_FROM = "Decay feedback <feedback.decay@aryangarg.com>"
+FEEDBACK_FROM = "Decay feedback <feedback@decaytabs.com>"
 
 # POST /feedback: at most 5 submissions a minute from one address.
 [[ratelimits]]

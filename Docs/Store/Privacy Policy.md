@@ -4,7 +4,7 @@
 
 **Effective:** 26 November 2026 · **Publisher:** Aryan Garg
 
-This policy covers Decay: the desktop app for macOS and Windows, its browser extension (Chrome, Edge, Brave and Firefox), Decay Pro, and the website decay.aryangarg.com.
+This policy covers Decay: the desktop app for macOS and Windows, its browser extension (Chrome, Edge, Brave and Firefox), Decay Pro, and the website decaytabs.com.
 
 ## The short version
 
@@ -34,7 +34,7 @@ Insights has an “Export CSV” button. It saves the daily counts to your compu
 
 ## Feedback and support
 
-If you send feedback or a support request by email (support.decay@aryangarg.com) or through a feedback form, or attach a file, I receive what you send. Google processes form responses and email under its own privacy policy. I use what you send only to answer you and improve Decay, never sell or share it, and delete it when it’s no longer needed or sooner if you ask.
+If you send feedback or a support request by email (support@decaytabs.com) or through a feedback form, or attach a file, I receive what you send. Google processes form responses and email under its own privacy policy. I use what you send only to answer you and improve Decay, never sell or share it, and delete it when it’s no longer needed or sooner if you ask.
 
 ## Browser permissions
 
@@ -80,7 +80,7 @@ Decay checks the key on your computer, without contacting any server. If you ema
 
 ## The website
 
-decay.aryangarg.com is hosted on Vercel, which handles the requests like any web host. The site uses no cookies, analytics or trackers. The Buy page loads Paddle’s checkout, which Paddle runs under its own privacy policy. The activation page reads your license key from the link in your email inside your browser; the key isn’t sent to the website.
+decaytabs.com is hosted on Vercel, which handles the requests like any web host. The site uses no cookies, analytics or trackers. The Buy page loads Paddle’s checkout, which Paddle runs under its own privacy policy. The activation page reads your license key from the link in your email inside your browser; the key isn’t sent to the website.
 
 ## Third parties
 
@@ -96,4 +96,4 @@ If this policy changes, the updated version will be posted at this address with 
 
 ## Contact
 
-Questions about this policy, your purchase or your data: support.decay@aryangarg.com.
+Questions about this policy, your purchase or your data: support@decaytabs.com.

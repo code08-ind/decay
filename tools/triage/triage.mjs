@@ -19,8 +19,8 @@
 //   GROQ_MODEL         optional: pin a Groq model; else the best one the key can use
 //   TRIAGE_OUT         where to write the Markdown (default triage-report.md; never in CI)
 //   RESEND_API_KEY     optional: email the report (Resend, the Worker's sending key)
-//   TRIAGE_TO          default support.decay@aryangarg.com
-//   TRIAGE_FROM        default Decay triage <triage.decay@aryangarg.com>
+//   TRIAGE_TO          default support@decaytabs.com
+//   TRIAGE_FROM        default Decay triage <triage@decaytabs.com>
 //
 // Feedback text is written by the public: it's passed to the model as data inside tags,
 // never as instructions, and the model has no tools: it can only write the report.
@@ -273,8 +273,8 @@ async function email(report, counts) {
       'Idempotency-Key': `triage-${new Date().toISOString().slice(0, 13)}-${PERIOD}`,
     },
     body: JSON.stringify({
-      from: env.TRIAGE_FROM || 'Decay triage <triage.decay@aryangarg.com>',
-      to: env.TRIAGE_TO || 'support.decay@aryangarg.com',
+      from: env.TRIAGE_FROM || 'Decay triage <triage@decaytabs.com>',
+      to: env.TRIAGE_TO || 'support@decaytabs.com',
       subject: `Decay triage ${new Date().toISOString().slice(0, 10)}: ${counts}`,
       text: report,
       html: `<pre style="white-space:pre-wrap;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace">${escapeHtml(report)}</pre>`,

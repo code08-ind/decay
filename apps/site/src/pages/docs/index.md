@@ -16,11 +16,22 @@ Decay archives the browser tabs and hides the app windows you've stopped using, 
 
 ## 1. Install the app
 
-[Download Decay](/download) for macOS (14 or later) or Windows (10 or 11) and open it. A short guide walks you through the rest.
+<div class="os-mac">
 
-**On a Mac, two one-time prompts** (Decay isn't signed by Apple yet):
+[Download Decay](/download?os=mac) for macOS (14 or later, Apple silicon or Intel) and open it. A short guide walks you through the rest.
+
+**Two one-time prompts** (Decay isn't signed by Apple yet):
 - The first time you open it, macOS says it can't verify Decay: click **Done**, then **System Settings → Privacy & Security → Open Anyway**.
 - After each update, macOS asks for your login password so Decay can open its encrypted data: enter it and click **Always Allow**. [Why?](/docs/troubleshooting)
+
+</div>
+<div class="os-win">
+
+[Download Decay](/download?os=windows) for Windows (10 or 11, 64-bit) and run the installer. No administrator password is needed. A short guide walks you through the rest.
+
+**One one-time prompt** (Decay isn't signed by Microsoft yet): if a blue **"Windows protected your PC"** box appears, click **More info → Run anyway**.
+
+</div>
 
 ## 2. Choose a pace
 
@@ -40,12 +51,12 @@ The guide lists the browsers it found and opens the extension's page in each. Wh
 
 ## 4. Allow window access (optional)
 
-To hide app windows you've stopped using, Decay needs **Accessibility** access on macOS (System Settings → Privacy & Security → Accessibility). Without it, Decay works with tabs only. Windows doesn't ask.
+<span class="os-mac">To hide app windows you've stopped using, Decay needs **Accessibility** access (System Settings → Privacy & Security → Accessibility). Without it, Decay works with tabs only.</span><span class="os-win">Nothing to do on Windows: Decay can hide idle app windows without any permission. You can turn it off in Settings → General → Window access.</span>
 
 ## 5. A week of shadow mode
 
-For the first seven days Decay closes nothing: it shows you, in the Library's **Shadow review**, what it *would* have archived. When you're happy with its judgement, switch to **Automatic** in the menu bar (Windows: the tray icon) or in Settings → General.
+For the first seven days Decay closes nothing: it shows you, in the Library's **Shadow review**, what it *would* have archived. When you're happy with its judgement, switch to **Automatic** in <span class="os-mac">Decay's menu in the menu bar</span><span class="os-win">Decay's tray icon menu (bottom right of the taskbar; it may be under the **^** arrow)</span> or in Settings → General.
 
 ## The shortcut to remember
 
-**⌥⌘D** (Windows: **Ctrl+Alt+D**) opens the search panel from anywhere. Type a few letters, press **Return**, and the tab is back. More in [Search and restore](/docs/search-and-restore).
+<span class="os-mac">**⌥⌘D**</span><span class="os-win">**Ctrl+Alt+D**</span> opens the search panel from anywhere. Type a few letters, press <span class="os-mac">**Return**</span><span class="os-win">**Enter**</span>, and the tab is back. More in [Search and restore](/docs/search-and-restore).

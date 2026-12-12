@@ -58,9 +58,14 @@
   const list = document.getElementById('search-results') as HTMLUListElement;
   const empty = document.getElementById('search-empty') as HTMLParagraphElement;
 
-  const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
-  document.querySelectorAll('[data-shortcut]').forEach((k) => (k.textContent = isMac ? '⌘K' : 'Ctrl K'));
-  openButton.title = `Search docs (${isMac ? '⌘K' : 'Ctrl+K'})`;
+  // The site's Mac | Windows choice (Base.astro) decides how the shortcut is written.
+  const showShortcut = () => {
+    const isMac = document.documentElement.dataset.os !== 'windows';
+    document.querySelectorAll('[data-shortcut]').forEach((k) => (k.textContent = isMac ? '⌘K' : 'Ctrl K'));
+    openButton.title = `Search docs (${isMac ? '⌘K' : 'Ctrl+K'})`;
+  };
+  showShortcut();
+  document.addEventListener('decay-os', showShortcut);
 
   let index: Section[] | null = null;
   let loading: Promise<Section[]> | null = null;
@@ -142,7 +147,7 @@
     }
     if (!results.length) {
       list.innerHTML = '';
-      empty.innerHTML = `No results for “${escape(query)}”. Try fewer words, or <a class="underline" href="mailto:support.decay@aryangarg.com">ask support</a>.`;
+      empty.innerHTML = `No results for “${escape(query)}”. Try fewer words, or <a class="underline" href="mailto:support@decaytabs.com">ask support</a>.`;
       empty.classList.remove('hidden');
       input.removeAttribute('aria-activedescendant');
       return;
