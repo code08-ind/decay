@@ -25,8 +25,10 @@ for (let i = 0; i < 30 && !target; i++) {
   if (!target) await sleep(500);
 }
 if (!target) {
+  // biome-ignore lint/suspicious/noUndeclaredEnvVars: set by .github/workflows/windows-ui-check.yml
+  const args = process.env.WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS ?? 'unset';
   console.log(
-    `no page on the DevTools port (saw ${seen}; WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=${process.env.WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS ?? 'unset'})`,
+    `no page on the DevTools port (saw ${seen}; WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=${args})`,
   );
   process.exit(0);
 }
