@@ -9,7 +9,7 @@
 - [x] Email on decaytabs.com: Resend (new account, domain verified) sends from licenses@ / contact@ / feedback@ / triage@; Cloudflare Email Routing forwards **support@** and **licenses@** to the maker's Gmail. Worker redeployed with the new `RESEND_API_KEY` and both site origins; test contact email delivered. The old @aryangarg.com addresses still forward.
 - [x] Launch video re-rendered with the decaytabs.com end card (`Docs/Launch/assets`).
 - [x] Site shows a **Mac or Windows version** (detected automatically from the visitor's system; no switch): shortcuts, install steps, troubleshooting, hero download button, demo window.
-- [ ] Paddle live: approve the website decaytabs.com, default payment link `https://decaytabs.com/buy`.
+- [x] Paddle live: website decaytabs.com approved, default payment link `https://decaytabs.com/buy` (user, 12 Dec 2026).
 - [ ] Product Hunt: website link + new video (upload `decay-launch.mp4` to YouTube).
 - [ ] GitHub secret `RESEND_API_KEY` (triage job) → the new Resend key.
 - [ ] Next app release (help.rs links) and next batched extension upload (popup link, store listing homepage/support URLs and email).
