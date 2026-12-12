@@ -275,6 +275,8 @@ export interface OpenItem extends PanelItem {
 
 export interface OpenItems {
   mode: Mode;
+  /** Decay tidies app windows (Settings → General); off: no windows are listed. */
+  windowsOn: boolean;
   items: OpenItem[];
 }
 

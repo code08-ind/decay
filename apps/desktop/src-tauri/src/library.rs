@@ -596,10 +596,17 @@ pub struct NextStepView {
 pub struct OpenItems {
     /// Shadow mode only shows what would happen; automatic mode does it.
     pub mode: Mode,
+    /// Decay tidies app windows (Settings → General); off: no windows are listed.
+    pub windows_on: bool,
     pub items: Vec<OpenItem>,
 }
 
-pub fn open_items(store: &Store, mode: Mode, live: Vec<decay_engine::LiveAge>) -> OpenItems {
+pub fn open_items(
+    store: &Store,
+    mode: Mode,
+    windows_on: bool,
+    live: Vec<decay_engine::LiveAge>,
+) -> OpenItems {
     use decay_engine::NextStep;
     let mut names = crate::search::RowCache::default();
     let items = live
@@ -634,7 +641,7 @@ pub fn open_items(store: &Store, mode: Mode, live: Vec<decay_engine::LiveAge>) -
             }
         })
         .collect();
-    OpenItems { mode, items }
+    OpenItems { mode, windows_on, items }
 }
 
 /// Every open tab and tracked window with its age and next step (Overview, "Open now").
@@ -644,7 +651,7 @@ pub async fn get_open_items(app: AppHandle) -> Res<OpenItems> {
         core.ask(move |e, now| {
             let mode = e.status(now).mode;
             let live = e.live_ages(now);
-            (Ok(open_items(e.store(), mode, live)), Vec::new())
+            (Ok(open_items(e.store(), mode, e.wants_windows(), live)), Vec::new())
         })?
     })
     .await

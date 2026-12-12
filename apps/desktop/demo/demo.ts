@@ -245,6 +245,7 @@ mockIPC(
         });
         return {
           mode: status.mode,
+          windowsOn: true,
           items: [
             {
               ...row('o1', 'tab', 'Stripe pricing — Compare plans', 'stripe.com'),

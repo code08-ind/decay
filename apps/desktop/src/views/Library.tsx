@@ -19,7 +19,7 @@ import { WhatsNew } from '../help/WhatsNew';
 import { Archive } from '../library/Archive';
 import { Insights } from '../library/Insights';
 import { parseRoute, routeFor, type View } from '../library/model';
-import { OpenNow } from '../library/OpenNow';
+import { AppWindows, OpenNow, useOpenItems } from '../library/OpenNow';
 import { ShadowReview } from '../library/ShadowReview';
 import { Summary } from '../library/Summary';
 import { Sweeps } from '../library/Sweeps';
@@ -259,6 +259,9 @@ function Overview(props: {
   const { status, run } = props;
   const profiles = useProfiles();
   const paused = status?.mode === 'paused';
+  const open = useOpenItems(
+    status ? `${status.mode} ${status.staleCount} ${status.undoableSweep} ${status.sweeping}` : '',
+  );
   return (
     <div className="grid gap-4 md:grid-cols-[2fr_1fr]">
       <h1 className="font-serif text-4xl font-normal md:col-span-2">{t('overview.title')}</h1>
@@ -315,14 +318,8 @@ function Overview(props: {
           {paused ? t('overview.resume') : t('overview.pause')}
         </Button>
       </Card>
-      <OpenNow
-        mode={status?.mode}
-        tick={
-          status
-            ? `${status.mode} ${status.staleCount} ${status.undoableSweep} ${status.sweeping}`
-            : ''
-        }
-      />
+      <OpenNow data={open.data} failed={open.failed} mode={status?.mode} />
+      <AppWindows data={open.data} accessibility={status?.accessibility} />
     </div>
   );
 }

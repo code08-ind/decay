@@ -117,6 +117,7 @@ beforeEach(() => {
   api.whatsNew.mockResolvedValue({ version: '0.1.0', show: false });
   api.getOpenItems.mockResolvedValue({
     mode: 'automatic',
+    windowsOn: true,
     items: [
       {
         id: 'open1',
@@ -594,6 +595,9 @@ describe('Library', () => {
     expect(screen.getByText('Downloads')).toBeTruthy();
     expect(screen.getByText('Minimised')).toBeTruthy();
     expect(screen.getByText('Closed in 50 min')).toBeTruthy();
+    // App windows, beside Browsers: per app, its windows and how many are minimised.
+    expect(screen.getByRole('heading', { name: 'App windows' })).toBeTruthy();
+    expect(screen.getByText('1 window · 1 minimised')).toBeTruthy();
     fireEvent.click(screen.getAllByRole('button', { name: 'Sweep now' })[0] as HTMLElement);
     await flush();
     expect(screen.getByText('already sweeping')).toBeTruthy();
