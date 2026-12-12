@@ -12,7 +12,8 @@
 - [x] Paddle live: website decaytabs.com approved, default payment link `https://decaytabs.com/buy` (user, 12 Dec 2026).
 - [ ] Product Hunt: website link + new video (upload `decay-launch.mp4` to YouTube).
 - [x] GitHub secret `RESEND_API_KEY` (triage job) → the new Resend key (12 Dec 2026).
-- [ ] Next app release (help.rs links) and next batched extension upload (popup link, store listing homepage/support URLs and email).
+- [ ] Next app release (help.rs links).
+- [ ] **Extension 0.1.4** (popup "What's new" → decaytabs.com) + store listing homepage/support URLs and email: ONE upload per store (Chrome, Edge, Firefox), 12 Dec 2026.
 
 ### 0. Sentry crash reports (set up 26 Nov 2026)
 - [x] Sign up at sentry.io (free Developer plan; choose the EU or US region, fixed forever), create project `decay-desktop` (platform **Rust**).
