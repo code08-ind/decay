@@ -233,7 +233,7 @@ function SweepDrawer(props: {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
   return (
-    <FeatureCard className="sticky top-4 grid gap-4">
+    <FeatureCard className="sticky top-4 grid min-w-0 grid-cols-1 gap-4">
       <div className="flex items-start justify-between gap-2">
         <p className="text-[11px] font-semibold tracking-wider text-feature-sub uppercase">
           {d
@@ -274,7 +274,7 @@ function SweepDrawer(props: {
             <h3 className="mb-2 text-[11px] font-semibold tracking-wider text-feature-sub uppercase">
               {t('sweeps.drawer.items')}
             </h3>
-            <ul className="grid max-h-80 gap-1 overflow-y-auto">
+            <ul className="grid max-h-80 grid-cols-1 gap-1 overflow-y-auto">
               {byBatchName(d.items).map((g) => (
                 <Fragment key={g.label ?? ''}>
                   {g.label && (
@@ -296,7 +296,7 @@ function SweepDrawer(props: {
                         <span className="size-4" />
                       )}
                       <ItemTile item={i} size="sm" />
-                      <span className="min-w-0 flex-1 truncate text-sm">
+                      <span className="min-w-0 flex-1 truncate text-sm" title={i.title}>
                         {i.title || t('sweeps.drawer.untitled')}
                       </span>
                       <span className="shrink-0 font-mono text-[11px] text-feature-sub">

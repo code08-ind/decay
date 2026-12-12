@@ -47,7 +47,7 @@ export function OpenNow(props: { data: OpenItems | null; failed: string; mode: M
   const tabs = data?.items.filter((i) => i.kind === 'tab') ?? [];
   const windows = data?.items.filter((i) => i.kind === 'window') ?? [];
   return (
-    <Card as="section" className="grid content-start gap-4">
+    <Card as="section" className="grid min-w-0 grid-cols-1 content-start gap-4">
       <div>
         <h2 className="font-serif text-lg">{t('open.title')}</h2>
         <p className="mt-1 text-sm text-muted">
@@ -91,7 +91,9 @@ function Row(props: { item: OpenItem; mode: Mode }) {
     <li className="flex flex-wrap items-center gap-3 py-2.5">
       <ItemTile item={i} />
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-sm font-medium">{i.title || t('item.untitled')}</span>
+        <span className="block truncate text-sm font-medium" title={i.title}>
+          {i.title || t('item.untitled')}
+        </span>
         <span className="block truncate font-mono text-xs text-muted">
           {i.kind === 'window' ? t('item.appWindow', { app: i.appName }) : displayUrl(i.url)}
         </span>
@@ -143,7 +145,7 @@ export function AppWindows(props: {
   const apps = windowsByApp(data?.items ?? []);
   const settings = () => void api.showWindow('settings', '/general').catch(() => {});
   return (
-    <Card as="section" className="grid content-start gap-3 self-start">
+    <Card as="section" className="grid min-w-0 grid-cols-1 content-start gap-3 self-start">
       <h2 className="font-serif text-lg">{t('appWindows.title')}</h2>
       {data && !data.windowsOn ? (
         <p className="text-sm text-muted">

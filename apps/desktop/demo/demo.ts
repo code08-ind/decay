@@ -380,6 +380,48 @@ mockIPC(
             undoable: true,
           },
         ];
+      case 'get_sweep': {
+        const entry = (id: string, title: string, domain: string) => ({
+          id,
+          kind: 'tab',
+          title,
+          url: `https://${domain}/`,
+          domain,
+          appName: 'Google Chrome',
+          sourceId: null,
+          sourceTitle: null,
+          profile: null,
+          archivedAt: SWEEP_AT,
+          reason: 'Unused 61 active h',
+          batch: true,
+          state: 'archived',
+          archived: true,
+        });
+        return {
+          id: 's12',
+          number: 12,
+          startedAt: SWEEP_AT,
+          trigger: 'scheduled',
+          isShadow: false,
+          status: 'done',
+          itemCount: 3,
+          tabs: 3,
+          windows: 0,
+          restored: 0,
+          failed: 0,
+          undoneAt: null,
+          undoable: true,
+          items: [
+            entry(
+              'w1',
+              'Resume Worded - Free instant feedback on your resume and LinkedIn profile, with a very long title that goes on',
+              'resumeworded.com',
+            ),
+            entry('w2', 'Stripe pricing — Compare plans', 'stripe.com'),
+            entry('w3', 'Linear — Cycle 42 roadmap', 'linear.app'),
+          ],
+        };
+      }
       case 'list_rules':
         return rules;
       case 'get_diagnostics_info':
