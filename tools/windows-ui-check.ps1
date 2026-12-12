@@ -60,6 +60,8 @@ public static class W {
     int v; return DwmGetWindowAttribute(h, a, out v, 4) == 0 ? v : -1;
   }
   [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int cmd);
+  [DllImport("user32.dll")] public static extern bool IsHungAppWindow(IntPtr h);
+  [DllImport("user32.dll")] public static extern bool PostMessage(IntPtr h, uint msg, IntPtr w, IntPtr l);
 
   [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
   public struct DEVMODE {
@@ -216,6 +218,24 @@ try {
     Drag ($r.L + 300) ($r.T + 16) -80 40
     $m = [W]::Bounds($onb)
     Check 'onboarding moves by its title bar' (($m.L -eq $r.L - 80) -and ($m.T -eq $r.T + 40)) "$(Size $r) -> $(Size $m)"
+
+    # --- 1b. A page opens a window that isn't open yet, like onboarding's "Open Decay".
+    # A synchronous command that built a window froze the whole app on Windows (Dec 2026:
+    # a blank window that wouldn't close, and Decay wouldn't open again).
+    $answer = & node (Join-Path $PSScriptRoot 'windows-ui-invoke.mjs') 'ui_show_window' '{"window":"settings","route":"/general"}' 2>&1
+    Note "ui_show_window from the onboarding page: $answer"
+    $fromPage = WaitWindow { param($t, $r) $t -eq 'Settings' } 20
+    Start-Sleep -Seconds 6  # IsHungAppWindow: no answer for 5 s
+    Shot '01b-window-from-a-page'
+    Check 'a page opens a new window (Settings)' ($fromPage -ne [IntPtr]::Zero)
+    Check 'the command returns (no freeze)' ("$answer" -like 'ok*') "$answer"
+    Check 'onboarding still responds' (-not [W]::IsHungAppWindow($onb))
+    if ([W]::IsHungAppWindow($onb)) { throw 'Decay froze opening a window from a page' }
+    if ($fromPage -ne [IntPtr]::Zero) {
+      [W]::PostMessage($fromPage, 0x10, [IntPtr]::Zero, [IntPtr]::Zero) | Out-Null  # WM_CLOSE
+      Start-Sleep -Seconds 1
+      Check 'that window closes (WM_CLOSE, like the taskbar)' (-not [W]::IsWindowVisible($fromPage))
+    }
     Click ($m.R - 23) ($m.T + 16)
     Start-Sleep -Seconds 1
     Check 'onboarding closes with its Close button' (-not [W]::IsWindowVisible($onb))
