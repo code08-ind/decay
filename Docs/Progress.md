@@ -12,7 +12,7 @@
 - [x] Paddle live: website decaytabs.com approved, default payment link `https://decaytabs.com/buy` (user, 12 Dec 2026).
 - [x] New launch video uploaded 12 Dec 2026: https://youtu.be/paQC8H741EQ (custom thumbnail). Product Hunt updated by user 12 Dec: decaytabs.com links, this video first in the gallery.
 - [x] GitHub secret `RESEND_API_KEY` (triage job) → the new Resend key (12 Dec 2026).
-- [x] **Decay 0.1.8** (Windows fix: opening a window from a page, e.g. onboarding's "Open Decay", froze the app; plus Help/Buy links → decaytabs.com). Fix proven on hosted Windows 10 + 11 (windows-ui-check: froze before, passes after). **PUBLISHED 12 Dec 2026** (user OK'd publishing without a hands-on test; latest.json 0.1.8, site downloads point at it).
+- [x] **Decay 0.1.8** (Windows fix: opening a window from a page, e.g. onboarding's "Open Decay", froze the app; plus Help/Buy links → decaytabs.com). Fix proven on hosted Windows 10 + 11 (windows-ui-check: froze before, passes after). **PUBLISHED 12 Dec 2026** (latest.json 0.1.8, site downloads point at it). **Confirmed working on the user's Windows PC, 12 Dec 2026** (K7 antivirus needed an exclusion).
 - [ ] **Extension 0.1.4** (popup "What's new" → decaytabs.com) + store listing homepage/support URLs and email, submitted 12 Dec 2026 to all three: **Firefox live** (0.1.4, new links + support email, checked); Chrome and Edge in review (0.1.3 live meanwhile). decaytabs.com verified in Google Search Console (Chrome Official URL).
 
 ### 0. Sentry crash reports (set up 26 Nov 2026)
