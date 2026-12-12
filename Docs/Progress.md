@@ -10,7 +10,7 @@
 - [x] Launch video re-rendered with the decaytabs.com end card (`Docs/Launch/assets`).
 - [x] Site shows a **Mac or Windows version** (detected automatically from the visitor's system; no switch): shortcuts, install steps, troubleshooting, hero download button, demo window.
 - [x] Paddle live: website decaytabs.com approved, default payment link `https://decaytabs.com/buy` (user, 12 Dec 2026).
-- [ ] Product Hunt: website link + new video (upload `decay-launch.mp4` to YouTube).
+- [x] New launch video uploaded 12 Dec 2026: https://youtu.be/paQC8H741EQ (custom thumbnail). [ ] Product Hunt: website + download links, swap the first gallery item to this video.
 - [x] GitHub secret `RESEND_API_KEY` (triage job) → the new Resend key (12 Dec 2026).
 - [ ] Next app release (help.rs links).
 - [ ] **Extension 0.1.4** (popup "What's new" → decaytabs.com) + store listing homepage/support URLs and email, submitted 12 Dec 2026 to all three: **Firefox live** (0.1.4, new links + support email, checked); Chrome and Edge in review (0.1.3 live meanwhile). decaytabs.com verified in Google Search Console (Chrome Official URL).
