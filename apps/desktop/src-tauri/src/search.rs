@@ -427,13 +427,17 @@ pub async fn protect_item(app: AppHandle, id: String) -> Res<decay_core::Rule> {
 
 /// Opens an item's details in the Library (⌘I) and hides the panel.
 #[tauri::command]
-pub fn ui_show_item(app: AppHandle, id: String) -> Res<Value> {
+pub async fn ui_show_item(app: AppHandle, id: String) -> Res<Value> {
     if !(1..=64).contains(&id.len()) || !id.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'-')
     {
         return Err(AppError::new("INVALID_INPUT", t("error.notItem")));
     }
-    shell::hide_panel(&app);
-    shell::show_window(&app, Window::Library, &format!("/item/{id}"));
+    // Opening the Library: through the main thread's event loop (`shell::on_main_thread`).
+    shell::on_main_thread(&app, move |app| {
+        shell::hide_panel(app);
+        shell::show_window(app, Window::Library, &format!("/item/{id}"));
+    })
+    .await;
     Ok(json!({}))
 }
 

@@ -557,6 +557,26 @@ pub fn set_dock_visible(app: &AppHandle, visible: bool) {
     let _ = (app, visible);
 }
 
+/// Runs `f` on the main thread and waits until it's done. For commands that open a
+/// window: they must be `async` and open it through here. A synchronous command runs on
+/// the main thread inside `WebView2`'s message handler, and building a window there
+/// deadlocks on Windows (the whole app freezes: a blank window that won't close); the
+/// event loop's own turn is safe on both systems (macOS needs `AppKit` on that thread).
+pub async fn on_main_thread<F>(app: &AppHandle, f: F)
+where
+    F: FnOnce(&AppHandle) + Send + 'static,
+{
+    let (done, finished) = tokio::sync::oneshot::channel();
+    let handle = app.clone();
+    let queued = app.run_on_main_thread(move || {
+        f(&handle);
+        let _ = done.send(());
+    });
+    if queued.is_ok() {
+        let _ = finished.await;
+    }
+}
+
 /// A window closed: back to a menu bar agent when no regular window is left.
 pub fn window_closed(app: &AppHandle, label: &str) {
     if label == Window::Panel.label() {

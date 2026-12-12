@@ -454,8 +454,9 @@ pub enum ShowWindow {
     Onboarding,
 }
 
+/// `async` and through the main thread's event loop: see `shell::on_main_thread`.
 #[tauri::command]
-pub fn ui_show_window(app: AppHandle, window: ShowWindow, route: Option<String>) -> Value {
+pub async fn ui_show_window(app: AppHandle, window: ShowWindow, route: Option<String>) -> Value {
     let (window, default) = match window {
         ShowWindow::Library => (Window::Library, "/"),
         ShowWindow::Settings => (Window::Settings, "/general"),
@@ -463,7 +464,8 @@ pub fn ui_show_window(app: AppHandle, window: ShowWindow, route: Option<String>)
     };
     // Routes are in-app paths only.
     let route = route.filter(|r| r.starts_with('/') && r.len() <= 200 && !r.contains("//"));
-    shell::show_window(&app, window, route.as_deref().unwrap_or(default));
+    let route = route.unwrap_or_else(|| default.to_owned());
+    shell::on_main_thread(&app, move |app| shell::show_window(app, window, &route)).await;
     json!({})
 }
 
@@ -475,9 +477,12 @@ pub fn ui_hide_panel(app: AppHandle) -> Value {
 
 /// The tray popover's search box: the search panel instead of the popover.
 #[tauri::command]
-pub fn ui_open_search(app: AppHandle) -> Value {
-    crate::popover::hide(&app);
-    shell::show_panel(&app, None);
+pub async fn ui_open_search(app: AppHandle) -> Value {
+    shell::on_main_thread(&app, |app| {
+        crate::popover::hide(app);
+        shell::show_panel(app, None);
+    })
+    .await;
     json!({})
 }
 
