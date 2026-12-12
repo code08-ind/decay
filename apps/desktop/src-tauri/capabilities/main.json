@@ -43,6 +43,7 @@
     "allow-list-sweeps",
     "allow-get-sweep",
     "allow-get-shadow-report",
+    "allow-get-open-items",
     "allow-export-archive",
     "allow-log-ui-error",
     "allow-get-metrics",
@@ -52,6 +53,8 @@
     "allow-whats-new",
     "allow-whats-new-seen",
     "allow-get-update-state",
-    "allow-install-update"
+    "allow-install-update",
+    "allow-list-profiles",
+    "allow-restore-items-in"
   ]
 }

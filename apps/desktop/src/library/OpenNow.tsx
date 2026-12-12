@@ -1,7 +1,7 @@
 import { Card, Chip } from '@decay/ui';
 import { Clock, EyeOff, ShieldCheck } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { api, type Mode, type OpenItem, type OpenItems } from '../api';
+import { api, errorMessage, type Mode, type OpenItem, type OpenItems } from '../api';
 import { displayUrl } from '../panel/results';
 import { t } from '../strings';
 import { activeTime, nextStepText } from './model';
@@ -17,14 +17,19 @@ const REFRESH_MS = 30_000;
  */
 export function OpenNow(props: { mode: Mode | undefined; tick: string }) {
   const [data, setData] = useState<OpenItems | null>(null);
+  const [failed, setFailed] = useState('');
   // biome-ignore lint/correctness/useExhaustiveDependencies: `tick` (the status) triggers a re-read
   useEffect(() => {
     let live = true;
     const load = () =>
       api
         .getOpenItems()
-        .then((d) => live && setData(d))
-        .catch(() => {});
+        .then((d) => {
+          if (!live) return;
+          setData(d);
+          setFailed('');
+        })
+        .catch((e) => live && setFailed(errorMessage(e)));
     load();
     const timer = setInterval(load, REFRESH_MS);
     return () => {
@@ -44,6 +49,11 @@ export function OpenNow(props: { mode: Mode | undefined; tick: string }) {
           <span className="font-medium text-ink">{t(`open.mode.${mode}`)}</span> {t('open.note')}
         </p>
       </div>
+      {failed && (
+        <p role="alert" className="text-sm text-danger">
+          {t('open.error', { why: failed })}
+        </p>
+      )}
       {data && data.items.length === 0 && <p className="text-sm text-muted">{t('open.empty')}</p>}
       {tabs.length > 0 && (
         <Group title={t('open.tabs', { n: tabs.length })} items={tabs} mode={mode} />

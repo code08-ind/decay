@@ -153,6 +153,7 @@ export const en = {
   'open.mode.paused': 'Paused: nothing ages or happens until you resume.',
   'open.tabs': 'Browser tabs ({n})',
   'open.windows': 'App windows ({n})',
+  'open.error': 'Couldn’t load the open tabs: {why}',
   'open.empty': 'Nothing open yet. Connect a browser and your tabs show up here.',
   'open.minutes': '{n} min',
   'open.hours': '{h} h {m} min',

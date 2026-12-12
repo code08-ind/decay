@@ -607,3 +607,41 @@ mod tests {
         assert_eq!(answer_cli(&["decay".to_owned()]), None);
     }
 }
+
+#[cfg(test)]
+mod command_permissions {
+    /// The command names in `tauri::generate_handler![…]` (this file).
+    fn registered() -> Vec<String> {
+        let src = include_str!("lib.rs");
+        let start = src.find("generate_handler![").expect("handler list");
+        let end = start + src[start..].find(']').expect("end of list");
+        src[start..end]
+            .lines()
+            .filter_map(|l| l.trim().trim_end_matches(',').rsplit("::").next().map(str::to_owned))
+            .filter(|n| !n.is_empty() && n.chars().all(|c| c.is_ascii_lowercase() || c == '_'))
+            .collect()
+    }
+
+    /// A command missing from `build.rs` or from every window's capability is refused at
+    /// run time ("not allowed"), which no other test sees: the Overview's list came up
+    /// empty that way (0.1.9 draft).
+    #[test]
+    fn every_command_is_declared_and_allowed_somewhere() {
+        let build = include_str!("../build.rs");
+        let caps = [
+            include_str!("../capabilities/main.json"),
+            include_str!("../capabilities/onboarding.json"),
+            include_str!("../capabilities/panel.json"),
+            include_str!("../capabilities/popover.json"),
+            include_str!("../capabilities/settings.json"),
+        ]
+        .concat();
+        let commands = registered();
+        assert!(commands.len() > 40, "parsed {commands:?}");
+        for name in commands {
+            assert!(build.contains(&format!("\"{name}\"")), "{name} isn't in build.rs COMMANDS");
+            let allow = format!("\"allow-{}\"", name.replace('_', "-"));
+            assert!(caps.contains(&allow), "no window allows {name} ({allow})");
+        }
+    }
+}

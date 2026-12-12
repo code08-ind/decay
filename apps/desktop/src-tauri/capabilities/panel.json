@@ -19,6 +19,7 @@
     "allow-protect-item",
     "allow-ui-show-item",
     "allow-log-ui-error",
-    "allow-record-search"
+    "allow-record-search",
+    "allow-restore-items-in"
   ]
 }

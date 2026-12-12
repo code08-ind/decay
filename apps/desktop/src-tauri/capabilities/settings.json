@@ -46,6 +46,9 @@
     "allow-log-ui-error",
     "allow-open-link",
     "allow-ui-show-whats-new",
-    "allow-send-feedback"
+    "allow-send-feedback",
+    "allow-list-profiles",
+    "allow-rename-profile",
+    "allow-forget-profile"
   ]
 }
