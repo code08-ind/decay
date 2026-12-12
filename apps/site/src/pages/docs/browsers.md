@@ -1,25 +1,45 @@
 ---
 layout: ../../layouts/Doc.astro
 title: Browsers and the extension
-description: Which browsers Decay works with, and how the extension connects to the app.
+description: Which browsers Decay works with, how to add it, and how it connects to the app.
 ---
 
 # Browsers and the extension
 
-Decay works with **Google Chrome, Microsoft Edge, Brave, Chromium** and **Firefox** (128 or later) through a small extension. Chrome, Brave and Chromium install it from the [Chrome Web Store](https://chromewebstore.google.com/detail/jidljehgkacgjoefbancbihmdkkpcaaa); Edge installs it from [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/eeaegefjfdjnianmndialmkjdeffgoac) (the Chrome Web Store version works in Edge too). Firefox installs it from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/decay-tabs/). Safari isn't supported.
+Decay works with **Google Chrome, Microsoft Edge, Brave, Chromium** and **Firefox** (version 128 or newer). Safari isn't supported.
 
-## Connecting
+In each browser, Decay needs a small add-on, called an **extension**. It's free.
 
-Click **Connect to the Decay app** in the extension's popup, once per browser profile. The extension then hands its tabs to the app, which does the archiving for every browser at once. If the app isn't running, the extension keeps working on its own, and the two connect by themselves within a second or two once Decay opens (also right after an update). Tab counts in the app and the popup follow your tabs live.
+## Add the extension
+
+Click the link for your browser, then click **Add**:
+
+- **Chrome, Brave or Chromium:** [Chrome Web Store](https://chromewebstore.google.com/detail/jidljehgkacgjoefbancbihmdkkpcaaa)
+- **Edge:** [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/eeaegefjfdjnianmndialmkjdeffgoac) (the Chrome Web Store version works in Edge too)
+- **Firefox:** [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/decay-tabs/)
+
+The Decay app usually opens the right page for you during setup.
+
+## Connect it to the app
+
+1. Click the **Decay icon** in your browser's toolbar. (If you don't see it, click the puzzle-piece icon and pin Decay.)
+2. Click **Connect to the Decay app**.
+3. Do this once in each browser profile you use.
+
+After that, the extension and the app find each other by themselves, within a second or two, whenever both are running. The extension keeps working on its own even when the app is closed.
 
 ## Updates
 
-The app checks for a new version every few hours. When there is one, a notice appears and the main window shows **Update now**: one click downloads it, restarts Decay and keeps your tabs, archive and settings. Browsers update the extension by themselves; Decay applies the new version at once instead of waiting for a browser restart, and the popup says "Updated to …" once. Downloading Decay again from this site always gets the latest version, and installing it over the old one keeps everything.
+- **The app** checks for a new version every few hours. When there is one, click **Update now**. Decay restarts and keeps all your tabs, archive and settings.
+- **The extension** updates by itself through your browser. The first time you open it afterwards, it says "Updated to…".
+- Downloading Decay again from this website always gets the newest version. Installing it over the old one keeps everything.
 
-Each profile is tracked separately, so tabs come back in the profile they came from. Name your profiles in Settings → Browsers to tell them apart.
+## Browser profiles
 
-## Permissions the extension asks for
+If you use several profiles (for example Work and Personal), Decay keeps them apart. A tab always comes back in the profile it came from. You can give your profiles names in **Settings → Browsers**.
 
-- **Tabs, windows, storage, alarms, idle, notifications:** to see and age your tabs, keep its data, and show the Undo notification.
-- **Access to websites (optional):** to check a page for unsaved typing before archiving it. Without it, pages simply get twice as long.
-- **Connect to the Decay app (optional, "communicate with cooperating native applications"):** only asked for when you click Connect.
+## What the extension asks permission for
+
+- **Tabs, windows, storage, alarms, idle and notifications:** to see your tabs, notice which ones you've stopped using, save them, and show the "Undo" message.
+- **Access to websites** (optional): to check a page for unsaved typing before closing it. Without it, pages just get twice as long.
+- **"Communicate with cooperating native applications"** (optional): this is what lets the extension talk to the Decay app on your computer. It's only asked when you click **Connect**. Nothing goes over the internet.

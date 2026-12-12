@@ -1,32 +1,43 @@
 ---
 layout: ../../layouts/Doc.astro
 title: How Decay decides
-description: Active time, the stages a tab goes through, quiet sweeps, and what Decay never touches.
+description: How Decay knows a tab is old, what happens to it, and what Decay never touches.
 ---
 
 # How Decay decides
 
-## Active time, not the clock
+## It only counts time you're at your computer
 
-Decay ages your tabs and windows only while you're actually using your computer. When it's idle (no input for 5 minutes by default), locked or asleep, nothing ages: a weekend away doesn't make Monday's tabs old. The tab you're looking at, and the window in front, are always "in use".
+Decay doesn't use the clock. A tab only gets "older" while you're actually using your computer.
 
-## The stages
+- If you step away (no typing or mouse for 5 minutes), lock the screen, or the computer sleeps, the time stops.
+- So a weekend away doesn't make Monday's tabs old.
+- The tab you're looking at, and the window in front, always count as "in use".
 
-1. **Fresh** while you use it.
-2. **Stale** once it's gone unused for the pace's first threshold (shown in the Library; nothing happens to it yet).
-3. **Hidden** (app windows only): minimised out of the way. Bring it back and it's fresh again.
-4. **Archived**: the tab is closed and kept in the archive, ready to restore. Tabs skip the Hidden stage.
+## What happens to a tab or window over time
 
-## Quiet sweeps
+1. **In use:** you're using it. Nothing happens.
+2. **Stale:** you haven't used it for a while. Decay marks it, but doesn't touch it yet.
+3. **Hidden** (app windows only): the window is minimised, out of your way. Click it and it's back to normal.
+4. **Archived:** the tab is closed and saved in your archive, ready to open again. Tabs go straight from stale to archived.
 
-Decay archives in **sweeps**: at most every 15 minutes, only at a quiet moment (you haven't switched tabs or typed for a short while), at most 50 tabs at a time. Every sweep can be undone (the last 20 are kept in the Library's Sweeps).
+How long each step takes depends on your pace (**Settings → Aging**). See [Getting started](/docs).
 
-Sweeps **wait while you're in a call or a meeting** (a microphone or camera in use) and for two minutes after. They also wait while you've paused Decay or put it on hold (the menu: hold for an hour, until tomorrow, or until you resume).
+## It tidies a little at a time
+
+Decay puts things away in small **sweeps**:
+
+- At most once every 15 minutes.
+- Only at a quiet moment: when you haven't switched tabs or typed for a little while.
+- At most 50 tabs at once.
+- Every sweep can be undone. The last 20 are listed in the Library, under **Sweeps**.
+
+Decay **waits while you're on a call or in a meeting** (when your microphone or camera is in use), and for two minutes after. It also waits while you've paused it from its menu.
 
 ## What Decay never touches
 
-- Pinned tabs, and tabs playing audio.
-- Pages where you're typing, uploading, or that ask "leave site?" (Decay checks right before archiving, with your permission; a page it can't check gets twice as long).
-- Sites and apps you mark **Always keep** ([Rules](/docs/rules)).
-- Private / incognito windows: never recorded.
-- App windows with unsaved changes: they're only ever minimised, never closed.
+- **Pinned tabs**, and tabs **playing sound**.
+- Pages where you're **typing**, **uploading** a file, or that ask **"Leave site?"**. Decay checks right before closing a tab, if you've allowed it to. A page it can't check gets twice as long.
+- Sites and apps you've marked **Always keep** (see [Rules](/docs/rules)).
+- **Private / incognito windows:** never recorded at all.
+- App windows with **unsaved work**: they're only ever minimised, never closed.

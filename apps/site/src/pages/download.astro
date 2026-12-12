@@ -13,50 +13,74 @@ import { CHROME_STORE, DOWNLOAD, EDGE_STORE, FIREFOX_STORE } from '../consts';
   <section class="mx-auto max-w-3xl px-5 pt-10">
     <div class="load-in">
     <h1 class="font-serif text-5xl">Download Decay</h1>
-    <p class="mt-4 text-lg text-muted">Free to use. Try Decay Pro free for 14 days whenever you like. No sign-up.</p>
+    <p class="mt-4 text-lg text-muted">Free to use. No sign-up. You can try Decay Pro free for 14 days whenever you like.</p>
     </div>
     <p id="started" role="status" class="mt-6 hidden rounded-2xl bg-accent-soft px-5 py-4 text-ink">
-      Your download for <strong data-os-name></strong> has started. It didn’t?
+      Your download for <strong data-os-name></strong> has started. Nothing happened?
       <a class="underline" data-os-link href="#">Download it again</a>.
     </p>
     <p id="unsupported" role="status" class="mt-6 hidden rounded-2xl bg-surface-2 px-5 py-4 text-ink">
-      Decay runs on macOS and Windows. Open this page on your Mac or PC, or pick a download below.
+      Decay works on Mac and Windows computers. Open this page on your Mac or PC, or pick a download below.
     </p>
     <div class="mt-10 grid gap-5 md:grid-cols-2" data-reveal="stagger">
       <article id="os-mac" class="rounded-3xl border border-line bg-surface p-6">
-        <h2 class="flex items-center gap-2 font-serif text-2xl"><OsIcon os="mac" size={22} />macOS</h2>
-        <p class="mt-1 text-sm text-muted">macOS 14 or later · Apple silicon and Intel</p>
-        <a href={DOWNLOAD.mac} download class="mt-5 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 font-medium text-primary-ink"><OsIcon os="mac" />Download for Mac (.dmg)</a>
+        <h2 class="flex items-center gap-2 font-serif text-2xl"><OsIcon os="mac" size={22} />Mac</h2>
+        <p class="mt-1 text-sm text-muted">macOS 14 or newer · Apple silicon and Intel Macs</p>
+        <a href={DOWNLOAD.mac} download class="mt-5 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 font-medium text-primary-ink"><OsIcon os="mac" />Download for Mac</a>
+        <h3 class="mt-6 font-medium">Installing</h3>
+        <ol class="mt-2 list-decimal space-y-1.5 ps-5 text-sm text-muted">
+          <li>Open the downloaded file and drag <strong>Decay</strong> into <strong>Applications</strong>.</li>
+          <li>Open Decay. If your Mac says it <strong>“could not verify”</strong> Decay, click <strong>Done</strong>.</li>
+          <li>Open <strong>System Settings → Privacy &amp; Security</strong>, scroll down, and click <strong>Open Anyway</strong> next to Decay. You only do this once.</li>
+        </ol>
         <p class="mt-4 text-sm text-muted">
-          Decay isn’t checked by Apple yet, so the first time you open it your Mac says it
-          “could not verify” the app. This is expected. Click <strong>Done</strong>, then open
-          <strong>System Settings → Privacy &amp; Security</strong>, scroll down and click
-          <strong>Open Anyway</strong> next to Decay. You only do this once.
+          <strong class="text-ink">After each update,</strong> your Mac asks for your password so Decay can open
+          its locked data. Type it and click <strong>Always Allow</strong>.
         </p>
-        <p class="mt-3 text-sm text-muted">
-          After each update, macOS asks for your Mac login password so Decay can open its
-          encrypted data (“Decay wants to use your confidential information…”). Enter it and
-          click <strong>Always Allow</strong>. This stops once Decay is signed by Apple.
-        </p>
+        <p class="mt-3 text-xs text-faint">These messages appear because Decay isn’t signed by Apple yet. They’ll go away once it is.</p>
       </article>
       <article id="os-windows" class="rounded-3xl border border-line bg-surface p-6">
         <h2 class="flex items-center gap-2 font-serif text-2xl"><OsIcon os="windows" size={20} />Windows</h2>
         <p class="mt-1 text-sm text-muted">Windows 10 or 11 · 64-bit · no administrator password needed</p>
-        <a href={DOWNLOAD.windows} download class="mt-5 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 font-medium text-primary-ink"><OsIcon os="windows" size={16} />Download for Windows (.exe)</a>
-        <p class="mt-4 text-sm text-muted">
-          If Windows shows a blue “Windows protected your PC” box (Decay isn’t signed by Microsoft yet), click
-          <strong>More info</strong> → <strong>Run anyway</strong>.
-        </p>
+        <a href={DOWNLOAD.windows} download class="mt-5 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-2.5 font-medium text-primary-ink"><OsIcon os="windows" size={16} />Download for Windows</a>
+        <h3 class="mt-6 font-medium">Installing</h3>
+        <ol class="mt-2 list-decimal space-y-1.5 ps-5 text-sm text-muted">
+          <li>Open the downloaded file.</li>
+          <li>If a blue box says <strong>“Windows protected your PC”</strong>, click <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+          <li>Decay installs and opens by itself.</li>
+        </ol>
+        <div class="mt-5 rounded-2xl bg-surface-2 p-4 text-sm">
+          <p class="font-medium text-ink">Antivirus blocked the download?</p>
+          <p class="mt-1.5 text-muted">
+            Decay is new, so some antivirus programs don’t recognise it yet and block it to be
+            careful. Decay is safe, and its main parts are open source for anyone to check.
+          </p>
+          <p class="mt-1.5 text-muted">
+            Open your antivirus, find <strong>Decay</strong> in its blocked or quarantined list,
+            and choose <strong>Allow</strong> or <strong>Restore</strong>. Then download it again.
+            There’s no need to turn your antivirus off.
+          </p>
+          <p class="mt-1.5 text-xs text-faint">
+            We plan to have Decay signed by Microsoft soon, so Windows and antivirus programs
+            recognise it straight away. <a class="underline" href="/docs/troubleshooting">More help</a>
+          </p>
+        </div>
       </article>
     </div>
     <div data-reveal>
-    <h2 class="mt-14 font-serif text-3xl">Then add the browser extension</h2>
+    <h2 class="mt-14 font-serif text-3xl">Then add Decay to your browser</h2>
     <p class="mt-3 text-muted">
-      When you first open Decay, it finds your browsers and opens the extension’s page in each one, so you just click “Add”:
-      Chrome and Brave use the
-      <a class="underline" href={CHROME_STORE}>Chrome Web Store version</a>; Edge uses the
-      <a class="underline" href={EDGE_STORE}>Edge Add-ons version</a>; Firefox uses the <a class="underline" href={FIREFOX_STORE}>Firefox Add-ons version</a>. Decay
-      updates itself; see <a class="underline" href="https://github.com/code08-ind/decay-releases/releases">what’s new</a> in each version.
+      Decay needs a small, free add-on (an “extension”) in each browser you use. When you first
+      open Decay, it finds your browsers and opens the right page for each one. You just click
+      <strong>Add</strong>.
+    </p>
+    <ul class="mt-4 grid gap-2 text-muted">
+      <li><strong class="text-ink">Chrome or Brave:</strong> <a class="underline" href={CHROME_STORE}>Chrome Web Store</a></li>
+      <li><strong class="text-ink">Edge:</strong> <a class="underline" href={EDGE_STORE}>Edge Add-ons</a></li>
+      <li><strong class="text-ink">Firefox:</strong> <a class="underline" href={FIREFOX_STORE}>Firefox Add-ons</a></li>
+    </ul>
+    <p class="mt-4 text-sm text-muted">
+      Decay keeps itself up to date. See <a class="underline" href="/changelog">what’s new</a> in each version.
     </p>
     </div>
     <p class="mt-6 text-sm text-faint">

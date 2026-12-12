@@ -1,15 +1,32 @@
 ---
 layout: ../../layouts/Doc.astro
 title: "Rules: keep, never record, timing"
-description: Always keep a site, never record one, or give it its own timing.
+description: Tell Decay to always keep a site, never record one, or give it its own timing.
 ---
 
 # Rules
 
-Settings → Protection holds your rules. Each applies to a **site** (and its subdomains), a **web address pattern**, an **app**, or a **window title**.
+Rules let you tell Decay how to treat a particular website or app. You'll find them in **Settings → Protection**.
 
-- **Always keep:** Decay never archives or hides it. A few are there from the start (sign-in pages and video calls). <span class="os-mac">⌘P</span><span class="os-win">Ctrl+P</span> in the search panel adds one for a result's site.
-- **Never record:** Decay doesn't store it at all, and deletes what it already stored for it (you're asked first, with a count). Settings → Privacy & data lists them.
-- **Custom timing:** its own pace, for example "let youtube.com go twice as soon". Without [Decay Pro](/docs/pro), the first three apply.
+A rule can apply to:
+- a **website** (for example `gmail.com`, including its sub-sites),
+- a **web address pattern** (for example every page under `github.com/my-team`),
+- an **app**,
+- or a **window title**.
 
-**Test** a rule as you write it: Decay shows which open tabs and archived items it matches before you save it.
+## The three kinds of rule
+
+**Always keep:** Decay never puts it away or minimises it.
+- A few are there from the start, like sign-in pages and video calls.
+- Quick way: in the search box, select a result and press <span class="os-mac">⌘P</span><span class="os-win">Ctrl+P</span> to always keep that website.
+
+**Never record:** Decay doesn't save anything about it.
+- It also deletes what it already saved for it. You're asked first, and shown how many items that is.
+- You'll find these in **Settings → Privacy & data**.
+
+**Custom timing:** give a site its own speed. For example, "close YouTube tabs twice as soon".
+- The free version uses your first three. [Decay Pro](/docs/pro) has no limit.
+
+## Try a rule before you save it
+
+As you write a rule, Decay shows which of your open tabs and saved items it would affect. So you can check it does what you expect before saving.

@@ -1,19 +1,47 @@
 ---
 layout: ../../layouts/Doc.astro
 title: Privacy and your data
-description: What Decay stores, where, what it sends, and how to remove it.
+description: What Decay saves, where it keeps it, what it sends, and how to delete it.
 ---
 
 # Privacy and your data
 
-**What's stored:** the addresses, titles and sites of your tabs; app windows' titles (and folders' locations); when you used each; your rules and settings. Never page or document content. Private / incognito windows are never recorded.
+Short version: **everything stays on your computer.** There's no account, no tracking and no ads.
 
-**Where:** one encrypted database on your computer (its key in the macOS Keychain or Windows Credential Manager), with a daily backup (the last 7).
+## What Decay saves
 
-**What's sent:** a check for updates every few hours (from GitHub); crash reports only if you turn them on (Settings → Privacy & data), with your computer's name, file paths and addresses removed; and feedback, only when you send it (your message, your email if you add one, and, if you allow it, the Decay version, your system, the mode and how many browsers and tabs are open; never your tabs, sites or archive). Nothing else: no account, no analytics.
+- The **address, title and website** of your tabs.
+- The **titles** of app windows (and, for folder windows, which folder they show).
+- **When** you last used each one.
+- Your **rules and settings**.
 
-**What Decay checks without storing:** whether a microphone or camera is in use (so sweeps wait during calls); whether a page has unsaved typing (with your permission).
+Decay **never** saves what's written on a page or inside a document. Private / incognito windows are never recorded.
 
-**Keeping and removing:** Settings → Privacy & data sets how long the archive is kept (30 days to 10 years; more than 90 days needs [Decay Pro](/docs/pro)), exports it (JSON, bookmarks or CSV), imports, and lists the sites you never want recorded. To remove everything, uninstall Decay and delete its data (Windows: tick *Delete the application data*; macOS: delete `~/Library/Application Support/Decay`).
+## Where it's kept
 
-The full [privacy policy](https://www.aryangarg.com/decay/privacy-policy).
+In one **locked (encrypted) file on your computer**. The key to unlock it is kept safely by your system (<span class="os-mac">the macOS Keychain</span><span class="os-win">Windows Credential Manager</span>). Decay also keeps a daily backup of the last 7 days.
+
+## What Decay sends over the internet
+
+Only these, and nothing else:
+
+1. **Update checks:** every few hours, Decay asks GitHub if there's a new version.
+2. **Crash reports:** only if you turn them on (**Settings → Privacy & data**). Your computer's name, file paths and web addresses are removed first.
+3. **Feedback:** only when you send some. That's your message, your email if you add it, and (only if you allow it) basic details like the Decay version and how many tabs are open. Never your tabs, websites or archive.
+
+## What Decay checks but never saves
+
+- Whether your **microphone or camera** is in use, so it can wait during calls.
+- Whether a page has **unsaved typing**, if you've allowed it to check pages.
+
+## Keeping, exporting and deleting
+
+In **Settings → Privacy & data** you can:
+- choose **how long** to keep your archive (30 days to 10 years; more than 90 days needs [Decay Pro](/docs/pro)),
+- **export** it (as a file, bookmarks or a spreadsheet) and **import** it,
+- list the websites Decay should **never record**.
+
+**To delete everything:** uninstall Decay and delete its data.
+- <span class="os-mac">Mac: delete the folder `~/Library/Application Support/Decay`.</span><span class="os-win">Windows: when uninstalling, tick **Delete the application data**.</span>
+
+Read the full [privacy policy](https://www.aryangarg.com/decay/privacy-policy).

@@ -1,15 +1,31 @@
 ---
 layout: ../../layouts/Doc.astro
 title: App windows
-description: How Decay hides idle app windows, and which windows Decay Pro closes.
+description: How Decay tidies app windows you've left alone, and which ones Decay Pro closes.
 ---
 
 # App windows
 
-Besides browser tabs, Decay watches your apps' windows (turn it on or off in Settings → General → Window access).
+Decay can tidy your app windows too, not just browser tabs. Turn this on or off in **Settings → General → Window access**.
 
-- A window you haven't used in a while is **hidden**: minimised to <span class="os-mac">the Dock</span><span class="os-win">the taskbar</span>, at a quiet moment, a few at a time. Click it to bring it back: it's fresh again. Undo brings back a whole hide sweep.
-- Windows are never closed, with one exception in [Decay Pro](/docs/pro): **<span class="os-mac">Finder</span><span class="os-win">File Explorer</span> folder windows** that have stayed hidden past the archive threshold are closed and kept in the archive. Restoring one reopens the folder.<span class="os-win"> File Explorer windows with several tabs are never closed.</span>
-- Full-screen windows, windows that can't be minimised, and the window you're using are left alone.
+## What Decay does with windows
 
-<span class="os-mac">Window access needs Accessibility permission (System Settings → Privacy & Security → Accessibility).</span><span class="os-win">No permission is needed on Windows.</span>
+- A window you haven't used for a while is **minimised** to <span class="os-mac">the Dock</span><span class="os-win">the taskbar</span>. Decay does this at a quiet moment, a few windows at a time.
+- **Click it to bring it back.** It counts as fresh again.
+- **Undo** brings back every window from that tidy-up at once.
+
+## Windows are never closed, with one exception
+
+Decay only minimises windows. It never closes them, because they might hold unsaved work.
+
+The one exception is in [Decay Pro](/docs/pro): **<span class="os-mac">Finder</span><span class="os-win">File Explorer</span> folder windows** that have stayed minimised for a long time are closed and saved in your archive. Opening one from the archive opens that folder again.<span class="os-win"> File Explorer windows with several tabs are never closed.</span>
+
+## Windows Decay leaves alone
+
+- Full-screen windows.
+- Windows that can't be minimised.
+- The window you're using.
+
+## Permission
+
+<span class="os-mac">Your Mac asks you to allow this once: **System Settings → Privacy & Security → Accessibility**, then turn on **Decay**. Without it, Decay only tidies browser tabs.</span><span class="os-win">Nothing to allow on Windows. It works straight away.</span>

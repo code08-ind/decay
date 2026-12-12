@@ -1,32 +1,47 @@
 ---
 layout: ../../layouts/Doc.astro
 title: Search and restore
-description: The search panel, its keys, and how restoring works.
+description: Find anything Decay put away and open it again.
 ---
 
 # Search and restore
 
-Press <span class="os-mac">**⌥⌘D**</span><span class="os-win">**Ctrl+Alt+D**</span> from anywhere to open the search panel. It searches everything in the archive by title, site and address, most relevant first, grouped by day and by the window things came from. With nothing typed, it shows the most recent.
+## Find a tab and open it again
 
-## Keys
+1. Press <span class="os-mac">**⌥⌘D** (Option + Command + D)</span><span class="os-win">**Ctrl+Alt+D**</span>, from anywhere. A search box appears.
+2. Type a few letters of the page's title, the website, or its address.
+3. Press <span class="os-mac">**Return**</span><span class="os-win">**Enter**</span>. The tab opens again, in the window it came from.
 
-| Key | Does |
+With nothing typed, the search box shows what was put away most recently.
+
+## Keys in the search box
+
+| Press | What it does |
 | --- | --- |
-| <span class="os-mac">Return</span><span class="os-win">Enter</span> | Restores the selected tab into its original window |
-| <span class="os-mac">⌥ Return</span><span class="os-win">Alt+Enter</span> | Restores it into a new window |
-| <span class="os-mac">⌘ Return</span><span class="os-win">Ctrl+Enter</span> | Restores the whole group, in order ([Decay Pro](/docs/pro)) |
-| <span class="os-mac">⌘P</span><span class="os-win">Ctrl+P</span> | **Always keep** this site |
-| <span class="os-mac">⌘I</span><span class="os-win">Ctrl+I</span> | Shows its details in the Library |
-| Esc | Closes the panel |
+| <span class="os-mac">Return</span><span class="os-win">Enter</span> | Opens the selected tab in the window it came from |
+| <span class="os-mac">⌥ Return</span><span class="os-win">Alt+Enter</span> | Opens it in a new window |
+| <span class="os-mac">⌘ Return</span><span class="os-win">Ctrl+Enter</span> | Opens the whole group it was put away with, in the same order ([Decay Pro](/docs/pro)) |
+| <span class="os-mac">⌘P</span><span class="os-win">Ctrl+P</span> | **Always keep** this website: Decay won't put it away again |
+| <span class="os-mac">⌘I</span><span class="os-win">Ctrl+I</span> | Shows more details in the Library |
+| Esc | Closes the search box |
 
 ## Where tabs come back
 
-A tab reopens in the browser **and profile** it came from. If that profile isn't open (or its Decay extension isn't connected), Decay says which one, and offers to open it in another connected profile instead.
+A tab opens again in the same browser, and the same profile, it came from.
+
+If that profile isn't open (or its Decay add-on isn't connected), Decay tells you which one it needs. It can also open the tab in another connected profile instead.
 
 ## The Library
 
-The Library (menu → Open Library) lists everything archived, recent sweeps with Undo, the week's shadow review, and insights about your tabs. A restored tab gets 48 hours of grace before it can be archived again.
+The Library is Decay's main window. Open it from <span class="os-mac">Decay's menu in the menu bar</span><span class="os-win">Decay's tray icon menu</span> → **Open Library**. It shows:
+
+- everything Decay has put away,
+- recent sweeps, each with **Undo**,
+- your first week's **Shadow review**,
+- simple charts about your tabs.
+
+A tab you open again gets 48 hours of peace before Decay can put it away again.
 
 ## Undo
 
-After each sweep, Undo puts back what it archived. The last 20 sweeps can be undone from the Library's Sweeps page or the menu (Undo last sweep).
+Changed your mind? After each sweep, **Undo** puts back everything it closed. You can undo any of the last 20 sweeps from the Library's **Sweeps** page, or with **Undo last sweep** in Decay's menu.

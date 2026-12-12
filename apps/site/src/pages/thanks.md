@@ -6,8 +6,18 @@ description: Your Decay Pro license key is on its way.
 
 # Thank you for buying Decay Pro
 
-Your **license key is on its way by email** (a separate email from Paddle's receipt; check spam if it hasn't arrived in a few minutes).
+## 1. Check your email
 
-To activate it, open the link in that email on a computer with Decay installed, or paste the key into **Decay → Settings → Decay Pro** and click **Activate**. The key works on all your computers and never expires.
+Your **license key** is on its way. It comes in its own email, separate from Paddle's receipt. If it isn't there in a few minutes, check your spam folder.
 
-No email after an hour? Email [support@decaytabs.com](mailto:support@decaytabs.com) with your Paddle order number (from the receipt), never the card details.
+## 2. Activate Pro
+
+Either:
+- **Click the link in that email** on a computer where Decay is installed, or
+- **Copy the key**, open **Decay → Settings → Decay Pro**, paste it, and click **Activate**.
+
+Your key works on all your computers and never expires.
+
+## No email after an hour?
+
+Write to [support@decaytabs.com](mailto:support@decaytabs.com) with your **Paddle order number** (it's on the receipt). Never send your card details.

@@ -10,7 +10,7 @@ import Base from '../layouts/Base.astro';
 <Base title="Buy Decay Pro" description="Decay Pro: a one-time $30 ($24 with DECAY20 during its daily window), with a 14-day free trial first.">
   <section class="load-in mx-auto max-w-2xl px-5 pt-10 text-center">
     <h1 class="font-serif text-5xl">Decay Pro</h1>
-    <p class="mt-4 text-lg text-muted">Pay <strong class="text-ink"><span data-price-now>$30</span> once</strong> and it’s yours for good. It works on all your computers, never expires, and needs no account.</p>
+    <p class="mt-4 text-lg text-muted">Pay <strong class="text-ink"><span data-price-now>$30</span> once</strong> and it’s yours for good. No subscription, no account. It works on all your computers and never expires.</p>
     <div class="mx-auto mt-5 max-w-md text-start"><PromoNote /></div>
     <p class="mt-2 text-sm text-faint">Local tax may be added at checkout, depending on where you live.</p>
     <button
@@ -22,13 +22,17 @@ import Base from '../layouts/Base.astro';
       Buy Decay Pro — <span data-price-now>$30</span>
     </button>
     <p id="buy-error" role="alert" class="mt-4 hidden text-sm text-danger">
-      The checkout couldn't load. Check your connection (or a content blocker), then reload this page.
+      The payment window couldn’t open. Check your internet connection, turn off any ad blocker for this page, then reload it.
     </p>
-    <p class="mt-8 text-sm text-muted">
-      Payment, tax and refunds are handled safely by Paddle, the company that sells Decay Pro
-      for me (<a class="underline" href="/terms">Terms</a> · <a class="underline" href="/refunds">Refund Policy</a>).
-      After you pay, your license key arrives by email. Paste it into Decay → Settings → Decay Pro.
-    </p>
+    <div class="mx-auto mt-8 max-w-md text-start text-sm text-muted">
+      <p class="font-medium text-ink">What happens next</p>
+      <ol class="mt-2 list-decimal space-y-1.5 ps-5">
+        <li>Pay in the secure window. Paddle, the company that sells Decay Pro for me, handles payment, tax and refunds.</li>
+        <li>Your <strong>license key</strong> arrives by email within a few minutes.</li>
+        <li>Click the link in the email on your computer, or paste the key into <strong>Decay → Settings → Decay Pro</strong>.</li>
+      </ol>
+      <p class="mt-3"><a class="underline" href="/terms">Terms</a> · <a class="underline" href="/refunds">Refund Policy</a> (full refund within 14 days)</p>
+    </div>
     <p class="mt-3 text-sm text-faint">Not sure yet? <a class="underline" href="/docs/pro">Try Pro free for 14 days</a> first.</p>
   </section>
   <script is:inline src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
